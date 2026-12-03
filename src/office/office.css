@@ -1,0 +1,230 @@
+/*
+ * The office course. It uses the AI Lab's frame (stage, panel, lesson strip), but each step is a
+ * slide: its type size follows the space it has, so a slide fits the screen without scrolling.
+ */
+
+/* ---------- Course page ---------- */
+.office-home {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(12px, 3vh, 28px);
+  padding: clamp(14px, 3vh, 32px) clamp(16px, 2.5vw, 40px);
+}
+
+.office-home h1 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-stretch: 84%;
+  font-weight: 800;
+}
+
+:root[lang='bn'] .office-home h1 {
+  line-height: 1.3;
+}
+
+.office-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.office-groups section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+
+.office-groups h2 {
+  font-size: 1.1rem;
+}
+
+.office-groups ol {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: clamp(0.8rem, 2.1vh, 1.1rem);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.office-card strong {
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+
+.office-card em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+a.office-card {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+a.office-card:hover {
+  background: var(--accent-soft);
+}
+
+a.office-card strong {
+  color: var(--ink);
+}
+
+a.office-card em {
+  color: var(--accent);
+}
+
+/* ---------- Lesson frame ---------- */
+.office-lesson {
+  --fam: var(--accent);
+}
+
+.office-lesson .cycle {
+  padding-block: 6px 10px;
+}
+
+/* 50 × 26 is the room a slide is designed for, in ems. */
+.office-stage {
+  container-type: size;
+  place-items: stretch;
+  padding: 12px 18px 6px;
+}
+
+.office-slide {
+  font-size: clamp(12px, min(100cqw / 50, 100cqh / 26), 26px);
+  line-height: 1.45;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+
+.office-slide[hidden] {
+  display: none;
+}
+
+.office-slide .lab-card {
+  gap: 0.7em;
+  padding: 0.9em 1.1em;
+}
+
+.office-slide .lab-card h3 {
+  font-size: 1.1em;
+}
+
+.office-slide .lab-card p + p {
+  margin-top: 0;
+}
+
+.office-slide .btn {
+  justify-self: start;
+  font-size: 1em;
+}
+
+.office-slide .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Side panel */
+.office-panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.office-guide {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.office-guide div {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+}
+
+.office-guide dt {
+  font-weight: 750;
+}
+
+.office-guide dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.office-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.office-tools .btn {
+  justify-self: stretch;
+  justify-content: center;
+}
+
+/* Lesson strip: ten equal cards, so it never scrolls on a laptop. */
+.office-film {
+  display: block;
+  padding: 8px 14px;
+}
+
+.office-film ol {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-film .film-card {
+  width: auto;
+  height: 100%;
+  min-height: 42px;
+  padding: 5px 8px;
+}
+
+/* Very short windows: the panel keeps its guide and drops the summary. */
+@media (max-height: 700px) {
+  .office-panel .panel-body > p {
+    display: none;
+  }
+}
+
+/* ---------- Phones: the slide stacks, as in the AI Lab ---------- */
+@media (max-width: 860px) {
+  .office-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .office-groups ol {
+    grid-template-rows: none;
+  }
+
+  .office-stage {
+    container-type: normal;
+    padding-inline: 12px;
+  }
+
+  .office-slide {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 1rem;
+  }
+
+  .office-film ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { ThumbId } from '../lessons/types';
 
-export type RailIconId = 'home' | 'lessons' | 'references' | 'map' | 'glossary' | 'session' | 'settings';
+export type RailIconId =
+  'home' | 'lessons' | 'office' | 'references' | 'map' | 'glossary' | 'session' | 'settings';
 
 const RAIL: Record<RailIconId, ReactNode> = {
   home: <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" />,
@@ -11,6 +12,12 @@ const RAIL: Record<RailIconId, ReactNode> = {
       <rect x="14" y="3" width="7" height="7" rx="1.5" />
       <rect x="3" y="14" width="7" height="7" rx="1.5" />
       <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </>
+  ),
+  office: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 12.5h18M12 11v3" />
     </>
   ),
   references: (

@@ -1,0 +1,177 @@
+.ex-a {
+  --col: var(--c3);
+}
+.ex-c {
+  --col: var(--c1);
+}
+
+/* The spreadsheet */
+.ex-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.1em;
+}
+
+.ex-sheet :is(th, td) {
+  height: 2.2em;
+  padding: 0 0.6em;
+  border: 1px solid var(--line-strong);
+  text-align: left;
+  transition: background 0.3s;
+}
+
+.ex-sheet th,
+.ex-sheet thead td {
+  width: 2.2em;
+  height: 1.8em;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-weight: 500;
+  text-align: center;
+}
+
+.ex-sheet thead th {
+  width: auto;
+}
+
+.ex-sheet td:has(button) {
+  padding: 0.15em;
+}
+
+.ex-sheet button {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 0.3em;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.ex-sheet button:hover {
+  border-color: var(--accent);
+}
+
+.ex-sheet .hit button {
+  border-color: var(--c1);
+  background: color-mix(in srgb, var(--c1) 22%, var(--card));
+  font-weight: 750;
+}
+
+.ex-sheet .miss button {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.reads-a .ex-sheet .hit td:nth-child(2) {
+  background: color-mix(in srgb, var(--c3) 22%, var(--card));
+  font-weight: 750;
+}
+
+.ex-sheet .foot td {
+  text-align: right;
+}
+
+.ex-sheet output {
+  display: inline-block;
+  color: var(--c1);
+  font-size: 1.3em;
+  font-weight: 800;
+}
+
+.ex-total {
+  font-size: 5em;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--c1);
+  animation: office-pop 0.3s ease-out;
+}
+
+.ex-formula {
+  padding: 0.6em 0.8em;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.3em;
+  font-family: var(--font-mono);
+  font-size: 1.15em;
+  overflow-wrap: anywhere;
+  animation: office-pop 0.3s ease-out;
+}
+
+.ex-formula :is(.ex-a, .ex-c) {
+  padding: 0.1em 0.2em;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, var(--col) 22%, var(--card));
+  box-shadow: inset 0 -2px var(--col);
+}
+
+/* Translate it back */
+.ex-lines {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.office-slide .ex-lines .lab-card {
+  grid-template-columns: 1.1fr 1.1fr 1.1fr 1.3fr;
+  align-items: start;
+  align-content: center;
+  gap: 1em;
+  padding-block: 0.4em;
+}
+
+.ex-lines .lab-card > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.25em;
+}
+
+.ex-lines small {
+  color: var(--ink-2);
+  font-size: 0.85em;
+}
+
+.office-slide .ex-lines .office-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+/* Your own columns */
+.ex-own {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.ex-heads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ex-heads b {
+  display: block;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  text-align: center;
+}
+
+.ex-heads input {
+  width: 100%;
+  padding: 0.5em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+@media (max-width: 860px) {
+  .ex-lines {
+    grid-template-rows: none;
+  }
+
+  .office-slide .ex-lines .lab-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6em;
+    padding-block: 0.9em;
+  }
+}

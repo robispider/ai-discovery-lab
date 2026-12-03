@@ -1,0 +1,204 @@
+/* The pile of repeated prompts */
+.as-pile ol {
+  display: grid;
+  grid-template-rows: repeat(5, 3.5em);
+  gap: 0.1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-pile li {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.as-pile small {
+  color: var(--ink-2);
+}
+
+.as-pile .office-prompt {
+  padding: 0.2em 0.7em;
+  font-size: 0.82em;
+  line-height: 1.3;
+}
+
+.as-saved {
+  display: grid;
+  justify-items: center;
+  gap: 1em;
+}
+
+.as-saved .office-say {
+  order: -1;
+}
+
+.as-saved .office-robot {
+  width: 12em;
+}
+
+.as-count {
+  color: var(--warn);
+  font-size: 6em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Teaching */
+.office-slide .as-teach {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.as-lessons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.as-lessons button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 0.2em 0.5em;
+  padding: 0.6em 0.7em;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.as-lessons small {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: 0.9em;
+}
+
+.as-lessons button:hover {
+  border-color: var(--accent);
+}
+
+.as-lessons [aria-pressed='true'] {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.as-robot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+}
+
+.as-robot .office-robot {
+  width: 7.5em;
+}
+
+.as-battery {
+  display: grid;
+  gap: 0.3em;
+  rotate: 180deg;
+}
+
+.as-battery i {
+  width: 2.6em;
+  height: 1.1em;
+  border: 2px solid var(--ink);
+  border-radius: 0.2em;
+  transition: background 0.3s;
+}
+
+.as-battery .on {
+  background: var(--ok);
+}
+
+.as-notice {
+  font-size: 1.1em;
+  animation: office-pop 0.3s ease-out;
+}
+
+/* Testing */
+.office-slide .as-test {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  font-size: 1.15em;
+}
+
+.as-chat {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5em;
+}
+
+.as-chat > div {
+  display: grid;
+  gap: 0.7em;
+  justify-items: start;
+  font-size: 1.15em;
+}
+
+.as-chat .office-prompt {
+  justify-self: end;
+  border-radius: 1em 1em 0.25em;
+}
+
+/* Your own */
+.office-slide .lab-card.as-own:has(.office-fields) {
+  grid-template-columns: 9em minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.2em;
+}
+
+.as-badge {
+  display: grid;
+  align-content: center;
+  gap: 0.6em;
+}
+
+.as-badge input {
+  width: 100%;
+  padding: 0.5em 0.3em;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+.office-slide .as-own textarea {
+  min-height: 2.5em;
+}
+
+.as-own .office-fields b {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+@media (max-width: 860px) {
+  .office-slide .as-own textarea {
+    min-height: 4em;
+  }
+
+  .as-pile ol {
+    grid-template-rows: none;
+  }
+
+  .as-chat,
+  .office-slide .lab-card.as-own:has(.office-fields) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  :is(.as-chat, .as-badge) .office-robot {
+    width: 8em;
+    justify-self: center;
+  }
+}

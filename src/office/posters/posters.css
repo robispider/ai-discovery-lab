@@ -1,0 +1,348 @@
+/* Poster colours */
+.po-fresh {
+  --po-bg: var(--accent-soft);
+  --po-ink: var(--ink);
+  --po-leaf: var(--c1);
+  --po-trunk: var(--c6);
+  --po-ground: color-mix(in srgb, var(--c7) 55%, var(--card));
+}
+
+.po-warm {
+  --po-bg: var(--congested);
+  --po-ink: var(--ink);
+  --po-leaf: var(--warn);
+  --po-trunk: var(--c4);
+  --po-ground: color-mix(in srgb, var(--c6) 60%, var(--card));
+}
+
+.po-bold {
+  --po-bg: var(--c5);
+  --po-ink: var(--on-strong);
+  --po-leaf: var(--water);
+  --po-trunk: var(--on-strong);
+  --po-ground: color-mix(in srgb, var(--c5) 55%, var(--ink));
+}
+
+.po-leaf {
+  fill: var(--po-leaf);
+}
+.po-trunk {
+  fill: var(--po-trunk);
+}
+.po-ground {
+  fill: var(--po-ground);
+}
+
+/* The wall a poster hangs on */
+.po-wall {
+  display: grid;
+  place-items: center;
+}
+
+.po-poster {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.6em;
+  overflow: hidden;
+  padding: 1.4em 1em 0;
+  border: 0.4em solid var(--card);
+  background: var(--po-bg);
+  color: var(--po-ink);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    var(--shadow);
+  text-align: center;
+  transition:
+    width 0.4s,
+    height 0.4s,
+    background 0.4s;
+}
+
+.po-tall {
+  width: 17em;
+  height: 23em;
+}
+.po-square {
+  width: 20em;
+  height: 20em;
+}
+.po-wide {
+  width: 24em;
+  height: 14em;
+}
+
+.po-title {
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+:root[lang='bn'] .po-title {
+  line-height: 1.35;
+}
+
+.po-scene {
+  align-self: end;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* The poster with mistakes */
+.po-poster button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.po-poster button[aria-pressed='true'] {
+  outline: 0.14em solid var(--warn);
+  outline-offset: 0.05em;
+}
+
+.po-poster:has(.po-suns) {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.po-poster .po-suns {
+  display: flex;
+  gap: 3em;
+  justify-self: stretch;
+  justify-content: center;
+  font-size: 1em;
+}
+
+.po-suns i {
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--warn) 55%, var(--c6));
+}
+
+.po-poster .po-phone {
+  margin-bottom: 0.5em;
+  padding: 0.2em 0.6em;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.po-found {
+  display: grid;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.po-found li {
+  min-height: 3.6em;
+  padding: 0.5em 0.8em;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+}
+
+.po-found li.on {
+  border: 1.5px solid var(--warn);
+  background: var(--warn-soft);
+  color: var(--ink);
+}
+
+.po-found span {
+  display: block;
+}
+
+.po-groups {
+  display: grid;
+  gap: 0.35em;
+}
+
+.po-groups .office-choices {
+  margin-bottom: 0.4em;
+}
+
+/* Stamps */
+.po-cases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8em;
+}
+
+.office-slide .po-cases .lab-card {
+  align-content: start;
+  gap: 0.6em;
+  padding: 0.7em;
+}
+
+.office-slide .po-cases h3 {
+  min-height: 2.7em;
+  font-size: 1em;
+  line-height: 1.35;
+}
+
+.po-cases .office-choices {
+  gap: 0.35em;
+}
+
+.po-frame {
+  position: relative;
+  display: grid;
+  height: 7.2em;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--po-bg);
+}
+
+.po-frame > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.po-voice {
+  display: grid;
+  place-items: center;
+}
+
+.po-voice svg {
+  width: 6.4em;
+}
+
+.po-stamp {
+  position: absolute;
+  inset: auto 0 0.5em;
+  justify-self: center;
+  padding: 0.1em 0.5em;
+  border: 0.16em solid var(--ok);
+  border-radius: 0.25em;
+  background: var(--card);
+  color: var(--ok);
+  font-size: 1.15em;
+  font-weight: 800;
+  rotate: -6deg;
+  animation: po-stamp 0.25s ease-in;
+}
+
+.po-stamp.wrong {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+@keyframes po-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* Your own event */
+.po-own {
+  min-height: 0;
+}
+
+.po-inputs {
+  display: grid;
+  align-content: start;
+  gap: 0.8em;
+}
+
+.po-inputs label {
+  display: grid;
+  gap: 0.2em;
+}
+
+.po-inputs input {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.po-preview {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1em;
+  height: 18em;
+}
+
+.po-preview .po-poster {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: 13.5em;
+  height: 18em;
+  padding-top: 1em;
+  overflow-wrap: anywhere;
+}
+
+.po-preview .po-title {
+  font-size: 1.4em;
+}
+
+.po-film {
+  display: grid;
+  grid-template-columns: repeat(2, 6.4em);
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.po-film li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.3em;
+  height: 7em;
+  overflow: hidden;
+  padding: 0.4em;
+  border-block: 0.5em dashed var(--ink);
+  background: var(--accent-soft);
+  font-size: 0.95em;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.po-wave {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 7em;
+}
+
+.po-wave i {
+  width: 0.55em;
+  border-radius: 1em;
+  background: var(--accent);
+  animation: po-wave 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes po-wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+@media (max-width: 860px) {
+  .po-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .po-wide {
+    width: 20em;
+    height: 12em;
+  }
+}

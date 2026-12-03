@@ -6,6 +6,8 @@ import { Glossary } from '../pages/Glossary';
 import { ReferenceProjects } from '../pages/ReferenceProjects';
 import { ComingSoon } from '../pages/ComingSoon';
 import { Settings } from '../pages/Settings';
+import { OfficeHome } from '../office/OfficeHome';
+import { OfficeLessonView } from '../office/OfficeLessonView';
 import { usePreferences } from './usePreferences';
 
 /*
@@ -28,6 +30,8 @@ export function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="references" element={<ReferenceProjects />} />
         <Route path="lesson/:n" element={<LessonView />} />
+        <Route path="office" element={<OfficeHome />} />
+        <Route path="office/:id" element={<OfficeLessonView />} />
         <Route path="map" element={<ComingSoon title="nav.map" />} />
         <Route path="glossary" element={<Glossary />} />
         <Route path="session" element={<ComingSoon title="nav.session" />} />

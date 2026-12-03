@@ -1,0 +1,229 @@
+/* Sticky notes to hand over */
+.office-slide .ab-give {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.ab-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+}
+
+.ab-notes button,
+.ab-stickies textarea {
+  border: 0;
+  background: var(--congested);
+  color: var(--ink);
+  box-shadow: 0.15em 0.2em 0 var(--line-strong);
+}
+
+.ab-notes button {
+  min-height: 4.2em;
+  padding: 0.5em 0.8em;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.ab-notes button:nth-child(odd) {
+  rotate: -1.5deg;
+}
+
+.ab-notes button:hover {
+  outline: 2px solid var(--ink);
+}
+
+/* The robot has this one now. */
+.ab-notes button[aria-pressed='true'] {
+  opacity: 0.45;
+  transform: translateY(0.6em) scale(0.86);
+}
+
+.ab-give .office-robot {
+  align-self: end;
+  justify-self: center;
+  width: 11em;
+  height: 0;
+  min-height: max(100%, 7em);
+}
+
+.office-slide .ab-notice {
+  gap: 0.7em;
+  padding: 1.2em;
+  font-size: 1.25em;
+}
+
+.ab-notice .ab-fact {
+  display: inline;
+  background: var(--congested);
+}
+
+/* The wheel of likely words */
+.office-slide .ab-guess {
+  align-content: start;
+  gap: 1em;
+}
+
+.ab-guess .btn {
+  font-size: 1.15em;
+}
+
+.ab-asked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0 0 0.8em;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-asked li {
+  padding: 0.2em 0.7em;
+  border-radius: 1em;
+  background: var(--paper-2);
+  font-weight: 650;
+}
+
+.ab-lesson {
+  font-size: 1.15em;
+}
+
+/* Nothing is revealed before the wheel stops. */
+.ab-guess mark,
+.ab-asked li:last-child {
+  animation: office-pop 0.3s 1.2s backwards;
+}
+
+.office-slide .ab-spin {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.ab-wheel {
+  width: 100%;
+  height: 0;
+  min-height: max(100%, 14em);
+}
+
+.ab-wheel > g {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ab-wheel text {
+  fill: var(--ink);
+  font-weight: 750;
+}
+
+/* Two trays and the task between them */
+.ab-sort {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.2em;
+}
+
+.ab-tray {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto 3.6em;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 1em;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ab-tray:hover:enabled {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ab-tray > b {
+  font-size: 1.35em;
+}
+
+.ab-tray > :is(.office-robot, .office-icon) {
+  align-self: end;
+  width: 9em;
+  height: 9em;
+  stroke-width: 1.2;
+}
+
+.ab-done {
+  display: flex;
+  gap: 0.4em;
+}
+
+.ab-done > span {
+  align-self: start;
+  padding: 0.5em;
+  border-radius: var(--radius-sm);
+  background: var(--congested);
+  line-height: 0;
+}
+
+.ab-now {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.8em;
+  text-align: center;
+}
+
+.ab-task {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8em;
+  padding: 1em;
+  background: var(--congested);
+  box-shadow: 0.2em 0.3em 0 var(--line-strong);
+}
+
+.ab-task > .office-icon {
+  width: 6em;
+  height: 6em;
+  stroke-width: 1.2;
+}
+
+.office-slide .ab-task .btn {
+  justify-self: center;
+}
+
+.ab-now > p {
+  min-height: 3.2em;
+  padding: 0.5em;
+  border-radius: var(--radius-sm);
+  font-size: 1.1em;
+}
+
+.ab-now > .right {
+  background: var(--accent-soft);
+}
+
+.ab-now > .wrong {
+  background: var(--warn-soft);
+}
+
+/* Your own notes */
+.ab-stickies {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ab-stickies textarea {
+  font-size: 1.15em;
+}
+
+@media (max-width: 860px) {
+  .ab-sort,
+  .ab-stickies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ab-now {
+    order: -1;
+  }
+}
