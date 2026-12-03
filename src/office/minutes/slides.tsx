@@ -3,6 +3,7 @@ import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Face, type Look } from '../art';
 import { CopyPrompt, Recall } from '../kit';
+import { MINUTES_NOTES } from '../example-prompts';
 import './minutes.css';
 
 /* ---------- The meeting ---------- */
@@ -186,13 +187,6 @@ export function MakeMinutes() {
 }
 
 /* ---------- Find the AI's mistakes ---------- */
-const NOTES: Bi[] = [
-  { en: 'Meeting: 5 June', bn: 'সভা: ৫ জুন' },
-  { en: '8 people came', bn: '৮ জন এসেছেন' },
-  { en: 'Budget: 20,000', bn: 'বাজেট: ২০,০০০' },
-  { en: 'Karim buys chairs', bn: 'করিম চেয়ার কিনবেন' },
-];
-
 /** Plain text, or a detail to check. A detail with `fix` is wrong; an empty fix means it was made up. */
 const REPORT: { text: Bi; check?: boolean; fix?: Bi }[][] = [
   [
@@ -232,7 +226,7 @@ export function FindMistakes() {
       <div className="office-split">
         <div className="mi-notes">
           <h3>{bi('Your notes', 'আপনার নোট')}</h3>
-          {NOTES.map((n) => (
+          {MINUTES_NOTES.map((n) => (
             <p key={n.en}>{pick(n)}</p>
           ))}
         </div>

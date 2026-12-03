@@ -1,8 +1,10 @@
 import type { OfficeContent } from '../types';
+import { BETTER_ANSWER_EXAMPLES } from '../example-prompts';
 import { FirstAnswer, FixDraft, FollowUp, Remember, ThreeWays } from './slides';
 
 /** Lesson 5: follow-ups, and three ways to ask. */
 export const betterAnswers: OfficeContent = {
+  promptExamples: BETTER_ANSWER_EXAMPLES,
   guideTitle: { en: 'Useful follow-ups', bn: 'কাজের কিছু অনুরোধ' },
   guide: [
     {

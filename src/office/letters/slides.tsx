@@ -3,6 +3,7 @@ import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Face, type Look, type Mood } from '../art';
 import { Choices, CopyPrompt, Recall } from '../kit';
+import { ORDER_COMPLAINT } from '../example-prompts';
 import './letters.css';
 
 /* ---------- 1. One customer, three replies ---------- */
@@ -43,9 +44,7 @@ export function AngryCustomer() {
     <>
       <Card title={bi('A customer writes', 'একজন গ্রাহক লিখেছেন')} className="le-customer">
         <p className="office-say office-big" role="status">
-          {reply
-            ? pick(reply.says)
-            : bi('Ten days! Where is my order?!', 'দশ দিন হয়ে গেল! আমার অর্ডার কোথায়?!')}
+          {pick(reply?.says ?? ORDER_COMPLAINT)}
         </p>
         <Face look="long" mood={reply?.mood ?? 'angry'} color="var(--c4)" />
       </Card>

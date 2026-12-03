@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useT } from '../i18n';
-import { useCurrentInView } from '../shell/useCurrentInView';
 import { GuideContext, useGuide } from './guideContext';
+import { PromptExamples } from './PromptExamples';
 import { OFFICE_GROUPS, OFFICE_LESSONS } from './registry';
 import { useOffice } from './store';
 import { SLIDES, type OfficeContent, type OfficeLesson } from './types';
@@ -20,12 +20,25 @@ export function OfficeLessonView() {
 
 function LessonFrame({ lesson }: { lesson: OfficeLesson }) {
   const [activeTerm, setActiveTerm] = useState<string | null>(null);
+  const [flowOpen, setFlowOpen] = useState(false);
+
   return (
     <GuideContext.Provider
       value={{
         activeTerm,
-        openTerm: (id) => setActiveTerm(id),
-        closeTerm: () => setActiveTerm(null),
+        flowOpen,
+        openTerm: (id) => {
+          setFlowOpen(false);
+          setActiveTerm(id);
+        },
+        openFlow: () => {
+          setActiveTerm(null);
+          setFlowOpen(true);
+        },
+        closeTerm: () => {
+          setActiveTerm(null);
+          setFlowOpen(false);
+        },
       }}
     >
       <div className="lesson office-lesson">
@@ -41,7 +54,7 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
   const { t, bi, pick, num } = useT();
   const navigate = useNavigate();
   const finish = useOffice((s) => s.finish);
-  const { activeTerm, openTerm, closeTerm } = useGuide();
+  const { activeTerm, flowOpen, openTerm, openFlow, closeTerm } = useGuide();
   const [current, setCurrent] = useState(0);
   const last = current === SLIDES.length - 1;
   const next = OFFICE_LESSONS.find((l) => l.n === lesson.n + 1);
@@ -50,15 +63,23 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
   const hasDemos = demoTerms.length > 0;
   const selectedTerm = demoTerms.find((g) => g.id === activeTerm) ?? null;
   const ActiveDemo = selectedTerm?.Demo;
+  const flow = content.fullFlow;
+  const FlowView = flow?.View;
+  const overlayOpen = Boolean(selectedTerm) || (flowOpen && Boolean(FlowView));
 
   return (
     <section className="stage" aria-label={pick(lesson.title)}>
       <div className="step-brief">
         <span className="step-brief-n" aria-hidden="true">
-          {selectedTerm ? 'Aa' : num(current + 1)}
+          {flowOpen && flow ? (flow.badge ?? '▶') : selectedTerm ? 'Aa' : num(current + 1)}
         </span>
         <div aria-live="polite">
-          {selectedTerm ? (
+          {flowOpen && flow ? (
+            <>
+              <b>{pick(flow.title)}</b>
+              <p>{pick(flow.brief)}</p>
+            </>
+          ) : selectedTerm ? (
             <>
               <b>
                 {content.guideTitle ? pick(content.guideTitle) : bi('Key words', 'মূল শব্দ')} ·{' '}
@@ -73,7 +94,7 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
             </>
           )}
         </div>
-        {selectedTerm ? (
+        {overlayOpen ? (
           <button type="button" className="btn ghost" onClick={closeTerm}>
             ← {bi(`Back to step ${num(current + 1)}`, `ধাপ ${num(current + 1)}-এ ফিরুন`)}
           </button>
@@ -100,12 +121,18 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
             <div
               key={id}
               className={`office-slide office-slide-${id}`}
-              hidden={Boolean(selectedTerm) || i !== current}
+              hidden={overlayOpen || i !== current}
             >
               <View />
             </div>
           );
         })}
+
+        {flowOpen && FlowView && (
+          <div className="office-slide office-slide-flow office-pop">
+            <FlowView />
+          </div>
+        )}
 
         {selectedTerm && ActiveDemo && (
           <div className="office-slide office-slide-terms office-pop">
@@ -139,7 +166,7 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
           <button
             key={id}
             type="button"
-            aria-pressed={!selectedTerm && i === current}
+            aria-pressed={!overlayOpen && i === current}
             onClick={() => {
               closeTerm();
               setCurrent(i);
@@ -149,6 +176,17 @@ function Slides({ lesson, content }: { lesson: OfficeLesson; content: OfficeCont
             {t(`office.${id}`)}
           </button>
         ))}
+        {flow && (
+          <button
+            type="button"
+            className="cycle-terms"
+            aria-pressed={flowOpen}
+            onClick={openFlow}
+          >
+            <b className="mono">{flow.badge ?? '▶'}</b>
+            {pick(flow.label)}
+          </button>
+        )}
         {hasDemos && (
           <button
             type="button"
@@ -174,9 +212,10 @@ const TOOLS = [
 
 function Panel({ lesson, content }: { lesson: OfficeLesson; content: OfficeContent }) {
   const { t, bi, pick } = useT();
-  const { activeTerm, openTerm, closeTerm } = useGuide();
+  const { activeTerm, flowOpen, openTerm, openFlow, closeTerm } = useGuide();
   const group = OFFICE_GROUPS.find((g) => g.id === lesson.group);
   const hasDemos = content.guide.some((g) => g.Demo && g.id);
+  const flow = content.fullFlow;
 
   return (
     <aside className="panel office-panel" aria-label={t('office.guide')}>
@@ -187,6 +226,26 @@ function Panel({ lesson, content }: { lesson: OfficeLesson; content: OfficeConte
       </div>
       <div className="panel-body">
         <p>{pick(lesson.summary)}</p>
+        {flow && (
+          <button
+            type="button"
+            className="office-flow-cta"
+            aria-pressed={flowOpen}
+            onClick={() => (flowOpen ? closeTerm() : openFlow())}
+          >
+            <span className="office-flow-cta-icon" aria-hidden="true">
+              {flowOpen ? '✕' : (flow.badge ?? '▶')}
+            </span>
+            <span>
+              <b>{pick(flow.title)}</b>
+              <small>
+                {flow.subtitle
+                  ? pick(flow.subtitle)
+                  : bi('Watch PC → Internet → Model → PC', 'পিসি → ইন্টারনেট → মডেল → পিসি দেখুন')}
+              </small>
+            </span>
+          </button>
+        )}
         {content.guideTitle && (
           <div className="office-guide-head">
             <h2 className="eyebrow">{pick(content.guideTitle)}</h2>
@@ -235,6 +294,7 @@ function Panel({ lesson, content }: { lesson: OfficeLesson; content: OfficeConte
         )}
       </div>
       <div className="try">
+        {!!content.promptExamples?.length && <PromptExamples examples={content.promptExamples} />}
         <h2 className="eyebrow">{t('office.openTool')}</h2>
         <div className="office-tools">
           {TOOLS.map((tool) => (
@@ -254,14 +314,13 @@ function Panel({ lesson, content }: { lesson: OfficeLesson; content: OfficeConte
   );
 }
 
-/** All office lessons along the bottom. The current one stays in view. */
+/** All office lessons along the bottom, sized to fit without scrolling. */
 function Strip({ current }: { current: string }) {
   const { t, pick, num } = useT();
   const finished = useOffice((s) => s.finished);
-  const stripRef = useCurrentInView(current);
   return (
     <nav className="film office-film" aria-label={t('film.lessons')}>
-      <ol ref={stripRef}>
+      <ol>
         {OFFICE_LESSONS.map((l) => (
           <li key={l.id}>
             <Link

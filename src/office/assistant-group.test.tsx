@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../app/App';
+import { ANTIGRAVITY, CHATGPT, CLAUDE } from './tools/tools';
 
 const open = async (id: string, slide: RegExp) => {
   const user = userEvent.setup();
@@ -17,76 +18,77 @@ const open = async (id: string, slide: RegExp) => {
 const press = (user: ReturnType<typeof userEvent.setup>, name: string | RegExp) =>
   user.click(screen.getByRole('button', { name }));
 
-describe('build your assistant', () => {
-  it('answers from a file once it has one', async () => {
-    const { user } = await open('office-files', /See the difference/);
-    expect(screen.getByText(/Maybe 20 taka/)).toBeVisible();
-    await press(user, /Price list/);
-    expect(screen.getByText('From: Price list')).toBeVisible();
-    expect(screen.getByRole('status')).toHaveTextContent('1 of 3 answers');
+describe('the office assistant lessons', () => {
+  it('improves the same notice as the project fills up', async () => {
+    const { user } = await open('why-a-project', /See the difference/);
+    expect(screen.getByText('[office name]')).toBeVisible();
+    await press(user, /^Office information/);
+    expect(screen.queryByText('[office name]')).not.toBeInTheDocument();
+    await press(user, /^Format/);
+    expect(screen.getByText('Subject: Office closed on 16 December')).toBeVisible();
+    await press(user, /^Rules/);
+    expect(screen.getByRole('status')).toHaveTextContent('You typed one line');
   });
 
-  it('catches the wrong day only when a person checks it', async () => {
-    const { user } = await open('office-tasks', /See the difference/);
-    await press(user, 'Start the task');
-    expect(screen.getByRole('status')).toHaveTextContent('wrong day went to everyone');
-
-    await press(user, 'Ask me first');
-    await press(user, 'Start the task');
-    await press(user, 'Approve and send');
-    expect(screen.getByRole('status')).toHaveTextContent('without checking');
-
-    await press(user, 'Start again');
-    await press(user, 'Start the task');
-    await press(user, 'Monday');
-    await press(user, 'Approve and send');
-    expect(screen.getByRole('status')).toHaveTextContent('caught the mistake');
+  it.each([CHATGPT, CLAUDE, ANTIGRAVITY])('can be set up on the $name practice screen', async (tool) => {
+    const { user } = await open(`set-up-${tool.id}`, /Try it/);
+    const page = screen
+      .getByRole('heading', { name: `Practice screen: ${tool.name}` })
+      .closest<HTMLElement>('.lab-card')!;
+    await user.click(within(page).getByRole('button', { name: tool.side[0].en }));
+    expect(screen.getByRole('status')).toHaveTextContent(tool.frames[0].say.en);
+    for (const { press: next } of tool.frames)
+      await user.click(within(page).getByRole('button', { name: next.en.replace(/\s+/g, ' ') }));
+    expect(screen.getByRole('status')).toHaveTextContent('Your assistant is ready');
   });
 
-  it('shows a fix that breaks another answer, after the tests run again', async () => {
-    const { user } = await open('test-and-share', /See the difference/);
-    await press(user, /five words/);
-    expect(screen.getByRole('status')).toHaveTextContent('Run the tests again');
-    await press(user, 'Run all the tests');
-    expect(screen.getByRole('status')).toHaveTextContent('broke another');
-    await press(user, /every step/);
-    await press(user, 'Run all the tests');
-    expect(screen.getByRole('status')).toHaveTextContent('All four are good');
-  });
-
-  it('counts only the real problems on the setup page', async () => {
-    const { user } = await open('test-and-share', /Try it/);
-    await press(user, /Its job/);
-    expect(screen.getByRole('status')).toHaveTextContent('0 of 3');
-    for (const name of [/For help/, /Looked after by/, /Who can change it/]) await press(user, name);
-    expect(screen.getByRole('status')).toHaveTextContent('Ready to share');
-  });
-
-  it('carries the assistant from lesson to lesson, until Settings clears it', async () => {
-    const first = await open('your-own-assistant', /Use it at work/);
-    const name = screen.getByRole('textbox', { name: 'Name of your assistant' });
-    await first.user.clear(name);
-    await first.user.type(name, 'Desk Helper');
+  it('carries the prepared project into the tool, until Settings clears it', async () => {
+    const first = await open('set-up-chatgpt', /Use it at work/);
+    // No facts yet, so there is no file to save.
+    expect(screen.getByRole('link', { name: 'Write it in lesson 12' })).toHaveAttribute(
+      'href',
+      '/office/prepare-your-project',
+    );
     first.unmount();
 
-    const second = await open('office-files', /Use it at work/);
-    // Nobody can copy opening hours that were never typed.
+    const second = await open('prepare-your-project', /Use it at work/);
+    await second.user.type(screen.getByRole('textbox', { name: 'Style' }), ' Say citizens.');
+    await press(second.user, 'Office information');
     expect(screen.getByRole('button', { name: 'Copy prompt' })).toBeDisabled();
     await second.user.type(screen.getByRole('textbox', { name: 'Opening hours' }), '8 am to 4 pm');
     second.unmount();
 
-    const last = await open('test-and-share', /Use it at work/);
-    await press(last.user, 'Copy the whole sheet');
-    const sheet = await navigator.clipboard.readText();
-    expect(sheet).toMatch(/^Desk Helper\n\nRules\n/);
-    expect(sheet).toContain('Facts\nOpening hours: 8 am to 4 pm');
-    expect(sheet).toContain('Do not send it until I say yes.');
-    expect(sheet).not.toContain('Care');
+    const third = await open('set-up-chatgpt', /Use it at work/);
+    await press(third.user, 'Copy the text');
+    const text = await navigator.clipboard.readText();
+    expect(text).toMatch(/^Rules\n/);
+    expect(text).toContain('Say citizens.');
+    expect(text).toContain('Format\nNotice: Memo number');
+    third.unmount();
+
+    const last = await open('set-up-antigravity', /Use it at work/);
+    const file = (name: string) => {
+      const link = screen.getByRole('link', { name });
+      return [link.getAttribute('download'), decodeURIComponent(link.getAttribute('href')!)];
+    };
+    expect(file('Save AGENTS.md')).toEqual(['AGENTS.md', `data:text/plain;charset=utf-8,${text}`]);
+    expect(file('Save the file')).toEqual([
+      'office-information.txt',
+      'data:text/plain;charset=utf-8,Opening hours: 8 am to 4 pm',
+    ]);
 
     await last.user.click(screen.getByRole('link', { name: 'Settings' }));
     await press(last.user, /progress/i);
     last.unmount();
-    await open('your-own-assistant', /Use it at work/);
-    expect(screen.getByRole('textbox', { name: 'Name of your assistant' })).toHaveValue('Letter Helper');
+    await open('set-up-antigravity', /Use it at work/);
+    expect(screen.getByRole('link', { name: 'Write it in lesson 12' })).toBeVisible();
+  });
+
+  it('brings a mistake back unless the project has a rule for it', async () => {
+    const { user } = await open('give-it-office-work', /The problem/);
+    await press(user, 'Correct it in the chat');
+    expect(screen.getByRole('status')).toHaveTextContent('The mistake is back');
+    await press(user, 'Add a rule to the project');
+    expect(screen.getByText(/Dear citizens/)).toBeVisible();
   });
 });

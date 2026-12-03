@@ -4,19 +4,28 @@ import { Builder, MissingPart, OwnPrompt, Problem, Remember } from './slides';
 
 /** Lesson 4: role + context + task + format. */
 export const clearPrompt: OfficeContent = {
-  guide: PARTS.map((p) => ({ term: PART_INFO[p].name, text: PART_INFO[p].asks })),
+  guide: [
+    ...PARTS.map((p) => ({ term: PART_INFO[p].name, text: PART_INFO[p].asks })),
+    {
+      term: { en: 'Evidence', bn: 'প্রমাণ' },
+      text: {
+        en: 'Name the source and say what to do if it is silent.',
+        bn: 'উৎসের নাম দিন এবং তাতে তথ্য না থাকলে কী করতে হবে তা বলুন।',
+      },
+    },
+  ],
   slides: {
     problem: {
       brief: {
-        en: 'The AI left five gaps in your email. Tap each one to hear why.',
-        bn: 'এআই ইমেইলে পাঁচটি ফাঁকা রেখেছে। কারণ জানতে প্রতিটিতে চাপ দিন।',
+        en: 'Read the reply to a vague request. Which details can you verify?',
+        bn: 'অস্পষ্ট অনুরোধের উত্তরটি পড়ুন। কোন তথ্য যাচাই করা যায়?',
       },
       View: Problem,
     },
     see: {
       brief: {
-        en: 'Put in the four pieces. Colours show what each piece changed.',
-        bn: 'চারটি টুকরো বসান। কোন টুকরো কী বদলেছে, রং তা দেখায়।',
+        en: 'Add purpose, audience, the exact source, format, and a rule for missing evidence.',
+        bn: 'উদ্দেশ্য, পাঠক, সঠিক উৎস, কাঠামো ও প্রমাণ না থাকলে কী করতে হবে তা যোগ করুন।',
       },
       View: Builder,
     },
@@ -29,8 +38,8 @@ export const clearPrompt: OfficeContent = {
     },
     use: {
       brief: {
-        en: 'Try the notice example. Take the facts from the current circular and the layout from the old notice.',
-        bn: 'নোটিশের উদাহরণটি দেখুন। বর্তমান পরিপত্র থেকে তথ্য এবং পুরোনো নোটিশ থেকে কাঠামো নিন।',
+        en: 'Copy the charter prompt and its source excerpt. Try the notice example to separate facts from layout.',
+        bn: 'চার্টারের প্রম্পট ও উৎসের অংশ কপি করুন। তথ্য ও কাঠামো আলাদা করতে নোটিশের উদাহরণটি দেখুন।',
       },
       View: OwnPrompt,
     },

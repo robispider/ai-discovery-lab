@@ -7,6 +7,7 @@ import { pickBi } from '../i18n';
 import { useLab, type Lang } from '../store/useLab';
 import { answerFor, PARTS, type Chosen } from './clear-prompt/content';
 import { OFFICE_GROUPS, OFFICE_LESSONS } from './registry';
+import { CHARTER_PROMPT } from './sources/mopa-charter';
 import { cleanText } from './stay-safe/clean';
 
 function renderAt(path: string) {
@@ -78,6 +79,58 @@ describe('every lesson', () => {
   });
 });
 
+describe('ready-to-test example prompts', () => {
+  function dialogIn(container: HTMLElement) {
+    const dialog = container.querySelector('dialog')!;
+    // JSDOM does not implement the native dialog methods.
+    Object.assign(dialog, {
+      showModal: () => dialog.setAttribute('open', ''),
+      close: () => {
+        dialog.removeAttribute('open');
+        dialog.dispatchEvent(new Event('close'));
+      },
+    });
+    return dialog;
+  }
+
+  it.each([
+    ['improve-the-answer', 'Memo 24, issued 4 February'],
+    ['letters-and-emails', 'Ten days! Where is my order?!'],
+    ['reports-and-minutes', 'Karim buys chairs'],
+    ['excel-and-translation', 'Paper,Sales,500'],
+    ['circular-to-notice', 'Tracker, row 4'],
+    ['posters-video-voice', 'Friday 12 June, 9 am, City Park'],
+  ])('copies a self-contained example from %s', async (id, sample) => {
+    const user = userEvent.setup();
+    const { container } = renderAt(`/office/${id}`);
+    const dialog = dialogIn(container);
+    expect(dialog).not.toHaveAttribute('open');
+    await user.click(screen.getByRole('button', { name: 'Try an example prompt' }));
+    expect(dialog).toHaveAttribute('open');
+    const prompt = dialog.querySelector('pre')?.textContent;
+    expect(prompt).toContain(sample);
+    expect(within(dialog).getByText('What to look for')).toBeVisible();
+    await user.click(within(dialog).getByRole('button', { name: 'Copy example prompt' }));
+    expect(await navigator.clipboard.readText()).toBe(prompt);
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(dialog).not.toHaveAttribute('open');
+    expect(screen.getByRole('button', { name: /The problem/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('switches to a Bangla translation example with its full sample text', async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt('/office/excel-and-translation');
+    const dialog = dialogIn(container);
+    await user.click(screen.getByRole('button', { name: 'বাংলা' }));
+    await user.click(screen.getByRole('button', { name: 'নমুনা প্রম্পট দিয়ে পরীক্ষা করুন' }));
+    await user.click(within(dialog).getByRole('button', { name: 'অনুবাদ করে অর্থ মিলিয়ে দেখুন' }));
+    await user.click(within(dialog).getByRole('button', { name: 'নমুনা প্রম্পট কপি করুন' }));
+    const text = await navigator.clipboard.readText();
+    expect(text).toContain('শুক্রবারের আগে ফরম পাঠান।');
+    expect(text).toContain('পরিচয়পত্রের ফটোকপি আনুন।');
+  });
+});
+
 const open = async (id: string, slide: RegExp) => {
   const user = userEvent.setup();
   renderAt(`/office/${id}`);
@@ -97,6 +150,7 @@ describe('start here and prompting', () => {
 
   it('shows what happens after a wrong answer to a fake call', async () => {
     const user = await open('use-ai-safely', /Try it/);
+    await user.click(screen.getByRole('button', { name: 'A phone call' }));
     await user.click(screen.getByRole('button', { name: 'Send the money' }));
     expect(screen.getByRole('status')).toHaveTextContent('The money is gone');
     await user.click(screen.getByRole('button', { name: 'Hang up and call my boss' }));
@@ -141,12 +195,12 @@ describe('daily work and create more', () => {
     expect(answer()).toHaveTextContent(/^= 2,?000$/);
   });
 
-  it('repairs the assistant with the right rule', async () => {
-    const user = await open('your-own-assistant', /Try it/);
-    await user.click(screen.getByRole('button', { name: 'Sound more excited.' }));
-    expect(screen.getByText(/does not help/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /don’t know, say so/ }));
-    expect(screen.getByRole('status')).toHaveTextContent('ask the front desk');
+  it('fixes a wrong fact in the project, not in the rules', async () => {
+    const user = await open('why-a-project', /Try it/);
+    await user.click(screen.getByRole('button', { name: 'Rules' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    await user.click(screen.getByRole('button', { name: 'Office information' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Yes.');
   });
 });
 
@@ -167,12 +221,11 @@ describe('safety lesson', () => {
     renderAt('/office/use-ai-safely');
     await user.click(screen.getByRole('button', { name: /See the difference/ }));
     expect(screen.getByRole('status')).toHaveTextContent('4 private details left');
-    for (const name of [/Rahim/, /ID/, /phone/, /0012/])
+    for (const name of [/Sumi Ahmed/, /TRAIN-A17/, /Example Lane/, /medical visit/])
       await user.click(screen.getByRole('button', { name }));
-    expect(screen.getByRole('status')).toHaveTextContent('Safe to paste');
-    expect(
-      screen.getByText('Write a polite reply to a customer. The refund has not reached the bank account.'),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Only the general question is needed');
+    const masked = screen.getByRole('heading', { name: 'Partially masked application' }).closest('section')!;
+    expect(within(masked).getByText('Which form should I use to request information?')).toBeVisible();
   });
 
   it('copies only the reviewed, editable text and resets review when either text changes', async () => {
@@ -193,6 +246,8 @@ describe('safety lesson', () => {
     await user.click(review);
     await user.type(screen.getByRole('textbox', { name: /Your message/ }), ' More details.');
     expect(screen.getByRole('button', { name: 'Copy reviewed text' })).toBeDisabled();
+    await user.clear(screen.getByRole('textbox', { name: 'Text to review' }));
+    expect(screen.getByRole('checkbox', { name: /I checked this copy/ })).toBeDisabled();
   });
 });
 
@@ -223,10 +278,12 @@ describe('clear prompt lesson', () => {
   it('fills the blanks as parts are added, and keeps them when the learner goes back', async () => {
     const user = userEvent.setup();
     renderAt('/office/clear-prompt');
+    await user.click(screen.getByRole('button', { name: 'Meeting email' }));
     expect(screen.getByRole('status')).toHaveTextContent('Here is your email!');
     await user.click(screen.getByRole('button', { name: 'who?' }));
     expect(screen.getByRole('status')).toHaveTextContent('(1/5)');
     await user.click(screen.getByRole('button', { name: /See the difference/ }));
+    await user.click(screen.getByRole('button', { name: 'Meeting email' }));
     const parts = screen.getByRole('group', { name: 'Parts of the prompt' });
     for (const button of within(parts).getAllByRole('button')) await user.click(button);
     expect(screen.getByRole('status')).toHaveTextContent('No blanks');
@@ -240,9 +297,15 @@ describe('clear prompt lesson', () => {
     renderAt('/office/clear-prompt');
     await user.click(screen.getByRole('button', { name: /Use it at work/ }));
     expect(screen.queryByRole('textbox', { name: 'Role' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
+    expect(await navigator.clipboard.readText()).toBe(CHARTER_PROMPT.en);
+    await user.click(screen.getByRole('button', { name: /^Notice$/ }));
     expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Context' }).value).toContain(
       'current circular for facts',
     );
+    await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
+    expect(await navigator.clipboard.readText()).toContain('layout only');
+    expect(await navigator.clipboard.readText()).not.toContain('Friday');
     await user.click(screen.getByRole('button', { name: 'Complaint reply' }));
     const context = screen.getByRole('textbox', { name: /Context/ });
     await user.clear(context);
@@ -268,6 +331,51 @@ describe('clear prompt lesson', () => {
       blocked.mockRestore();
       document.execCommand = originalExecCommand;
     }
+  });
+});
+
+describe('choosing a tool and checking evidence', () => {
+  it('preserves the illustrated assistant demo alongside the charter example', async () => {
+    const user = await open('which-tool', /The problem/);
+    const reveal = screen.getByRole('button', { name: 'Show sample answer' });
+    const problem = within(reveal.closest<HTMLElement>('.office-slide-problem')!);
+    await user.click(reveal);
+    expect(problem.getByText(/20 calendar days/)).toBeVisible();
+    await user.click(problem.getByRole('button', { name: 'Four assistants' }));
+    await user.click(problem.getByRole('button', { name: /^ChatGPT$/ }));
+    expect(problem.getByText('We are sorry your parcel is late.')).toBeVisible();
+  });
+
+  it('uses document lookup for a saved charter and public search for the current version', async () => {
+    const user = await open('which-tool', /Try it/);
+    await user.click(screen.getByRole('button', { name: 'Document lookup' }));
+    expect(screen.getByRole('status')).toHaveTextContent('checks the known copy');
+    await user.click(screen.getByRole('button', { name: 'Current charter' }));
+    await user.click(screen.getByRole('button', { name: 'Public web search' }));
+    expect(screen.getByRole('status')).toHaveTextContent('compare the official page');
+  });
+
+  it('scores prepared samples offline and flags a correct answer with the wrong row', async () => {
+    const user = await open('which-tool', /Use it at work/);
+    await user.click(screen.getByRole('button', { name: 'Check my review' }));
+    expect(screen.getByText(/Answer score: 0\/3/)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Classroom answer B' }));
+    for (const name of ['Accurate facts and conditions', 'Explicit unknown']) {
+      await user.click(screen.getByRole('checkbox', { name }));
+    }
+    await user.click(screen.getByRole('button', { name: 'Check my review' }));
+    expect(screen.getByText(/Answer score: 2\/3\. Your review: 3\/3/)).toBeVisible();
+    expect(screen.getByText(/Cite Administration, citizen services, row 1/)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Compare live tools' }));
+    await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
+    expect(await navigator.clipboard.readText()).toBe(CHARTER_PROMPT.en);
+  });
+
+  it('copies the shared charter prompt in Bangla', async () => {
+    const user = await open('clear-prompt', /Use it at work/);
+    await user.click(screen.getByRole('button', { name: 'বাংলা' }));
+    await user.click(screen.getByRole('button', { name: /প্রম্পট কপি/ }));
+    expect(await navigator.clipboard.readText()).toBe(CHARTER_PROMPT.bn);
   });
 });
 

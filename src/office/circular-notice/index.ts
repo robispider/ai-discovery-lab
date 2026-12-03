@@ -1,7 +1,9 @@
 import type { OfficeContent } from '../types';
+import { CIRCULAR_EXAMPLES } from '../example-prompts';
 import { ApprovalDraft, Evidence, ReadSources, Remember, Verify } from './slides';
 
 export const circularNotice: OfficeContent = {
+  promptExamples: CIRCULAR_EXAMPLES,
   guideTitle: { en: 'Before sending for approval', bn: 'অনুমোদনের জন্য পাঠানোর আগে' },
   guide: [
     {

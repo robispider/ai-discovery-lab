@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
-import type { Lang } from '../../store/useLab';
 import { Face, Icon, Robot, type IconId } from '../art';
 import { CopyOfficeText, Quiz, Recall, type Question } from '../kit';
 import { cleanText } from './clean';
@@ -27,7 +26,7 @@ const TRIP: { action: Bi; after: Bi }[] = [
   },
 ];
 
-export function WholeMessage() {
+function MessageTrip() {
   const { bi, pick } = useT();
   const [step, setStep] = useState(0);
   const sent = step > 0;
@@ -78,87 +77,239 @@ export function WholeMessage() {
   );
 }
 
-/* ---------- 2. Black out the private details ---------- */
+const APPLICATION: { id: string; label: Bi; value: Bi; review?: boolean }[] = [
+  {
+    id: 'name',
+    label: { en: 'Name', bn: 'নাম' },
+    value: { en: 'Sumi Ahmed', bn: 'সুমি আহমেদ' },
+    review: true,
+  },
+  {
+    id: 'case',
+    label: { en: 'Case identifier', bn: 'আবেদনের পরিচিতি' },
+    value: { en: 'TRAIN-A17', bn: 'TRAIN-A17' },
+    review: true,
+  },
+  {
+    id: 'address',
+    label: { en: 'Address', bn: 'ঠিকানা' },
+    value: { en: 'Flat B, Example Lane', bn: 'ফ্ল্যাট বি, উদাহরণ লেন' },
+    review: true,
+  },
+  {
+    id: 'email',
+    label: { en: 'Email', bn: 'ইমেইল' },
+    value: { en: 'customer@example.com', bn: 'customer@example.com' },
+  },
+  { id: 'phone', label: { en: 'Phone', bn: 'ফোন' }, value: { en: '555 014 2378', bn: '৫৫৫ ০১৪ ২৩৭৮' } },
+  {
+    id: 'history',
+    label: { en: 'Earlier email', bn: 'আগের ইমেইল' },
+    value: { en: 'Please reply after my medical visit.', bn: 'চিকিৎসকের কাছে যাওয়ার পর আমাকে উত্তর দিন।' },
+    review: true,
+  },
+  {
+    id: 'request',
+    label: { en: 'Request', bn: 'অনুরোধ' },
+    value: { en: 'Which form should I use to request information?', bn: 'তথ্য চাইতে কোন ফরম ব্যবহার করব?' },
+  },
+];
 
-/** A message in pieces. A piece with `safe` is private; `safe` is what can stand in its place. */
-const MESSAGE: Record<Lang, { text: string; safe?: string }[]> = {
-  en: [
-    { text: 'Write a polite reply to ' },
-    { text: 'Rahim Uddin', safe: 'a customer' },
-    { text: ' (ID 1234 5678)', safe: '' },
-    { text: ' (phone 555 0142)', safe: '' },
-    { text: '. The refund has not reached the bank account' },
-    { text: ' (0012 3456 789)', safe: '' },
-    { text: '.' },
-  ],
-  bn: [
-    { text: 'ভদ্র ভাষায় উত্তর লেখো ' },
-    { text: 'রহিম উদ্দিনকে', safe: 'একজন গ্রাহককে' },
-    { text: ' (আইডি ১২৩৪ ৫৬৭৮)', safe: '' },
-    { text: ' (ফোন ৫৫৫ ০১৪২)', safe: '' },
-    { text: '। ফেরতের টাকা এখনো ব্যাংক অ্যাকাউন্টে' },
-    { text: ' (০০১২ ৩৪৫৬ ৭৮৯)', safe: '' },
-    { text: ' পৌঁছায়নি।' },
-  ],
-};
-const PRIVATE_COUNT = MESSAGE.en.filter((p) => p.safe !== undefined).length;
-
-export function RemoveDetails() {
-  const { bi, lang, num } = useT();
-  const [removed, setRemoved] = useState<number[]>([]);
-  const left = PRIVATE_COUNT - removed.length;
-  const toggle = (i: number) =>
-    setRemoved((now) => (now.includes(i) ? now.filter((x) => x !== i) : [...now, i]));
+export function WholeMessage() {
+  const { bi, pick } = useT();
+  const [trip, setTrip] = useState(false);
+  const [preview, setPreview] = useState(false);
   return (
     <>
-      <Card title={bi('Your message', 'আপনার বার্তা')}>
-        <p className="office-big ss-message">
-          {MESSAGE[lang].map((piece, i) =>
-            piece.safe === undefined ? (
-              <span key={i}>{piece.text}</span>
-            ) : (
-              <span key={i}>
-                {piece.text.startsWith(' ') && ' '}
-                <button type="button" aria-pressed={removed.includes(i)} onClick={() => toggle(i)}>
-                  {piece.text.trim()}
-                </button>
-              </span>
-            ),
+      <div
+        className="office-choices ss-modes"
+        role="group"
+        aria-label={bi('Safety example', 'নিরাপত্তার উদাহরণ')}
+      >
+        <button type="button" aria-pressed={!trip} onClick={() => setTrip(false)}>
+          {bi('Compare forms', 'ফরম মিলিয়ে দেখুন')}
+        </button>
+        <button type="button" aria-pressed={trip} onClick={() => setTrip(true)}>
+          {bi('Follow the message', 'বার্তাটি কোথায় যায় দেখুন')}
+        </button>
+      </div>
+      {trip ? (
+        <MessageTrip />
+      ) : (
+        <>
+          <Card title={bi('Blank public service form', 'খালি প্রকাশ্য সেবা ফরম')}>
+            <ul className="office-list">
+              {APPLICATION.filter(({ id }) => id !== 'history').map(({ id, label }) => (
+                <li key={id}>
+                  {pick(label)} — {bi('blank', 'খালি')}
+                </li>
+              ))}
+            </ul>
+            <p>
+              {bi(
+                'Use a public template to ask what information is required.',
+                'কোন তথ্য লাগে জানতে প্রকাশ্য নমুনা ফরম ব্যবহার করুন।',
+              )}
+            </p>
+          </Card>
+          <Card title={bi('Filled application — fictional', 'পূরণ করা আবেদন — কাল্পনিক')}>
+            <dl className="office-guide ss-application">
+              {APPLICATION.map(({ id, label, value }) => (
+                <div key={id}>
+                  <dt>{pick(label)}</dt>
+                  <dd>{pick(value)}</dd>
+                </div>
+              ))}
+            </dl>
+            <button
+              className="btn"
+              type="button"
+              aria-expanded={preview}
+              onClick={() => setPreview(!preview)}
+            >
+              {bi('Show what stays in the prompt', 'প্রম্পটে কী রাখবেন দেখুন')}
+            </button>
+            {preview && (
+              <p className="office-say office-pop">{pick(APPLICATION[APPLICATION.length - 1].value)}</p>
+            )}
+          </Card>
+        </>
+      )}
+    </>
+  );
+}
+
+export function RemoveDetails() {
+  const { bi, pick, num } = useT();
+  const [removed, setRemoved] = useState<string[]>([]);
+  const left = APPLICATION.filter(({ id, review }) => review && !removed.includes(id)).length;
+  return (
+    <>
+      <Card title={bi('What masking catches', 'স্বয়ংক্রিয়ভাবে যা ঢাকা পড়ে')}>
+        <p>
+          {bi(
+            'The text masker detects email addresses and many long numbers.',
+            'টেক্সট মাস্কার ইমেইল ও অনেক দীর্ঘ নম্বর শনাক্ত করে।',
           )}
         </p>
-      </Card>
-      <Card title={bi('What the AI sees', 'এআই যা দেখে')} className="ss-sees">
-        <p className="office-prompt office-big">
-          {MESSAGE[lang].map((p, i) => (removed.includes(i) ? p.safe : p.text)).join('')}
+        <p>
+          {bi(
+            'Read the masked application. Remove the remaining private details, including information from earlier mail.',
+            'ঢাকা তথ্যসহ আবেদনটি পড়ুন। আগের ইমেইলের তথ্যসহ বাকি ব্যক্তিগত তথ্য সরান।',
+          )}
         </p>
-        <Robot mood={left === 0 ? 'happy' : 'flat'} />
-        <div>
+        <div className="ss-review-visual">
+          <Robot mood={left ? 'flat' : 'happy'} />
           <div className="ss-locks" aria-hidden="true">
-            {Array.from({ length: PRIVATE_COUNT }, (_, i) => (
-              <span key={i} className={i < removed.length ? 'on' : undefined}>
+            {APPLICATION.filter(({ review }) => review).map(({ id }) => (
+              <span key={id} className={removed.includes(id) ? 'on' : undefined}>
                 <Icon id="lock" />
               </span>
             ))}
           </div>
-          <p role="status">
-            <b>
-              {left === 0
-                ? bi('Safe to paste. ', 'এখন পেস্ট করা নিরাপদ। ')
-                : bi(
-                    `${left} private ${left === 1 ? 'detail' : 'details'} left.`,
-                    `আরও ${num(left)}টি ব্যক্তিগত তথ্য আছে।`,
-                  )}
-            </b>
-            {left === 0 && bi('The AI can still write the reply.', 'এআই এখনো উত্তরটি লিখতে পারবে।')}
-          </p>
         </div>
+      </Card>
+      <Card title={bi('Partially masked application', 'কিছু তথ্য ঢাকা আবেদন')}>
+        <dl className="office-guide ss-application ss-message">
+          {APPLICATION.map(({ id, label, value, review }) => (
+            <div key={id}>
+              <dt>{pick(label)}</dt>
+              <dd>
+                {review ? (
+                  <button
+                    type="button"
+                    aria-label={
+                      pick(label) +
+                      ' — ' +
+                      (removed.includes(id) ? bi('Removed', 'সরানো হয়েছে') : pick(value))
+                    }
+                    aria-pressed={removed.includes(id)}
+                    onClick={() =>
+                      setRemoved((before) =>
+                        before.includes(id) ? before.filter((item) => item !== id) : [...before, id],
+                      )
+                    }
+                  >
+                    {removed.includes(id) ? bi('Removed', 'সরানো হয়েছে') : pick(value)}
+                  </button>
+                ) : (
+                  cleanText(pick(value), bi('[email]', '[ইমেইল]'), bi('[number]', '[নম্বর]')).text
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p role="status">
+          {left
+            ? bi(
+                left + ' private details left for manual review.',
+                num(left) + 'টি ব্যক্তিগত তথ্য নিজে সরাতে হবে।',
+              )
+            : bi(
+                'Only the general question is needed for the reply. Leave out the masked fields, too.',
+                'উত্তরের জন্য শুধু সাধারণ প্রশ্নটি দরকার। ঢাকা ঘরগুলোও বাদ দিন।',
+              )}
+        </p>
       </Card>
     </>
   );
 }
 
-/* ---------- 3. Real or fake? ---------- */
-const QUESTIONS: Question[] = [
+const QUESTIONS: (Question & { task?: Bi })[] = [
+  {
+    id: 'form',
+    name: { en: 'Public form', bn: 'প্রকাশ্য ফরম' },
+    task: {
+      en: 'I want to identify the required fields on a service form.',
+      bn: 'সেবা ফরমে কোন ঘরগুলো পূরণ করতে হয় তা জানতে চাই।',
+    },
+    options: [
+      { id: 'public', name: { en: 'Use the blank public form', bn: 'খালি প্রকাশ্য ফরম ব্যবহার করুন' } },
+      { id: 'filled', name: { en: 'Attach the filled application', bn: 'পূরণ করা আবেদন সংযুক্ত করুন' } },
+    ],
+    answer: 'public',
+    why: {
+      en: 'The blank form shows the required fields without exposing a person’s application.',
+      bn: 'খালি ফরমে প্রয়োজনীয় ঘরগুলো দেখা যায় এবং কারও আবেদন প্রকাশ পায় না।',
+    },
+  },
+  {
+    id: 'reply',
+    name: { en: 'Citizen reply', bn: 'নাগরিককে উত্তর' },
+    task: {
+      en: 'A long email thread contains one question about finding the right form.',
+      bn: 'দীর্ঘ ইমেইল আলাপে সঠিক ফরম খোঁজা নিয়ে একটি প্রশ্ন আছে।',
+    },
+    options: [
+      { id: 'email', name: { en: 'Copy the full email thread', bn: 'পুরো ইমেইল আলাপ কপি করুন' } },
+      { id: 'retype', name: { en: 'Retype only the general question', bn: 'শুধু সাধারণ প্রশ্নটি আবার লিখুন' } },
+    ],
+    answer: 'retype',
+    why: {
+      en: 'The question is enough to draft a general reply. Leave out old mail and case details.',
+      bn: 'সাধারণ উত্তর লেখার জন্য প্রশ্নটাই যথেষ্ট। পুরোনো ইমেইল ও আবেদনের ব্যক্তিগত তথ্য বাদ দিন।',
+    },
+  },
+  {
+    id: 'restricted',
+    name: { en: 'Restricted scan', bn: 'সীমিত প্রবেশাধিকারের স্ক্যান' },
+    task: {
+      en: 'A restricted file contains a scan of a completed application.',
+      bn: 'সীমিত প্রবেশাধিকারের ফাইলে একটি পূরণ করা আবেদনের স্ক্যান আছে।',
+    },
+    options: [
+      { id: 'replace', name: { en: 'Upload it after removing the name', bn: 'নাম সরিয়ে আপলোড করুন' } },
+      {
+        id: 'approved',
+        name: { en: 'Keep it in the office-approved workflow', bn: 'অফিসের অনুমোদিত কর্মপ্রবাহে রাখুন' },
+      },
+    ],
+    answer: 'approved',
+    why: {
+      en: 'A restricted record still needs the approved process. A name is only one identifying detail.',
+      bn: 'সীমিত প্রবেশাধিকারের নথিতে অনুমোদিত প্রক্রিয়াই অনুসরণ করতে হবে। নাম পরিচয় জানা যায় এমন তথ্যের শুধু একটি অংশ।',
+    },
+  },
   {
     id: 'call',
     name: { en: 'A phone call', bn: 'ফোনকল' },
@@ -264,26 +415,40 @@ function Scene({ id, answered }: { id: string; answered: boolean }) {
 }
 
 export function WhatNow() {
+  const { pick } = useT();
   return (
     <Quiz
       questions={QUESTIONS}
       ask={{ en: 'What do you do?', bn: 'আপনি কী করবেন?' }}
       retry={{ en: 'Try again.', bn: 'আবার চেষ্টা করুন।' }}
-      scene={({ id }, choice) => <Scene id={id} answered={choice !== undefined} />}
+      scene={({ id, task }, choice) =>
+        task ? (
+          <p className="office-paper">{pick(task)}</p>
+        ) : (
+          <Scene id={id} answered={choice !== undefined} />
+        )
+      }
     />
   );
 }
 
 /* ---------- 4. Clean a message ---------- */
-const SAMPLE: Bi = {
-  en: 'Write a reply to Sumi Ahmed. The phone number is 555 014 2378 and the email is customer@example.com. The order is three days late.',
-  bn: 'সুমি আহমেদকে একটি উত্তর লেখো। ফোন নম্বর ৫৫৫ ০১৪ ২৩৭৮ আর ইমেইল customer@example.com। অর্ডার তিন দিন দেরি হয়েছে।',
+const REQUEST: Bi = {
+  en: 'Draft a short citizen reply explaining how to find the information request form. Use the verified charter row.',
+  bn: 'তথ্য চাওয়ার ফরম কোথায় পাওয়া যায় তা জানিয়ে নাগরিককে একটি ছোট উত্তর লেখো। চার্টারের যাচাই করা সারি ব্যবহার করো।',
 };
 
 export function Cleaner() {
   const { bi, pick, num, lang } = useT();
   const [typed, setTyped] = useState<string | null>(null);
-  const value = typed ?? pick(SAMPLE);
+  const value =
+    typed ??
+    [
+      pick(REQUEST),
+      ...APPLICATION.filter(({ id }) => id !== 'request').map(
+        ({ label, value }) => pick(label) + ' — ' + pick(value),
+      ),
+    ].join('\n');
   const { text, removed } = cleanText(value.trim(), bi('[email]', '[ইমেইল]'), bi('[number]', '[নম্বর]'));
   return (
     <>
@@ -308,11 +473,11 @@ function ReviewRedaction({ text }: { text: string }) {
   const [output, setOutput] = useState(text);
   const [reviewed, setReviewed] = useState(false);
   return (
-    <Card title={bi('Partially redacted', 'কিছু তথ্য ঢেকে দেওয়া হয়েছে')}>
+    <Card title={bi('Partially redacted', 'কিছু তথ্য ঢেকে দেওয়া হয়েছে')} className="ss-review">
       <p>
         {bi(
-          'Remove names, addresses, passwords and any remaining private details from this copy.',
-          'এই কপি থেকে নাম, ঠিকানা, পাসওয়ার্ড এবং বাকি ব্যক্তিগত তথ্য সরান।',
+          'Keep only the general request. Remove names, case details, addresses and earlier email.',
+          'শুধু সাধারণ অনুরোধটি রাখুন। নাম, আবেদনের তথ্য, ঠিকানা ও আগের ইমেইল বাদ দিন।',
         )}
       </p>
       <label className="office-fields">
@@ -354,7 +519,10 @@ export function Remember() {
         {
           icon: 'lock',
           word: { en: 'Remove', bn: 'সরান' },
-          text: { en: 'Take out private details before you paste.', bn: 'পেস্ট করার আগে ব্যক্তিগত তথ্য সরান।' },
+          text: {
+            en: 'Check the text, attachment contents and earlier mail before sharing.',
+            bn: 'শেয়ার করার আগে লেখা, সংযুক্তি ও আগের ইমেইল দেখুন।',
+          },
         },
         {
           icon: 'check',

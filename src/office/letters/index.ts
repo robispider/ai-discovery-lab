@@ -1,8 +1,10 @@
 import type { OfficeContent } from '../types';
+import { LETTER_EXAMPLES } from '../example-prompts';
 import { AngryCustomer, BuildLetter, LetterMaker, Remember, ThreeReaders } from './slides';
 
 /** Lesson 6: letters and emails that suit their reader. */
 export const letters: OfficeContent = {
+  promptExamples: LETTER_EXAMPLES,
   guideTitle: { en: 'Match the reader', bn: 'পাঠক বুঝে লিখুন' },
   guide: [
     { term: { en: 'Colleague', bn: 'সহকর্মী' }, text: { en: 'Friendly and short', bn: 'আন্তরিক ও ছোট' } },

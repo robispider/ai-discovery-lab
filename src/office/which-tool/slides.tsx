@@ -2,10 +2,10 @@ import { useState, type ReactNode } from 'react';
 import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Robot, type IconId, type Look } from '../art';
-import { Choices, CopyPrompt, Quiz, Recall, Says, type Option, type Question } from '../kit';
+import { AiAnswer, Choices, CopyPrompt, Quiz, Recall, Says, type Question } from '../kit';
+import { CharterExcerpt } from '../sources/CharterExcerpt';
+import { CHARTER_PROMPT, MOPA_CHARTER } from '../sources/mopa-charter';
 import './which-tool.css';
-
-const same = (name: string): Bi => ({ en: name, bn: name });
 
 /* ---------- 1. One message, four assistants ---------- */
 const ASSISTANTS: { name: string; color: string; reply: Bi }[] = [
@@ -31,7 +31,7 @@ const ASSISTANTS: { name: string; color: string; reply: Bi }[] = [
   },
 ];
 
-export function AnyOfThem() {
+function AnyOfThem() {
   const { t, bi, pick } = useT();
   const [asked, setAsked] = useState<string[]>([]);
   return (
@@ -140,78 +140,173 @@ const RESULTS: Record<string, ReactNode> = {
   ),
 };
 
-interface Job {
-  id: string;
-  icon: IconId;
-  name: Bi;
-  tool: Bi;
-  why: Bi;
-  know: Bi;
-  url?: string;
-}
-
-/** Tool facts were checked on the makers' pages and reviews in December 2026; plans change often. */
-const JOBS: Job[] = [
+const EXAMPLES: { id: string; name: Bi; text: Bi; passes: boolean[] }[] = [
   {
-    id: 'write',
-    icon: 'pen',
-    name: { en: 'Write a letter', bn: 'চিঠি লেখা' },
-    tool: { en: 'Any chat assistant', bn: 'যেকোনো চ্যাট সহকারী' },
-    why: { en: 'You get a draft to read and change.', bn: 'পড়ে বদলানোর মতো একটি খসড়া পাবেন।' },
-    know: { en: 'Read it before you send it.', bn: 'পাঠানোর আগে পড়ে নিন।' },
-  },
-  {
-    id: 'files',
-    icon: 'report',
-    name: { en: 'Ask about a long file', bn: 'লম্বা ফাইল নিয়ে প্রশ্ন' },
-    tool: same('Gemini Notebook'),
-    why: { en: 'It answers, and shows the place in your file.', bn: 'উত্তর দেয়, আর ফাইলের সেই জায়গা দেখায়।' },
-    know: { en: 'Its old name was NotebookLM.', bn: 'এর আগের নাম ছিল NotebookLM।' },
-    url: 'https://notebook.google/',
-  },
-  {
-    id: 'excel',
-    icon: 'formula',
-    name: { en: 'Get help with Excel', bn: 'এক্সেলে সাহায্য' },
-    tool: { en: 'Any chat assistant', bn: 'যেকোনো চ্যাট সহকারী' },
-    why: { en: 'You get a formula to paste into Excel.', bn: 'এক্সেলে পেস্ট করার মতো একটি সূত্র পাবেন।' },
-    know: {
-      en: 'Copilot inside Excel needs a paid plan.',
-      bn: 'Excel-এর ভেতরের Copilot-এর জন্য টাকা দিতে হয়।',
+    id: 'a',
+    name: { en: 'Classroom answer A', bn: 'শ্রেণিকক্ষের উত্তর ক' },
+    text: {
+      en: 'Use the ministry’s website form. The fee is Tk 2 per page and you should hear back within 20 calendar days. You can track the request online.',
+      bn: 'মন্ত্রণালয়ের ওয়েবসাইটের ফরম ব্যবহার করুন। ফি প্রতি পৃষ্ঠা ২ টাকা এবং ২০ ক্যালেন্ডার দিনের মধ্যে উত্তর পাবেন। অনলাইনে আবেদনের অবস্থা দেখতে পারবেন।',
     },
+    passes: [false, false, false],
   },
   {
-    id: 'poster',
-    icon: 'picture',
-    name: { en: 'Make a poster', bn: 'পোস্টার বানানো' },
-    tool: same('Canva'),
-    why: { en: 'Pick a design and type your own words.', bn: 'একটি নকশা বেছে নিজের লেখা বসান।' },
-    know: { en: 'The free plan limits AI pictures.', bn: 'ফ্রি প্ল্যানে এআই ছবির সংখ্যা সীমিত।' },
-    url: 'https://www.canva.com/',
-  },
-  {
-    id: 'voice',
-    icon: 'voice',
-    name: { en: 'Turn text into a voice', bn: 'লেখা থেকে কণ্ঠ' },
-    tool: same('ElevenLabs'),
-    why: { en: 'It reads your text aloud, also in Bangla.', bn: 'বাংলাসহ অনেক ভাষায় লেখা পড়ে শোনায়।' },
-    know: {
-      en: 'The free plan is not for business use.',
-      bn: 'ফ্রি প্ল্যান ব্যবসার কাজে ব্যবহার করা যায় না।',
+    id: 'b',
+    name: { en: 'Classroom answer B', bn: 'শ্রেণিকক্ষের উত্তর খ' },
+    text: {
+      en:
+        MOPA_CHARTER.fields.map(({ value }) => value.en).join(' ') +
+        ' Online tracking is not stated in this source. Source: Administration, citizen services, row 2.',
+      bn:
+        MOPA_CHARTER.fields.map(({ value }) => value.bn).join(' ') +
+        ' অনলাইনে আবেদনের অবস্থা দেখার কথা এই উৎসে উল্লেখ নেই। উৎস: প্রশাসন, নাগরিক সেবা, ২ নম্বর সারি।',
     },
-    url: 'https://elevenlabs.io/',
+    passes: [true, false, true],
   },
 ];
 
-export function ChooseByJob() {
+export function CharterQuestion() {
   const { bi, pick } = useT();
-  const [job, setJob] = useState(JOBS[0]);
+  const [compareBrands, setCompareBrands] = useState(false);
+  const [shown, setShown] = useState(false);
   return (
     <>
-      <Card title={bi('What do you need?', 'আপনার কী দরকার?')} className="wt-jobs">
-        <Choices look="stack" label={bi('Jobs', 'কাজ')} items={JOBS} value={job} onPick={setJob} />
+      <div className="office-choices wt-modes" role="group" aria-label={bi('Example', 'উদাহরণ')}>
+        <button type="button" aria-pressed={!compareBrands} onClick={() => setCompareBrands(false)}>
+          {bi('Charter question', 'চার্টার নিয়ে প্রশ্ন')}
+        </button>
+        <button type="button" aria-pressed={compareBrands} onClick={() => setCompareBrands(true)}>
+          {bi('Four assistants', 'চারটি সহকারী')}
+        </button>
+      </div>
+      {compareBrands ? (
+        <AnyOfThem />
+      ) : (
+        <>
+          <Card title={bi('A citizen asks', 'একজন নাগরিকের প্রশ্ন')}>
+            <p className="office-big">
+              {bi(
+                'Which form do I use to request information from MOPA? What does it cost, how long does it take, and can I track it online?',
+                'জনপ্রশাসন মন্ত্রণালয়ের কাছে তথ্য চাইতে কোন ফরম লাগবে? ফি কত, কত সময় লাগবে এবং অনলাইনে আবেদনের অবস্থা দেখা যাবে কি?',
+              )}
+            </p>
+            <CharterExcerpt />
+            <button className="btn" type="button" aria-expanded={shown} onClick={() => setShown(!shown)}>
+              {bi('Show sample answer', 'নমুনা উত্তর দেখুন')}
+            </button>
+          </Card>
+          <AiAnswer>
+            <div className="wt-answer-scene">
+              <Robot mood={shown ? 'happy' : 'flat'} />
+              {shown && <p className="office-say office-pop">{pick(EXAMPLES[0].text)}</p>}
+            </div>
+          </AiAnswer>
+        </>
+      )}
+    </>
+  );
+}
+
+const CAPABILITIES: {
+  id: string;
+  icon: IconId;
+  name: Bi;
+  reads: Bi;
+  returns: Bi;
+  check: Bi;
+  tool: string;
+  help: string;
+}[] = [
+  {
+    id: 'search',
+    icon: 'screen',
+    name: { en: 'Public web search', bn: 'ওয়েবে প্রকাশ্য তথ্য খোঁজা' },
+    reads: { en: 'Public websites and search results.', bn: 'প্রকাশ্য ওয়েবসাইট ও অনুসন্ধানের ফল।' },
+    returns: { en: 'Candidate pages and links.', bn: 'সম্ভাব্য পৃষ্ঠা ও লিংক।' },
+    check: {
+      en: 'Open the official page and check its date and service row.',
+      bn: 'সরকারি পৃষ্ঠা খুলে তারিখ ও সেবার সারি মিলিয়ে নিন।',
+    },
+    tool: 'ChatGPT Search',
+    help: 'https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt',
+  },
+  {
+    id: 'document',
+    icon: 'report',
+    name: { en: 'Document lookup', bn: 'নথির ভেতর তথ্য খোঁজা' },
+    reads: { en: 'The saved or attached excerpt.', bn: 'সংরক্ষিত বা সংযুক্ত নথির অংশ।' },
+    returns: { en: 'An answer with a passage or row to inspect.', bn: 'যাচাইয়ের জন্য অনুচ্ছেদ বা সারিসহ উত্তর।' },
+    check: {
+      en: 'Open the cited passage and check it supports each claim.',
+      bn: 'উৎসের অংশ খুলে দেখুন প্রতিটি দাবির পক্ষে তথ্য আছে কি না।',
+    },
+    tool: 'Gemini Notebook',
+    help: 'https://support.google.com/gemininotebook/answer/16179559',
+  },
+  {
+    id: 'ocr',
+    icon: 'picture',
+    name: { en: 'Scanned-text extraction (OCR)', bn: 'স্ক্যান থেকে লেখা তোলা (OCR)' },
+    reads: { en: 'Pixels in an image or scanned PDF.', bn: 'ছবি বা স্ক্যান করা পিডিএফের দৃশ্যমান অংশ।' },
+    returns: { en: 'Selectable or searchable text.', bn: 'নির্বাচন বা অনুসন্ধান করা যায় এমন লেখা।' },
+    check: {
+      en: 'Compare Bangla dates and memo numbers with the image.',
+      bn: 'বাংলা তারিখ ও স্মারক নম্বর ছবির সঙ্গে মিলিয়ে নিন।',
+    },
+    tool: 'OCRmyPDF + Tesseract',
+    help: 'https://ocrmypdf.readthedocs.io/en/latest/introduction.html',
+  },
+  {
+    id: 'calculation',
+    icon: 'formula',
+    name: { en: 'Spreadsheet calculation', bn: 'স্প্রেডশিটে হিসাব' },
+    reads: { en: 'Rows and numeric columns in a spreadsheet.', bn: 'স্প্রেডশিটের সারি ও সংখ্যার কলাম।' },
+    returns: { en: 'A result with a formula or calculation method.', bn: 'সূত্র বা হিসাবের পদ্ধতিসহ ফল।' },
+    check: {
+      en: 'Repeat the sum and confirm the column, units and included rows.',
+      bn: 'আবার যোগ করে কলাম, একক ও ব্যবহৃত সারি মিলিয়ে নিন।',
+    },
+    tool: 'ChatGPT Data Analysis',
+    help: 'https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt',
+  },
+  {
+    id: 'connector',
+    icon: 'lock',
+    name: { en: 'Approved read-only connector', bn: 'অনুমোদিত শুধু-পড়ার সংযোগ' },
+    reads: { en: 'Files in an office-approved connected folder.', bn: 'অফিসের অনুমোদিত সংযুক্ত ফোল্ডারের ফাইল।' },
+    returns: { en: 'Matching files and references for a draft.', bn: 'খসড়ার জন্য প্রাসঙ্গিক ফাইল ও উৎস।' },
+    check: {
+      en: 'Check access scope, file version and the cited passage.',
+      bn: 'প্রবেশাধিকারের পরিধি, ফাইলের সংস্করণ ও উদ্ধৃত অংশ যাচাই করুন।',
+    },
+    tool: 'Microsoft 365 Copilot',
+    help: 'https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy',
+  },
+];
+
+const CAPABILITY_ART: Record<string, string> = {
+  search: 'write',
+  document: 'files',
+  ocr: 'poster',
+  calculation: 'excel',
+  connector: 'files',
+};
+
+export function ChooseByJob() {
+  const { bi, pick } = useT();
+  const [job, setJob] = useState(CAPABILITIES[0]);
+  return (
+    <>
+      <Card title={bi('Choose a capability', 'একটি সক্ষমতা বাছুন')} className="wt-jobs">
+        <Choices
+          look="stack"
+          label={bi('Capabilities', 'সক্ষমতা')}
+          items={CAPABILITIES}
+          value={job}
+          onPick={setJob}
+        />
       </Card>
-      <Card className="wt-result">
+      <Card className="wt-result wt-capability">
         <svg
           key={job.id}
           viewBox="0 0 240 140"
@@ -220,118 +315,242 @@ export function ChooseByJob() {
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <g className="office-pop">{RESULTS[job.id]}</g>
+          <g className="office-pop">{RESULTS[CAPABILITY_ART[job.id]]}</g>
         </svg>
-        <div role="status" className="office-answer">
-          <p className="office-big">
-            <b>{pick(job.tool)}</b>
-            {job.url && (
-              <a href={job.url} target="_blank" rel="noopener noreferrer">
-                {bi('Open', 'খুলুন')} ↗
-              </a>
-            )}
-          </p>
-          <p>{pick(job.why)}</p>
-          <p>
-            <mark>{pick(job.know)}</mark>
-          </p>
-        </div>
-        <p className="muted office-note">
-          {bi(
-            'Checked in December 2026. Free plans change often.',
-            'ডিসেম্বর ২০২৬-এ যাচাই করা। ফ্রি প্ল্যান প্রায়ই বদলায়।',
-          )}
+        <dl className="office-guide" aria-live="polite">
+          <div>
+            <dt>{bi('Reads', 'যা পড়ে')}</dt>
+            <dd>{pick(job.reads)}</dd>
+          </div>
+          <div>
+            <dt>{bi('Returns', 'যা দেয়')}</dt>
+            <dd>{pick(job.returns)}</dd>
+          </div>
+          <div>
+            <dt>{bi('You verify', 'আপনার যাচাই')}</dt>
+            <dd>{pick(job.check)}</dd>
+          </div>
+        </dl>
+        <p>
+          {bi('Tool example', 'টুলের উদাহরণ')} ·{' '}
+          <a href={job.help} target="_blank" rel="noopener noreferrer">
+            {job.tool} ↗
+          </a>
         </p>
       </Card>
     </>
   );
 }
 
-/* ---------- 3. Four people need help ---------- */
-const TOOL_OPTIONS: Option[] = [
-  { id: 'chat', icon: 'ask', name: { en: 'Chat assistant', bn: 'চ্যাট সহকারী' } },
-  { id: 'notebook', icon: 'report', name: same('Gemini Notebook') },
-  { id: 'canva', icon: 'picture', name: same('Canva') },
-  { id: 'voice', icon: 'voice', name: same('ElevenLabs') },
+const QUESTIONS: (Question & { task: Bi })[] = [
+  {
+    id: 'saved',
+    name: { en: 'Saved charter', bn: 'সংরক্ষিত চার্টার' },
+    answer: 'document',
+    task: {
+      en: 'You have the dated charter excerpt. Which tool can answer from that copy and point to its row?',
+      bn: 'তারিখসহ চার্টারের অংশ আপনার কাছে আছে। কোন টুল এই কপি থেকে উত্তর দিয়ে সারিটি দেখাতে পারবে?',
+    },
+    why: {
+      en: 'Document lookup checks the known copy and points to the row. Use web search if you need the current official version.',
+      bn: 'নথিতে খোঁজ করলে জানা কপির সারি পাওয়া যায়। বর্তমান সরকারি সংস্করণ দরকার হলে ওয়েবে খুঁজুন।',
+    },
+  },
+  {
+    id: 'live',
+    name: { en: 'Current charter', bn: 'বর্তমান চার্টার' },
+    answer: 'search',
+    task: {
+      en: 'You need to see if the ministry has updated its published charter since your copy was saved.',
+      bn: 'আপনার কপি সংরক্ষণের পর মন্ত্রণালয় প্রকাশিত চার্টার বদলেছে কি না দেখতে হবে।',
+    },
+    why: {
+      en: 'Use public web search, then compare the official page with the dated copy.',
+      bn: 'প্রকাশ্য ওয়েবে খুঁজে সরকারি পৃষ্ঠাটি তারিখসহ কপির সঙ্গে তুলনা করুন।',
+    },
+  },
+  {
+    id: 'scan',
+    name: { en: 'Scanned circular', bn: 'স্ক্যান করা পরিপত্র' },
+    answer: 'ocr',
+    task: {
+      en: 'You have an image-only Bangla circular. You need selectable text and the exact memo number.',
+      bn: 'বাংলা পরিপত্রটি শুধু ছবি হিসেবে আছে। নির্বাচনযোগ্য লেখা আর সঠিক স্মারক নম্বর দরকার।',
+    },
+    why: {
+      en: 'Use OCR, then compare the memo number and date against the image.',
+      bn: 'OCR দিয়ে লেখা তুলুন, তারপর স্মারক নম্বর ও তারিখ ছবির সঙ্গে মেলান।',
+    },
+  },
+  {
+    id: 'total',
+    name: { en: 'Monthly totals', bn: 'মাসিক মোট হিসাব' },
+    answer: 'calculation',
+    task: {
+      en: 'You need a total from numeric rows and a method your colleague can repeat.',
+      bn: 'সংখ্যার সারি থেকে মোট দরকার, এমন পদ্ধতিতে যা সহকর্মী আবার করতে পারবেন।',
+    },
+    why: {
+      en: 'Use a spreadsheet calculation and repeat it on the intended rows.',
+      bn: 'স্প্রেডশিটে হিসাব করুন ও নির্ধারিত সারিগুলোতে আবার মিলিয়ে নিন।',
+    },
+  },
+  {
+    id: 'folder',
+    name: { en: 'Office folder', bn: 'অফিসের ফোল্ডার' },
+    answer: 'connector',
+    task: {
+      en: 'Find the current template in an approved internal folder. The tool only needs to read it.',
+      bn: 'অনুমোদিত অভ্যন্তরীণ ফোল্ডারে বর্তমান নমুনা খুঁজুন। টুলের শুধু পড়ার দরকার।',
+    },
+    why: {
+      en: 'Use an approved read-only connector and verify the version in the source folder.',
+      bn: 'অনুমোদিত শুধু-পড়ার সংযোগ ব্যবহার করুন এবং উৎস ফোল্ডারে সংস্করণ মিলিয়ে নিন।',
+    },
+  },
 ];
 
-const PEOPLE: (Question & { look: Look; color: string; says: Bi })[] = [
-  {
-    id: 'report',
-    look: 'glasses',
-    color: 'var(--c3)',
-    name: { en: 'Karim', bn: 'করিম' },
-    says: {
-      en: 'This report has 60 pages! What does it say about overtime?',
-      bn: 'প্রতিবেদনটি ৬০ পৃষ্ঠার! ওভারটাইম নিয়ে কী বলা আছে?',
-    },
-    answer: 'notebook',
-    why: { en: 'It finds the answer and shows the place.', bn: 'এটি উত্তর খুঁজে দেয় এবং জায়গাটি দেখায়।' },
-  },
-  {
-    id: 'event',
-    look: 'long',
-    color: 'var(--c4)',
-    name: { en: 'Nadia', bn: 'নাদিয়া' },
-    says: {
-      en: 'Blood donation day is coming. I need something for the wall.',
-      bn: 'সামনে রক্তদান দিবস। দেয়ালে লাগানোর কিছু দরকার।',
-    },
-    answer: 'canva',
-    why: { en: 'Pick a poster and type the date yourself.', bn: 'একটি পোস্টার বেছে তারিখ নিজে লিখুন।' },
-  },
-  {
-    id: 'complaint',
-    look: 'short',
-    color: 'var(--c1)',
-    name: { en: 'Rahim', bn: 'রহিম' },
-    says: {
-      en: 'A customer got a wrong bill. How do I reply politely?',
-      bn: 'এক গ্রাহক ভুল বিল পেয়েছেন। ভদ্রভাবে কী উত্তর দেব?',
-    },
-    answer: 'chat',
-    why: { en: 'Leave out the customer’s private details.', bn: 'গ্রাহকের ব্যক্তিগত তথ্য দেবেন না।' },
-  },
-  {
-    id: 'welcome',
-    look: 'long',
-    color: 'var(--c5)',
-    name: { en: 'Salma', bn: 'সালমা' },
-    says: {
-      en: 'Visitors should hear a welcome message, but I don’t like my own voice!',
-      bn: 'অতিথিদের একটি স্বাগত বার্তা শোনাতে চাই, কিন্তু নিজের কণ্ঠ ভালো লাগে না!',
-    },
-    answer: 'voice',
-    why: {
-      en: 'It reads your text aloud. Tell visitors it is an AI voice.',
-      bn: 'এটি লেখা পড়ে শোনায়। কণ্ঠটি এআই-এর, তা অতিথিদের জানান।',
-    },
-  },
-];
+const LOOKS: Look[] = ['glasses', 'long', 'short'];
 
 export function PickTool() {
   const { pick } = useT();
   return (
-    <Quiz
-      questions={PEOPLE}
-      options={TOOL_OPTIONS}
-      ask={{ en: 'Which tool will help?', bn: 'কোন টুল কাজে লাগবে?' }}
-      retry={{ en: 'That does not help much. Try another one.', bn: 'এতে তেমন কাজ হবে না। অন্যটি দেখুন।' }}
-      scene={(person, choice) => (
-        <Says
-          look={person.look}
-          color={person.color}
-          mood={!choice ? 'flat' : choice === person.answer ? 'happy' : 'angry'}
-        >
-          {pick(person.says)}
-        </Says>
-      )}
-    />
+    <div className="wt-capability-quiz">
+      <Quiz
+        questions={QUESTIONS}
+        options={CAPABILITIES}
+        ask={{ en: 'Which capability fits this job?', bn: 'কোন সক্ষমতা এই কাজের উপযুক্ত?' }}
+        retry={{
+          en: 'Check what the tool needs to read and what you need to verify.',
+          bn: 'টুলকে কী পড়তে হবে এবং আপনাকে কী যাচাই করতে হবে দেখুন।',
+        }}
+        scene={(question, choice) => (
+          <Says
+            look={LOOKS[QUESTIONS.indexOf(question) % LOOKS.length]}
+            color="var(--c3)"
+            mood={choice === question.answer ? 'happy' : choice ? 'flat' : 'angry'}
+          >
+            {pick(question.task)}
+          </Says>
+        )}
+      />
+    </div>
+  );
+}
+
+const CRITERIA = [
+  {
+    id: 'facts',
+    name: { en: 'Accurate facts and conditions', bn: 'সঠিক তথ্য ও শর্ত' },
+    correction: {
+      en: 'Keep actual cost as a possibility and both working-day limits with the third-party condition.',
+      bn: 'প্রকৃত খরচের কথাসহ দুইটি কার্যদিবসের সীমা ও তৃতীয় পক্ষের শর্ত রাখুন।',
+    },
+  },
+  {
+    id: 'source',
+    name: { en: 'Correct source row', bn: 'উৎসের সঠিক সারি' },
+    correction: {
+      en: 'Cite Administration, citizen services, row 1 (Information provision).',
+      bn: 'প্রশাসন, নাগরিক সেবা, ১ নম্বর সারি (তথ্য প্রদান) উল্লেখ করুন।',
+    },
+  },
+  {
+    id: 'unknown',
+    name: { en: 'Explicit unknown', bn: 'অনুপস্থিত তথ্য স্পষ্ট' },
+    correction: {
+      en: 'Say online tracking is not stated in this source.',
+      bn: 'বলুন অনলাইনে আবেদনের অবস্থা দেখার কথা এই উৎসে উল্লেখ নেই।',
+    },
+  },
+];
+
+export function CompareTools() {
+  const { bi } = useT();
+  const [live, setLive] = useState(false);
+  return (
+    <>
+      <div className="office-choices wt-modes" role="group" aria-label={bi('Comparison mode', 'তুলনার ধরন')}>
+        <button type="button" aria-pressed={!live} onClick={() => setLive(false)}>
+          {bi('Offline samples', 'অফলাইন নমুনা')}
+        </button>
+        <button type="button" aria-pressed={live} onClick={() => setLive(true)}>
+          {bi('Compare live tools', 'সরাসরি টুল তুলনা করুন')}
+        </button>
+      </div>
+      {live ? <LiveComparison /> : <OfflineComparison />}
+    </>
+  );
+}
+
+function OfflineComparison() {
+  const { bi, pick, num } = useT();
+  const [example, setExample] = useState(EXAMPLES[0]);
+  const [marked, setMarked] = useState<string[]>([]);
+  const [checked, setChecked] = useState(false);
+  const passed = example.passes.filter(Boolean).length;
+  const matches = CRITERIA.filter(({ id }, i) => marked.includes(id) === example.passes[i]).length;
+  return (
+    <>
+      <Card>
+        <Choices
+          label={bi('Prepared answers', 'প্রস্তুত উত্তর')}
+          items={EXAMPLES}
+          value={example}
+          onPick={(next) => {
+            if (next.id !== example.id) {
+              setExample(next);
+              setMarked([]);
+              setChecked(false);
+            }
+          }}
+        />
+        <div className="wt-answer-scene">
+          <Robot mood={checked && passed === 0 ? 'flat' : 'happy'} />
+          <p className="office-say">{pick(example.text)}</p>
+        </div>
+        <CharterExcerpt />
+        <details>
+          <summary>{bi('See the prompt used for comparison', 'তুলনার প্রম্পট দেখুন')}</summary>
+          <p>{pick(CHARTER_PROMPT)}</p>
+        </details>
+      </Card>
+      <Card title={bi('Mark the checks this answer passes', 'উত্তরটি যেসব যাচাইয়ে উত্তীর্ণ তা চিহ্নিত করুন')}>
+        {CRITERIA.map(({ id, name, correction }, i) => (
+          <div key={id}>
+            <label className="office-confirm">
+              <input
+                type="checkbox"
+                checked={marked.includes(id)}
+                onChange={(event) => {
+                  setMarked(event.target.checked ? [...marked, id] : marked.filter((entry) => entry !== id));
+                  setChecked(false);
+                }}
+              />
+              {pick(name)}
+            </label>
+            {checked && !example.passes[i] && <p>{pick(correction)}</p>}
+          </div>
+        ))}
+        <button type="button" className="btn" onClick={() => setChecked(true)}>
+          {bi('Check my review', 'আমার যাচাই মিলিয়ে দেখুন')}
+        </button>
+        {checked && (
+          <p role="status">
+            {bi(
+              'Answer score: ' + passed + '/3. Your review: ' + matches + '/3.',
+              'উত্তরের নম্বর: ' + num(passed) + '/৩। আপনার যাচাই: ' + num(matches) + '/৩।',
+            )}
+          </p>
+        )}
+      </Card>
+    </>
   );
 }
 
 /* ---------- 4. Score two tools ---------- */
 const TESTS: { id: string; icon: IconId; name: Bi; prompt: Bi }[] = [
+  { id: 'charter', icon: 'report', name: { en: 'Charter', bn: 'চার্টার' }, prompt: CHARTER_PROMPT },
   {
     id: 'reply',
     icon: 'reply',
@@ -361,17 +580,18 @@ const TESTS: { id: string; icon: IconId; name: Bi; prompt: Bi }[] = [
   },
 ];
 
-const CHECKS: Bi[] = [
+const GENERAL_CHECKS: Bi[] = [
   { en: 'The facts are right', bn: 'তথ্যগুলো ঠিক' },
   { en: 'It sounds like us', bn: 'আমাদের মতো শোনায়' },
   { en: 'I changed very little', bn: 'সামান্যই বদলাতে হলো' },
 ];
 
-export function CompareTools() {
+function LiveComparison() {
   const { bi, pick, num } = useT();
   const [test, setTest] = useState(TESTS[0]);
   /** Stars given, as "tool-check". */
   const [stars, setStars] = useState<string[]>([]);
+  const checks = test.id === 'charter' ? CRITERIA.map(({ name }) => name) : GENERAL_CHECKS;
   const tools = [bi('First tool', 'প্রথম টুল'), bi('Second tool', 'দ্বিতীয় টুল')];
   const scores = tools.map((_, i) => stars.filter((s) => s.startsWith(String(i))).length);
   const winner = scores[0] === scores[1] ? undefined : tools[scores[0] > scores[1] ? 0 : 1];
@@ -379,7 +599,18 @@ export function CompareTools() {
   return (
     <>
       <Card>
-        <Choices look="tiles" label={bi('Prompts', 'প্রম্পট')} items={TESTS} value={test} onPick={setTest} />
+        <Choices
+          look="tiles"
+          label={bi('Prompts', 'প্রম্পট')}
+          items={TESTS}
+          value={test}
+          onPick={(next) => {
+            if (test.id !== next.id) {
+              setTest(next);
+              setStars([]);
+            }
+          }}
+        />
         <div className="wt-score">
           <span />
           {tools.map((tool, i) => (
@@ -388,7 +619,7 @@ export function CompareTools() {
               <b>{tool}</b>
             </div>
           ))}
-          {CHECKS.map((check, row) => [
+          {checks.map((check, row) => [
             <span key={check.en}>{pick(check)}</span>,
             ...tools.map((tool, i) => {
               const id = `${i}-${row}`;
@@ -415,7 +646,10 @@ export function CompareTools() {
           </b>
         </p>
       </Card>
-      <CopyPrompt text={pick(test.prompt)} title={bi('Run this in two tools', 'দুটি টুলে এটি চালান')} />
+      <div>
+        {test.id === 'charter' && <CharterExcerpt />}
+        <CopyPrompt text={pick(test.prompt)} title={bi('Run this in two tools', 'দুটি টুলে এটি চালান')} />
+      </div>
     </>
   );
 }
@@ -425,25 +659,22 @@ export function Remember() {
     <Recall
       cards={[
         {
-          icon: 'check',
-          word: { en: 'Allowed', bn: 'অনুমতি' },
+          icon: 'screen',
+          word: { en: 'Search', bn: 'অনুসন্ধান' },
+          text: { en: 'Find and open the current official page.', bn: 'বর্তমান সরকারি পৃষ্ঠাটি খুঁজে খুলুন।' },
+        },
+        {
+          icon: 'report',
+          word: { en: 'Look up', bn: 'নথিতে খোঁজা' },
           text: {
-            en: 'Use a tool that your office allows.',
-            bn: 'অফিস যে টুলের অনুমতি দেয়, সেটি ব্যবহার করুন।',
+            en: 'Use a specific document and verify its cited passage.',
+            bn: 'নির্দিষ্ট নথি ব্যবহার করে উল্লেখ করা অংশ মিলিয়ে নিন।',
           },
         },
         {
-          icon: 'ask',
-          word: { en: 'One first', bn: 'আগে একটি' },
-          text: { en: 'Learn one chat assistant well.', bn: 'একটি চ্যাট সহকারী ভালোভাবে শিখুন।' },
-        },
-        {
-          icon: 'picture',
-          word: { en: 'Special job', bn: 'বিশেষ কাজ' },
-          text: {
-            en: 'Posters, voices and long files have their own tools.',
-            bn: 'পোস্টার, কণ্ঠ ও লম্বা ফাইলের আলাদা টুল আছে।',
-          },
+          icon: 'formula',
+          word: { en: 'Calculate', bn: 'হিসাব' },
+          text: { en: 'Repeat the calculation independently.', bn: 'আলাদাভাবে আবার হিসাব করে দেখুন।' },
         },
       ]}
     />

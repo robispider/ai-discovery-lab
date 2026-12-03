@@ -1,10 +1,12 @@
 import type { OfficeContent } from '../types';
+import { EXCEL_EXAMPLES } from '../example-prompts';
 import { AddByHand, Remember, SayItInWords, SheetMaker, TranslateBack } from './slides';
 
 const same = (name: string) => ({ en: name, bn: name });
 
 /** Lesson 8: formulas in plain words, and translations checked by turning them back. */
 export const excel: OfficeContent = {
+  promptExamples: EXCEL_EXAMPLES,
   guideTitle: { en: 'Four useful formulas', bn: 'চারটি কাজের সূত্র' },
   guide: [
     { term: same('SUM'), text: { en: 'Adds everything', bn: 'সব যোগ করে' } },

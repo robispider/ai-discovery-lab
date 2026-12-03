@@ -1,4 +1,34 @@
 /* Four assistants, one question */
+.wt-modes {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.wt-answer-scene {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 0.6em;
+  align-items: end;
+}
+
+.wt-answer-scene .office-robot {
+  width: 3em;
+}
+
+.office-slide .wt-capability > svg {
+  min-height: max(100%, 6em);
+}
+
+.office-slide .wt-capability-quiz .office-quiz {
+  font-size: 1em;
+}
+
+@media (min-width: 861px) {
+  .wt-capability-quiz .office-options.one {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .office-slide .wt-ask {
   grid-column: 1 / -1;
   grid-template-rows: auto minmax(0, 1fr) auto;

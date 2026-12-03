@@ -1,10 +1,20 @@
 import type { OfficeContent } from '../types';
+import { FullFlow } from './FullFlow';
 import { NextWord, Remember, RoughNotes, SortTasks, YourNotes } from './slides';
 import { ContextDemo, ModelDemo, OutputDemo, PromptDemo, TokenDemo } from './terms';
 
 /** Lesson 1: how AI writes, and what to check. */
 export const aiBasics: OfficeContent = {
   guideTitle: { en: 'Five words to know', bn: 'পাঁচটি শব্দ জেনে রাখুন' },
+  fullFlow: {
+    label: { en: 'Full flow', bn: 'পুরো প্রক্রিয়া' },
+    title: { en: 'How the full AI process works', bn: 'পুরো এআই প্রক্রিয়া যেভাবে কাজ করে' },
+    brief: {
+      en: 'Watch a prompt travel from your PC across the internet into tokens, the AI model, and back as a draft. Tap any stage to pause and inspect.',
+      bn: 'আপনার পিসি থেকে ইন্টারনেট হয়ে টোকেন, এআই মডেল ও আবার পিসিতে উত্তর ফেরার পুরো যাত্রা দেখুন। থামিয়ে দেখতে যেকোনো ধাপে চাপ দিন।',
+    },
+    View: FullFlow,
+  },
   guide: [
     {
       id: 'model',

@@ -1,8 +1,10 @@
 import type { OfficeContent } from '../types';
+import { POSTER_EXAMPLES } from '../example-prompts';
 import { BadPoster, EventMaker, PosterStudio, Remember, StampIt } from './slides';
 
 /** Lesson 9: posters, video and voice, and when to say that AI made them. */
 export const posters: OfficeContent = {
+  promptExamples: POSTER_EXAMPLES,
   guideTitle: { en: 'Before you publish', bn: 'প্রকাশের আগে' },
   guide: [
     { term: { en: 'Letters', bn: 'বানান' }, text: { en: 'Read every word', bn: 'প্রতিটি শব্দ পড়ুন' } },

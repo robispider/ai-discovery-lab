@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Bi } from '../i18n';
 
-export type OfficeGroupId = 'start' | 'prompting' | 'daily' | 'assistant';
+export type OfficeGroupId = 'start' | 'prompting' | 'daily' | 'assistant' | 'work';
 
 /** The five slides of every office lesson, always in this order. */
 export const SLIDES = ['problem', 'see', 'try', 'use', 'remember'] as const;
@@ -16,10 +16,29 @@ export interface GuideItem {
   Demo?: ComponentType;
 }
 
+export interface OfficePromptExample {
+  id: string;
+  title: Bi;
+  prompt: Bi;
+  check: Bi;
+}
+
 export interface OfficeContent {
   guideTitle?: Bi;
+  promptExamples?: readonly OfficePromptExample[];
   /** A few terms to keep in view beside every slide. */
   guide: GuideItem[];
+  /** Optional full-stage interactive screen for this lesson (e.g. process animation or style guide). */
+  fullFlow?: {
+    /** Optional short badge glyph shown on the cycle button and panel CTA (defaults to ▶). */
+    badge?: string;
+    label: Bi;
+    title: Bi;
+    /** Optional short subtitle shown under the title in the right-hand panel CTA. */
+    subtitle?: Bi;
+    brief: Bi;
+    View: ComponentType;
+  };
   /** `brief` is the one line above the slide that says what to do. */
   slides: Record<SlideId, { brief: Bi; View: ComponentType }>;
 }

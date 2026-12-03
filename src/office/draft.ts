@@ -21,60 +21,86 @@ export interface DraftPart {
   fields: DraftField[];
 }
 
-export const NAME: DraftField = {
-  id: 'name',
-  icon: 'person',
-  name: { en: 'Name of your assistant', bn: 'সহকারীর নাম' },
-  start: { en: 'Letter Helper', bn: 'চিঠি সহকারী' },
-};
-
-/** Lesson 11 */
+/** How the assistant writes. Learners fill these parts in lesson 12. */
 export const RULES: DraftPart = {
   id: 'rules',
   name: { en: 'Rules', bn: 'নিয়ম' },
   fields: [
     {
-      id: 'job',
-      icon: 'person',
-      name: { en: 'Its job', bn: 'কাজ' },
-      start: {
-        en: 'You write notices and emails for our office.',
-        bn: 'তুমি আমাদের অফিসের নোটিশ ও ইমেইল লেখো।',
-      },
+      id: 'language',
+      icon: 'translate',
+      name: { en: 'Language', bn: 'ভাষা' },
+      start: { en: 'Write in Bangla, unless I ask for English.', bn: 'বাংলায় লেখো, ইংরেজি চাইলে ইংরেজিতে।' },
     },
     {
       id: 'style',
       icon: 'words',
-      name: { en: 'Its style', bn: 'ভাষা' },
+      name: { en: 'Style', bn: 'ধরন' },
       start: {
         en: 'Use simple, polite words. Stay under 100 words.',
         bn: 'সহজ ও ভদ্র ভাষায়, ১০০ শব্দের মধ্যে লেখো।',
       },
     },
     {
-      id: 'always',
-      icon: 'check',
-      name: { en: 'Always', bn: 'সব সময়' },
-      start: {
-        en: 'Ask me if a date or name is missing.',
-        bn: 'তারিখ বা নাম না থাকলে আমাকে জিজ্ঞেস করো।',
-      },
-    },
-    {
       id: 'never',
       icon: 'lock',
       name: { en: 'Never', bn: 'কখনো নয়' },
-      start: { en: 'Never invent facts, names or rules.', bn: 'কখনো তথ্য, নাম বা নিয়ম বানিয়ে লিখো না।' },
+      start: {
+        en: 'Never invent a fact. If one is missing, write [blank].',
+        bn: 'তথ্য বানিয়ে লিখবে না। তথ্য না থাকলে [ফাঁকা] লেখো।',
+      },
     },
   ],
 };
 
-/** Lesson 12 */
-export const FACTS: DraftPart = {
-  id: 'facts',
-  name: { en: 'Facts', bn: 'তথ্য' },
+/** What each paper looks like. */
+export const FORMAT: DraftPart = {
+  id: 'format',
+  name: { en: 'Format', bn: 'ছক' },
   labelled: true,
   fields: [
+    {
+      id: 'notice',
+      icon: 'notice',
+      name: { en: 'Notice', bn: 'নোটিশ' },
+      start: {
+        en: 'Memo number and date, subject, message, post of the signer, office name',
+        bn: 'স্মারক নম্বর ও তারিখ, বিষয়, মূল কথা, স্বাক্ষরকারীর পদ, অফিসের নাম',
+      },
+    },
+    {
+      id: 'reply',
+      icon: 'reply',
+      name: { en: 'Reply', bn: 'জবাব' },
+      start: {
+        en: 'Memo number and date, subject, the answer first, post of the signer',
+        bn: 'স্মারক নম্বর ও তারিখ, বিষয়, শুরুতেই উত্তর, স্বাক্ষরকারীর পদ',
+      },
+    },
+    {
+      id: 'minutes',
+      icon: 'list',
+      name: { en: 'Minutes', bn: 'কার্যবিবরণী' },
+      start: {
+        en: 'Date, people present, numbered decisions, who does each one and by when',
+        bn: 'তারিখ, উপস্থিতি, নম্বরসহ সিদ্ধান্ত, কে করবেন ও কবের মধ্যে',
+      },
+    },
+  ],
+};
+
+/** Facts about the learner's office. */
+export const INFO: DraftPart = {
+  id: 'info',
+  name: { en: 'Office information', bn: 'অফিসের তথ্য' },
+  labelled: true,
+  fields: [
+    {
+      id: 'office',
+      icon: 'home',
+      name: { en: 'Office', bn: 'অফিস' },
+      hint: { en: 'Shapla Union Parishad', bn: 'শাপলা ইউনিয়ন পরিষদ' },
+    },
     {
       id: 'hours',
       icon: 'invite',
@@ -83,80 +109,23 @@ export const FACTS: DraftPart = {
     },
     {
       id: 'services',
-      icon: 'list',
-      name: { en: 'What we do', bn: 'আমাদের সেবা' },
-      hint: { en: 'Lend books, run reading classes', bn: 'বই ধার দেওয়া, পাঠচক্র চালানো' },
-    },
-    {
-      id: 'prices',
       icon: 'money',
-      name: { en: 'Prices', bn: 'ফি' },
-      hint: { en: 'Late books: 5 taka a day', bn: 'দেরিতে বই ফেরত: দিনে ৫ টাকা' },
+      name: { en: 'Services and fees', bn: 'সেবা ও ফি' },
+      hint: { en: 'Birth registration at age 2: 25 taka', bn: '২ বছর বয়সে জন্ম নিবন্ধন: ২৫ টাকা' },
     },
     {
-      id: 'checked',
-      icon: 'check',
-      name: { en: 'Last checked', bn: 'শেষ যাচাই' },
-      hint: { en: 'Today’s date', bn: 'আজকের তারিখ' },
-    },
-  ],
-};
-
-/** Lesson 13 */
-export const TASK: DraftPart = {
-  id: 'task',
-  name: { en: 'Task', bn: 'কাজের ধাপ' },
-  fields: [
-    {
-      id: 'when',
-      icon: 'bolt',
-      name: { en: 'When', bn: 'কখন' },
-      start: { en: 'When I give you notes from a meeting:', bn: 'আমি সভার নোট দিলে:' },
-    },
-    {
-      id: 'read',
-      icon: 'report',
-      name: { en: 'Read', bn: 'পড়ো' },
-      start: { en: 'Read only those notes and my calendar.', bn: 'শুধু সেই নোট ও আমার ক্যালেন্ডার পড়ো।' },
-    },
-    {
-      id: 'make',
-      icon: 'pen',
-      name: { en: 'Make', bn: 'বানাও' },
-      start: { en: 'Draft an email to the team.', bn: 'দলের জন্য একটি ইমেইলের খসড়া লেখো।' },
-    },
-    {
-      id: 'stop',
-      icon: 'lock',
-      name: { en: 'Stop', bn: 'থামো' },
-      start: {
-        en: 'Show me the draft. Do not send it until I say yes.',
-        bn: 'আমাকে খসড়া দেখাও। আমি হ্যাঁ না বলা পর্যন্ত পাঠাবে না।',
-      },
-    },
-  ],
-};
-
-/** Lesson 14 */
-export const CARE: DraftPart = {
-  id: 'care',
-  name: { en: 'Care', bn: 'দেখাশোনা' },
-  labelled: true,
-  fields: [
-    {
-      id: 'owner',
+      id: 'signer',
       icon: 'person',
-      name: { en: 'Who looks after it', bn: 'কে দেখাশোনা করেন' },
-      hint: { en: 'A job title, such as office manager', bn: 'পদের নাম, যেমন অফিস ব্যবস্থাপক' },
-    },
-    {
-      id: 'next',
-      icon: 'invite',
-      name: { en: 'Next check', bn: 'পরের যাচাই' },
-      hint: { en: 'A date next month', bn: 'আগামী মাসের একটি তারিখ' },
+      name: { en: 'Post of the signer', bn: 'স্বাক্ষরকারীর পদ' },
+      hint: { en: 'Administrative Officer', bn: 'প্রশাসনিক কর্মকর্তা' },
     },
   ],
 };
+
+export const PROJECT_NAME: Bi = { en: 'Office Helper', bn: 'অফিস সহকারী' };
+
+/** The file that holds the office information, in every tool. */
+export const INFO_FILE = 'office-information.txt';
 
 interface DraftState {
   /** What the learner typed, by field id. */
@@ -165,7 +134,7 @@ interface DraftState {
   reset: () => void;
 }
 
-/** The assistant a learner builds in lessons 11 to 14. It stays in this browser. */
+/** The project a learner prepares in lesson 12 and sets up in lessons 13 to 15. It stays in this browser. */
 export const useDraft = create<DraftState>()(
   persist(
     (set) => ({
@@ -177,7 +146,7 @@ export const useDraft = create<DraftState>()(
   ),
 );
 
-/** Reads the assistant: one field as it stands, or a whole part ready to copy. */
+/** Reads the project: one field as it stands, or a whole part ready to copy. */
 export function useDraftText() {
   const { pick } = useT();
   const typed = useDraft((s) => s.typed);
@@ -187,5 +156,13 @@ export function useDraftText() {
       .filter((f) => field(f).trim())
       .map((f) => (labelled ? `${pick(f.name)}: ` : '') + field(f).trim())
       .join('\n');
-  return { field, part };
+  /** Rules and format together, as they go into the tool. */
+  const instructions = [
+    ...[RULES, FORMAT].map((p) => `${pick(p.name)}\n${part(p)}`),
+    pick({
+      en: `Facts about our office are in ${INFO_FILE}. Read it before you write.`,
+      bn: `অফিসের তথ্য ${INFO_FILE} ফাইলে আছে। লেখার আগে সেটি পড়ো।`,
+    }),
+  ].join('\n\n');
+  return { field, part, instructions };
 }

@@ -49,7 +49,8 @@ describe('what-ai-can-do interactive terminology and slides', () => {
     expect(within(stage).getByText('able')).toBeInTheDocument();
 
     // Switch to Model from the right-hand Quick guide panel — renders inside the main stage.
-    await user.click(within(guide).getByRole('button', { name: /Model/ }));
+    const words = within(guide).getByRole('group', { name: 'Five words to know' });
+    await user.click(within(words).getByRole('button', { name: /Model/ }));
     expect(within(stage).getByText('App vs Model')).toBeInTheDocument();
 
     // Return to Step 1 and confirm the sticky note stayed given.
@@ -79,5 +80,30 @@ describe('what-ai-can-do interactive terminology and slides', () => {
 
     await user.click(screen.getByRole('button', { name: /Preview sample AI output/ }));
     expect(screen.getByText(/Please be informed that main gate closed/)).toBeInTheDocument();
+  });
+
+  it('animates and steps through the full PC → Internet → Token → Model → PC flow in the main stage', async () => {
+    const user = userEvent.setup();
+    renderLesson();
+
+    const stage = screen.getByRole('region', { name: "What AI can and can't do" });
+    await user.click(within(stage).getByRole('button', { name: /Full flow/ }));
+    expect(within(stage).getByText('You type a prompt on your PC')).toBeInTheDocument();
+
+    await user.click(within(stage).getByRole('button', { name: '2. Internet' }));
+    expect(within(stage).getByText(/Encrypted packet in transit/)).toBeInTheDocument();
+
+    await user.click(within(stage).getByRole('button', { name: '3. Tokens' }));
+    expect(within(stage).getByText(/tokens created from your prompt/)).toBeInTheDocument();
+
+    await user.click(within(stage).getByRole('button', { name: '4. Model' }));
+    expect(within(stage).getByText(/Next-word odds/)).toBeInTheDocument();
+
+    await user.click(within(stage).getByRole('button', { name: '6. Your PC' }));
+    expect(within(stage).getByText(/On your PC screen/)).toBeInTheDocument();
+
+    // Jumping from a flow stage to its interactive terminology studio works seamlessly.
+    await user.click(within(stage).getByRole('button', { name: /Explore Output/ }));
+    expect(within(stage).getByText('Shape the same facts')).toBeInTheDocument();
   });
 });

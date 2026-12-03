@@ -3,6 +3,7 @@ import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Face, type IconId, type Look, type Mood } from '../art';
 import { Choices, CopyPrompt, Quiz, Recall, Says, type Option, type Question } from '../kit';
+import { MEMO_DRAFT } from '../example-prompts';
 import './better-answers.css';
 
 interface Choice {
@@ -340,10 +341,7 @@ const READERS: (Question & { look: Look; color: string; draft: Bi; fixed?: Bi; t
     look: 'glasses',
     color: 'var(--c2)',
     name: { en: 'A memo for staff', bn: 'কর্মীদের জন্য স্মারক' },
-    draft: {
-      en: 'Memo 24, issued 4 February. All units are requested to send their monthly service totals to the Planning Desk by 12 February. Please submit one consolidated return per unit to help the desk combine the figures.',
-      bn: '৪ ফেব্রুয়ারির ২৪ নম্বর স্মারক। সব শাখাকে ১২ ফেব্রুয়ারির মধ্যে পরিকল্পনা ডেস্কে মাসিক সেবার মোট সংখ্যা পাঠানোর অনুরোধ করা হলো। তথ্য একত্র করার সুবিধার জন্য প্রতি শাখা একটি সমন্বিত প্রতিবেদন পাঠাবে।',
-    },
+    draft: MEMO_DRAFT,
     tooShort: {
       en: 'Please send your service totals to the Planning Desk.',
       bn: 'সেবার মোট সংখ্যা পরিকল্পনা ডেস্কে পাঠান।',

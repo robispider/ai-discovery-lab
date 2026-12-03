@@ -1,50 +1,52 @@
 import type { OfficeContent } from '../types';
-import { AnyOfThem, ChooseByJob, CompareTools, PickTool, Remember } from './slides';
+import { CharterQuestion, ChooseByJob, CompareTools, PickTool, Remember } from './slides';
 
 /** Lesson 2: which AI tool for which job. */
 export const whichTool: OfficeContent = {
-  guideTitle: { en: 'Four chat assistants', bn: 'চারটি চ্যাট সহকারী' },
+  guideTitle: { en: 'Check the evidence', bn: 'উৎস মিলিয়ে নিন' },
   guide: [
-    { term: { en: 'ChatGPT', bn: 'ChatGPT' }, text: { en: 'General use', bn: 'সাধারণ কাজ' } },
     {
-      term: { en: 'Gemini', bn: 'Gemini' },
-      text: { en: 'Works with Google apps', bn: 'Google অ্যাপের সাথে চলে' },
+      term: { en: 'Find', bn: 'খুঁজুন' },
+      text: { en: 'Open the current official page.', bn: 'বর্তমান সরকারি পৃষ্ঠা খুলুন।' },
     },
     {
-      term: { en: 'Copilot', bn: 'Copilot' },
-      text: { en: 'Works with Microsoft apps', bn: 'Microsoft অ্যাপের সাথে চলে' },
+      term: { en: 'Match', bn: 'মেলান' },
+      text: { en: 'Check the row, units and conditions.', bn: 'সারি, একক ও শর্ত মিলিয়ে নিন।' },
     },
     {
-      term: { en: 'Claude', bn: 'Claude' },
-      text: { en: 'Writing and long documents', bn: 'লেখালেখি ও লম্বা নথি' },
+      term: { en: 'Repeat', bn: 'আবার করুন' },
+      text: {
+        en: 'Verify totals with a calculation you can repeat.',
+        bn: 'আবার করা যায় এমন হিসাব দিয়ে মোট যাচাই করুন।',
+      },
     },
   ],
   slides: {
     problem: {
       brief: {
-        en: 'Ask four AI tools the same thing and compare the answers.',
-        bn: 'চারটি এআই টুলকে একই কথা বলুন এবং উত্তর তুলনা করুন।',
+        en: 'Check the citizen’s answer against the charter excerpt. Can you verify the fee and time?',
+        bn: 'চার্টারের অংশের সঙ্গে নাগরিকের উত্তর মেলান। ফি ও সময় যাচাই করা যায় কি?',
       },
-      View: AnyOfThem,
+      View: CharterQuestion,
     },
     see: {
       brief: {
-        en: 'Choose a job and see what you get.',
-        bn: 'একটি কাজ বাছুন এবং দেখুন কী পাবেন।',
+        en: 'See what each capability reads, returns, and leaves you to verify.',
+        bn: 'প্রতিটি সক্ষমতা কী পড়ে, কী দেয় এবং আপনাকে কী যাচাই করতে হবে দেখুন।',
       },
       View: ChooseByJob,
     },
     try: {
       brief: {
-        en: 'Four colleagues need help. Give each one the right tool.',
-        bn: 'চার সহকর্মীর সাহায্য দরকার। প্রত্যেককে সঠিক টুল দিন।',
+        en: 'Choose a capability based on the input and the evidence you need.',
+        bn: 'আপনার কাছে কী আছে আর কী প্রমাণ দরকার, তা দেখে সক্ষমতা বাছুন।',
       },
       View: PickTool,
     },
     use: {
       brief: {
-        en: 'Run one prompt in two tools, then give each a score.',
-        bn: 'একটি প্রম্পট দুটি টুলে চালান, তারপর নম্বর দিন।',
+        en: 'Score two prepared answers offline, or run the same prompt in two live tools.',
+        bn: 'অফলাইনে দুটি প্রস্তুত উত্তর যাচাই করুন, অথবা একই প্রম্পট দুটি সরাসরি টুলে চালান।',
       },
       View: CompareTools,
     },

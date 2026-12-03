@@ -2,26 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Choices, CopyPrompt, Recall } from '../kit';
+import { TRANSLATION_DEADLINE, TRANSLATION_DOCUMENT } from '../example-prompts';
+import { HEADS, PAPER, ROWS } from './content';
 import './excel.css';
 
 /* ---------- The sheet: A Item, B Team, C Cost ---------- */
-const PAPER: Bi = { en: 'Paper', bn: 'কাগজ' };
-const INK: Bi = { en: 'Ink', bn: 'কালি' };
-const SALES: Bi = { en: 'Sales', bn: 'বিক্রয়' };
-const HR: Bi = { en: 'HR', bn: 'এইচআর' };
-const ROWS: { item: Bi; team: Bi; cost: number }[] = [
-  { item: PAPER, team: SALES, cost: 500 },
-  { item: INK, team: HR, cost: 900 },
-  { item: PAPER, team: HR, cost: 300 },
-  { item: { en: 'Chairs', bn: 'চেয়ার' }, team: SALES, cost: 2000 },
-  { item: PAPER, team: HR, cost: 200 },
-  { item: INK, team: SALES, cost: 600 },
-];
-const HEADS: Bi[] = [
-  { en: 'Item', bn: 'পণ্য' },
-  { en: 'Team', bn: 'দল' },
-  { en: 'Cost', bn: 'খরচ' },
-];
 const isPaper = (i: number) => ROWS[i].item === PAPER;
 
 /** Looks like Excel: letters on top, numbers on the left. `cost` draws the last cell of a row. */
@@ -236,7 +221,7 @@ const LINES: { text: Bi; there: Bi; back: Bi; changed: boolean; why: Bi }[] = [
     why: { en: 'Nothing changed.', bn: 'কিছুই বদলায়নি।' },
   },
   {
-    text: { en: 'Send the form before Friday.', bn: 'শুক্রবারের আগে ফরম পাঠান।' },
+    text: TRANSLATION_DEADLINE,
     there: { en: 'শুক্রবারের পরে ফরম পাঠান।', bn: 'Send the form after Friday.' },
     back: { en: 'Send the form after Friday.', bn: 'শুক্রবারের পরে ফরম পাঠান।' },
     changed: true,
@@ -250,7 +235,7 @@ const LINES: { text: Bi; there: Bi; back: Bi; changed: boolean; why: Bi }[] = [
     why: { en: 'New words, same meaning.', bn: 'শব্দ নতুন, অর্থ একই।' },
   },
   {
-    text: { en: 'Bring a copy of your ID.', bn: 'পরিচয়পত্রের ফটোকপি আনুন।' },
+    text: TRANSLATION_DOCUMENT,
     there: { en: 'আপনার আসল পরিচয়পত্র আনুন।', bn: 'Bring your original ID.' },
     back: { en: 'Bring your original ID.', bn: 'আসল পরিচয়পত্র আনুন।' },
     changed: true,

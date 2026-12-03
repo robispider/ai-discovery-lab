@@ -1,25 +1,26 @@
 import type { Bi } from '../i18n';
 import { aiBasics } from './ai-basics';
-import { assistant } from './assistant';
 import { betterAnswers } from './better-answers';
 import { circularNotice } from './circular-notice';
 import { clearPrompt } from './clear-prompt';
 import { excel } from './excel';
-import { files } from './files';
 import { letters } from './letters';
 import { minutes } from './minutes';
+import { officeWork } from './office-work';
 import { posters } from './posters';
-import { share } from './share';
+import { prepare } from './prepare';
 import { staySafe } from './stay-safe';
-import { tasks } from './tasks';
+import { antigravity, chatgpt, claude } from './tools';
 import type { OfficeGroupId, OfficeLesson } from './types';
 import { whichTool } from './which-tool';
+import { whyProject } from './why-project';
 
 export const OFFICE_GROUPS: { id: OfficeGroupId; title: Bi }[] = [
   { id: 'start', title: { en: 'Start here', bn: 'এখান থেকে শুরু' } },
   { id: 'prompting', title: { en: 'Prompting', bn: 'প্রম্পট লেখা' } },
   { id: 'daily', title: { en: 'Daily work', bn: 'প্রতিদিনের কাজ' } },
-  { id: 'assistant', title: { en: 'Build your assistant', bn: 'সহকারী তৈরি' } },
+  { id: 'assistant', title: { en: 'Plan your assistant', bn: 'সহকারী সাজান' } },
+  { id: 'work', title: { en: 'Set it up and use it', bn: 'চালু করে কাজে লাগান' } },
 ];
 
 export const OFFICE_LESSONS: OfficeLesson[] = [
@@ -44,8 +45,8 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
     title: { en: 'Which tool for which job', bn: 'কোন কাজে কোন টুল' },
     short: { en: 'Choose a tool', bn: 'টুল বাছাই' },
     summary: {
-      en: 'Pick a job and see which AI tool suits it.',
-      bn: 'একটি কাজ বাছুন এবং দেখুন কোন এআই টুল মানানসই।',
+      en: 'Pick a capability and check a real Citizen’s Charter answer.',
+      bn: 'একটি সক্ষমতা বাছুন এবং বাস্তব সিটিজেন চার্টারের উত্তর যাচাই করুন।',
     },
     content: whichTool,
   },
@@ -70,8 +71,8 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
     title: { en: 'Write a clear prompt', bn: 'স্পষ্ট প্রম্পট লিখুন' },
     short: { en: 'Clear prompt', bn: 'স্পষ্ট প্রম্পট' },
     summary: {
-      en: 'Add four simple parts to your request and watch the answer improve.',
-      bn: 'আপনার অনুরোধে চারটি সহজ অংশ যোগ করুন এবং উত্তর ভালো হতে দেখুন।',
+      en: 'Build a prompt with the right source, audience and response format.',
+      bn: 'সঠিক উৎস, পাঠক ও উত্তরের কাঠামো দিয়ে প্রম্পট তৈরি করুন।',
     },
     content: clearPrompt,
   },
@@ -154,55 +155,81 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
     content: posters,
   },
   {
-    id: 'your-own-assistant',
+    id: 'why-a-project',
     n: 11,
     group: 'assistant',
-    minutes: 10,
-    title: { en: 'Make your own assistant', bn: 'নিজের সহকারী বানান' },
-    short: { en: 'Assistant', bn: 'সহকারী' },
+    minutes: 8,
+    title: { en: 'Why use a project?', bn: 'Project কেন দরকার?' },
+    short: { en: 'Why a project', bn: 'Project কেন' },
     summary: {
-      en: 'Save your instructions once, so AI writes letters your way.',
-      bn: 'নির্দেশনা একবার সংরক্ষণ করুন, যাতে এআই আপনার মতো করে চিঠি লেখে।',
+      en: 'Ask in one line and get your office’s rules, format and facts.',
+      bn: 'এক লাইনে বলুন, অফিসের নিয়ম, ছক ও তথ্যসহ কাজ পান।',
     },
-    content: assistant,
+    content: whyProject,
   },
   {
-    id: 'office-files',
+    id: 'prepare-your-project',
     n: 12,
     group: 'assistant',
-    minutes: 8,
-    title: { en: 'Give it your office files', bn: 'অফিসের ফাইল দিন' },
-    short: { en: 'Files', bn: 'ফাইল' },
-    summary: {
-      en: 'Replace guesses with facts, and choose which files are safe to add.',
-      bn: 'অনুমানের বদলে সঠিক তথ্য দিন এবং কোন ফাইল নিরাপদ তা বাছুন।',
-    },
-    content: files,
-  },
-  {
-    id: 'office-tasks',
-    n: 13,
-    group: 'assistant',
-    minutes: 8,
-    title: { en: 'Let it do tasks', bn: 'কাজ করতে দিন' },
-    short: { en: 'Tasks', bn: 'কাজ' },
-    summary: {
-      en: 'Let it read and draft, and approve the work before it is sent.',
-      bn: 'তাকে পড়তে ও খসড়া লিখতে দিন, পাঠানোর আগে আপনি অনুমোদন দিন।',
-    },
-    content: tasks,
-  },
-  {
-    id: 'test-and-share',
-    n: 14,
-    group: 'assistant',
     minutes: 10,
-    title: { en: 'Test and share it', bn: 'পরীক্ষা করে শেয়ার করুন' },
-    short: { en: 'Share', bn: 'শেয়ার' },
+    title: { en: 'Prepare your project', bn: 'Project প্রস্তুত করুন' },
+    short: { en: 'Prepare', bn: 'প্রস্তুতি' },
     summary: {
-      en: 'Test every change, fix the setup and hand it to your colleagues.',
-      bn: 'প্রতিটি বদল পরীক্ষা করুন, সেটআপ ঠিক করুন এবং সহকর্মীদের দিন।',
+      en: 'Write the rules, format and information for your own office.',
+      bn: 'নিজের অফিসের নিয়ম, ছক ও তথ্য লিখুন।',
     },
-    content: share,
+    content: prepare,
+  },
+  {
+    id: 'set-up-chatgpt',
+    n: 13,
+    group: 'work',
+    minutes: 10,
+    title: { en: 'Set it up in ChatGPT', bn: 'ChatGPT-তে সাজান' },
+    short: { en: 'ChatGPT', bn: 'ChatGPT' },
+    summary: {
+      en: 'Practise each step, then make your ChatGPT assistant.',
+      bn: 'প্রতিটি ধাপ অনুশীলন করে ChatGPT সহকারী বানান।',
+    },
+    content: chatgpt,
+  },
+  {
+    id: 'set-up-claude',
+    n: 14,
+    group: 'work',
+    minutes: 10,
+    title: { en: 'Set it up in Claude', bn: 'Claude-এ সাজান' },
+    short: { en: 'Claude', bn: 'Claude' },
+    summary: {
+      en: 'Practise each step, then make your Claude assistant.',
+      bn: 'প্রতিটি ধাপ অনুশীলন করে Claude সহকারী বানান।',
+    },
+    content: claude,
+  },
+  {
+    id: 'set-up-antigravity',
+    n: 15,
+    group: 'work',
+    minutes: 10,
+    title: { en: 'Set it up in Antigravity', bn: 'Antigravity-তে সাজান' },
+    short: { en: 'Antigravity', bn: 'Antigravity' },
+    summary: {
+      en: 'Give it a folder with your rules and office information.',
+      bn: 'নিয়ম ও অফিসের তথ্যসহ একটি ফোল্ডার দিন।',
+    },
+    content: antigravity,
+  },
+  {
+    id: 'give-it-office-work',
+    n: 16,
+    group: 'work',
+    minutes: 8,
+    title: { en: 'Give it office work', bn: 'অফিসের কাজ দিন' },
+    short: { en: 'Office work', bn: 'অফিসের কাজ' },
+    summary: {
+      en: 'Get a notice, a reply and minutes, each from one line.',
+      bn: 'এক লাইন করে বলে নোটিশ, জবাব ও কার্যবিবরণী পান।',
+    },
+    content: officeWork,
   },
 ];

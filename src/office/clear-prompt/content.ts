@@ -1,10 +1,13 @@
 import type { Bi } from '../../i18n';
 import type { IconId } from '../art';
 import type { Question } from '../kit';
+import { CHARTER_CONTEXT, CHARTER_FORMAT, CHARTER_TASK } from '../sources/mopa-charter';
 
 export const PARTS = ['role', 'context', 'task', 'format'] as const;
 export type PromptPart = (typeof PARTS)[number];
 export type Chosen = Record<PromptPart, boolean>;
+
+export const VAGUE: Bi = { en: 'Write an email about a meeting.', bn: 'একটি সভা নিয়ে ইমেইল লেখো।' };
 
 export const PART_INFO: Record<PromptPart, { icon: IconId; name: Bi; asks: Bi }> = {
   role: {
@@ -28,9 +31,6 @@ export const PART_INFO: Record<PromptPart, { icon: IconId; name: Bi; asks: Bi }>
     asks: { en: 'How should it look?', bn: 'দেখতে কেমন হবে?' },
   },
 };
-
-/** The one-line request the lesson starts from. */
-export const VAGUE: Bi = { en: 'Write an email about a meeting.', bn: 'একটি সভা নিয়ে ইমেইল লেখো।' };
 
 export const MEETING: Record<PromptPart, Bi> = {
   role: { en: 'You are an office administrator.', bn: 'তুমি একজন অফিস প্রশাসক।' },
@@ -145,8 +145,44 @@ export const GAP_QUESTIONS: Bi[] = [
   { en: 'And who are you?', bn: 'আর আপনি কে?' },
 ];
 
-/** "Which piece is missing?": one prompt from each of three workplaces. `answer` is left out at first. */
+/** The part named by `answer` is hidden until the learner identifies it. */
 export const QUESTIONS: (Question & { answer: PromptPart; parts: Record<PromptPart, Bi> })[] = [
+  {
+    id: 'charter',
+    name: { en: 'Citizen service request', bn: 'নাগরিক সেবার অনুরোধ' },
+    parts: {
+      role: { en: 'You help the service desk.', bn: 'তুমি সেবা ডেস্ককে সহায়তা করো।' },
+      context: CHARTER_CONTEXT,
+      task: CHARTER_TASK,
+      format: CHARTER_FORMAT,
+    },
+    answer: 'context',
+    why: {
+      en: 'Name the exact charter row so the answer can be traced to its source.',
+      bn: 'সঠিক চার্টারের সারি দিন, যাতে উত্তরের উৎস খুঁজে পাওয়া যায়।',
+    },
+  },
+  {
+    id: 'circular',
+    name: { en: 'Current notice', bn: 'বর্তমান নোটিশ' },
+    parts: {
+      role: { en: 'You help the notice desk.', bn: 'তুমি নোটিশ তৈরিতে সহায়তা করো।' },
+      context: {
+        en: 'Use the current circular for dates and obligations.',
+        bn: 'তারিখ ও বাধ্যবাধকতার জন্য বর্তমান পরিপত্র ব্যবহার করো।',
+      },
+      task: { en: 'Prepare a short notice for staff.', bn: 'কর্মীদের জন্য একটি ছোট নোটিশ লেখো।' },
+      format: {
+        en: 'Use only the layout of the older approved notice. Its dates belong to that example.',
+        bn: 'পুরোনো অনুমোদিত নোটিশ থেকে শুধু কাঠামো নাও। তারিখগুলো সেই উদাহরণের জন্য ছিল।',
+      },
+    },
+    answer: 'context',
+    why: {
+      en: 'Use the current circular for facts and the old notice only as a layout example.',
+      bn: 'তথ্যের জন্য বর্তমান পরিপত্র ও কাঠামোর নমুনা হিসেবে পুরোনো নোটিশ ব্যবহার করুন।',
+    },
+  },
   {
     id: 'clinic',
     name: { en: 'At a clinic', bn: 'ক্লিনিকে' },
@@ -195,6 +231,17 @@ export interface Starter {
 
 export const STARTERS: Starter[] = [
   {
+    id: 'charter',
+    icon: 'report',
+    name: { en: 'Citizen’s Charter', bn: 'সিটিজেন চার্টার' },
+    parts: {
+      role: { en: 'You help the service desk.', bn: 'তুমি সেবা ডেস্ককে সহায়তা করো।' },
+      context: CHARTER_CONTEXT,
+      task: CHARTER_TASK,
+      format: CHARTER_FORMAT,
+    },
+  },
+  {
     id: 'notice',
     icon: 'notice',
     name: { en: 'Notice', bn: 'নোটিশ' },
@@ -206,8 +253,8 @@ export const STARTERS: Starter[] = [
       },
       task: { en: 'Write a notice to our customers.', bn: 'আমাদের গ্রাহকদের জন্য একটি নোটিশ লেখো।' },
       format: {
-        en: 'Use only the previous notice’s layout: heading, service hours, reason. Leave out its Friday date. Use formal language and fewer than 80 words.',
-        bn: 'আগের নোটিশ থেকে শুধু কাঠামো নাও: শিরোনাম, সেবার সময় ও কারণ। আগের শুক্রবারের তারিখ বাদ দাও। আনুষ্ঠানিক ভাষায় ৮০ শব্দের কমে লেখো।',
+        en: 'Use the previous approved notice for layout only: heading, hours and reason. Use the current circular for dates. Write formally in fewer than 80 words.',
+        bn: 'আগের অনুমোদিত নোটিশ থেকে শুধু কাঠামো নাও: শিরোনাম, সময় ও কারণ। তারিখের জন্য বর্তমান পরিপত্র ব্যবহার করো। আনুষ্ঠানিক ভাষায় ৮০ শব্দের কমে লেখো।',
       },
     },
   },

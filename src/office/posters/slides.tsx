@@ -3,6 +3,7 @@ import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Face, Robot, type IconId } from '../art';
 import { Choices, CopyPrompt, Recall } from '../kit';
+import { SPORTS_DAY, SPORTS_DAY_WHEN } from '../example-prompts';
 import './posters.css';
 
 /* ---------- Drawings ---------- */
@@ -303,16 +304,13 @@ const KINDS: { id: string; icon: IconId; name: Bi; tip: Bi }[] = [
   },
 ];
 
-const EVENT: Bi = { en: 'Staff sports day', bn: 'কর্মীদের ক্রীড়া দিবস' };
-const WHEN: Bi = { en: 'Friday 12 June, 9 am, City Park', bn: 'শুক্রবার ১২ জুন, সকাল ৯টা, সিটি পার্ক' };
-
 export function EventMaker() {
   const { bi, pick, num } = useT();
   const [kind, setKind] = useState(KINDS[0]);
   const [typedEvent, setEvent] = useState<string | null>(null);
   const [typedWhen, setWhen] = useState<string | null>(null);
-  const event = typedEvent ?? pick(EVENT);
-  const when = typedWhen ?? pick(WHEN);
+  const event = typedEvent ?? pick(SPORTS_DAY);
+  const when = typedWhen ?? pick(SPORTS_DAY_WHEN);
   const about = [event, when]
     .map((x) => x.trim())
     .filter(Boolean)

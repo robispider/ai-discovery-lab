@@ -1,0 +1,64 @@
+/* The three parts of a project. Each keeps its colour in every lesson. */
+.part-rules {
+  --part: var(--c3);
+}
+
+.part-format {
+  --part: var(--c1);
+}
+
+.part-info {
+  --part: var(--c4);
+}
+
+.from {
+  background: color-mix(in srgb, var(--part) 13%, transparent);
+  box-shadow: inset 0 -2px var(--part);
+}
+
+.sample-memo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3em 1em;
+}
+
+.sample-parts {
+  display: grid;
+  align-content: start;
+  gap: 0.6em;
+}
+
+.sample-parts button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2em 0.6em;
+  padding: 0.6em 0.8em;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sample-parts button:hover {
+  border-color: var(--part);
+}
+
+.sample-parts :is(.office-icon, b) {
+  color: var(--part);
+}
+
+.sample-parts small {
+  grid-column: 2 / -1;
+  color: var(--ink-2);
+  font-size: 0.95em;
+}
+
+.sample-parts [aria-pressed='true'] {
+  border: 2px solid var(--part);
+  background: color-mix(in srgb, var(--part) 10%, var(--card));
+}

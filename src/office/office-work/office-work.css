@@ -1,0 +1,27 @@
+.ow-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: end;
+  gap: 0.5em 1.2em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ow-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.ow-key .office-icon {
+  color: var(--part);
+}
+
+.ow-result {
+  font-size: 1.1em;
+}
+
+.ow-job {
+  align-self: center;
+}

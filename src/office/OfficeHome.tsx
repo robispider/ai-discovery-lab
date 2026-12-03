@@ -7,12 +7,20 @@ import './office.css';
 
 /** The office course on one screen: a column for each group of lessons. */
 export function OfficeHome() {
-  const { t, pick } = useT();
+  const { t, bi, pick } = useT();
   return (
     <div className="office-home">
       <header>
         <h1>{t('office.title')}</h1>
         <p>{t('office.lead')}</p>
+        <p>
+          <Link to="/office/which-tool">
+            {bi(
+              'Real office practice — Citizen’s Charter lookup',
+              'দাপ্তরিক অনুশীলন — সিটিজেন চার্টারে তথ্য খোঁজা',
+            )}
+          </Link>
+        </p>
       </header>
       <div className="office-groups">
         {OFFICE_GROUPS.map((group) => (

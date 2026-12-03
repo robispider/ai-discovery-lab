@@ -1,8 +1,10 @@
 import type { OfficeContent } from '../types';
+import { MINUTES_EXAMPLES } from '../example-prompts';
 import { FindMistakes, MakeMinutes, Meeting, Remember, ReportMaker } from './slides';
 
 /** Lesson 7: notes into minutes and reports, checked against the notes. */
 export const minutes: OfficeContent = {
+  promptExamples: MINUTES_EXAMPLES,
   guideTitle: { en: 'Check these first', bn: 'আগে এগুলো মেলান' },
   guide: [
     { term: { en: 'Names', bn: 'নাম' }, text: { en: 'Is it the right person?', bn: 'সঠিক মানুষ তো?' } },

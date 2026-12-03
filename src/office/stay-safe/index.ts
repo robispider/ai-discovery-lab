@@ -26,22 +26,22 @@ export const staySafe: OfficeContent = {
   slides: {
     problem: {
       brief: {
-        en: 'You paste a customer’s whole message into an AI tool. Where does it go?',
-        bn: 'গ্রাহকের পুরো বার্তা এআই টুলে পেস্ট করলেন। তথ্য কোথায় যায়?',
+        en: 'Compare the blank service form and a fictional filled application.',
+        bn: 'খালি সেবা ফরম এবং কাল্পনিক পূরণ করা আবেদনটি মিলিয়ে দেখুন।',
       },
       View: WholeMessage,
     },
     see: {
       brief: {
-        en: 'Black out each private detail.',
-        bn: 'প্রতিটি ব্যক্তিগত তথ্যে চাপ দিয়ে ঢেকে দিন।',
+        en: 'Find the private details that remain after automatic masking.',
+        bn: 'স্বয়ংক্রিয়ভাবে ঢাকার পরও যে ব্যক্তিগত তথ্য রয়ে গেছে তা খুঁজুন।',
       },
       View: RemoveDetails,
     },
     try: {
       brief: {
-        en: 'AI can fake a voice, a video or a fact. What do you do?',
-        bn: 'এআই কণ্ঠ, ভিডিও বা তথ্য নকল করতে পারে। আপনি কী করবেন?',
+        en: 'Decide what you can use and what belongs in an approved office workflow.',
+        bn: 'কী ব্যবহার করতে পারবেন আর কী অফিসের অনুমোদিত প্রক্রিয়ায় থাকবে তা বাছুন।',
       },
       View: WhatNow,
     },
