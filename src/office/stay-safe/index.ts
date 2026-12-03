@@ -47,8 +47,8 @@ export const staySafe: OfficeContent = {
     },
     use: {
       brief: {
-        en: 'Paste a message here first, then copy the clean version.',
-        bn: 'আগে বার্তাটি এখানে পেস্ট করুন, তারপর পরিষ্কার লেখাটি কপি করুন।',
+        en: 'Remove private details from the editable copy, then confirm your review.',
+        bn: 'সম্পাদনাযোগ্য কপি থেকে ব্যক্তিগত তথ্য সরান, তারপর যাচাই নিশ্চিত করুন।',
       },
       View: Cleaner,
     },

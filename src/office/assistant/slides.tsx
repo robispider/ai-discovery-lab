@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Icon, Robot, type IconId } from '../art';
+import { NAME, RULES, useDraft, useDraftText } from '../draft';
+import { DraftFields } from '../DraftFields';
 import { Blanks, CopyPrompt, Recall } from '../kit';
 import './assistant.css';
 
@@ -172,7 +174,13 @@ export function TeachAssistant() {
 const FIXES: { id: string; name: Bi }[] = [
   { id: 'unsure', name: { en: 'If you don’t know, say so.', bn: 'না জানলে তা বলো।' } },
   { id: 'short', name: { en: 'Answer in one sentence.', bn: 'এক বাক্যে উত্তর দাও।' } },
-  { id: 'person', name: { en: 'Pass complaints to a person.', bn: 'অভিযোগ একজন মানুষকে পাঠাও।' } },
+  {
+    id: 'person',
+    name: {
+      en: 'Direct the reader to a staff member for complaints.',
+      bn: 'অভিযোগের জন্য পাঠককে দায়িত্বপ্রাপ্ত কর্মীর কাছে যেতে বলো।',
+    },
+  },
   { id: 'emoji', name: { en: 'Sound more excited.', bn: 'আরও উচ্ছ্বাস দেখাও।' } },
 ];
 
@@ -203,8 +211,8 @@ const TESTS: { id: string; ask: Bi; bad: Bi; fix: string; good: Bi }[] = [
     bad: { en: 'Please read our rules on page 4.', bn: 'চার নম্বর পাতায় আমাদের নিয়ম পড়ুন।' },
     fix: 'person',
     good: {
-      en: 'I am sorry. Our manager will call you today.',
-      bn: 'আমি দুঃখিত। আমাদের ব্যবস্থাপক আজই আপনাকে ফোন করবেন।',
+      en: 'I’m sorry this happened. Please speak with the front desk to have a staff member review your complaint.',
+      bn: 'এমন ঘটনার জন্য দুঃখিত। আপনার অভিযোগ পর্যালোচনার জন্য অনুগ্রহ করে ফ্রন্ট ডেস্কে যোগাযোগ করুন।',
     },
   },
 ];
@@ -237,7 +245,10 @@ export function TestAssistant() {
       </div>
       <b>
         {fixed
-          ? bi('Fixed! It will follow this rule from now on.', 'ঠিক হয়েছে! এখন থেকে এই নিয়ম মানবে।')
+          ? bi(
+              'This example follows the rule. Save it and try a similar question in a new chat.',
+              'এই উদাহরণে নিয়মটি মানা হয়েছে। নিয়মটি সংরক্ষণ করে নতুন চ্যাটে একই ধরনের প্রশ্ন করুন।',
+            )
           : choice
             ? bi('That does not help. Try another rule.', 'এতে কাজ হলো না। অন্য নিয়ম দিন।')
             : bi('Which rule would fix this?', 'কোন নিয়মে এটি ঠিক হবে?')}
@@ -260,73 +271,25 @@ export function TestAssistant() {
 }
 
 /* ---------- 4. Your own assistant ---------- */
-const FIELDS: { id: string; icon: IconId; name: Bi; start: Bi }[] = [
-  {
-    id: 'job',
-    icon: 'person',
-    name: { en: 'Its job', bn: 'কাজ' },
-    start: {
-      en: 'You write notices and emails for our office.',
-      bn: 'তুমি আমাদের অফিসের নোটিশ ও ইমেইল লেখো।',
-    },
-  },
-  {
-    id: 'style',
-    icon: 'words',
-    name: { en: 'Its style', bn: 'ভাষা' },
-    start: {
-      en: 'Use simple, polite words. Stay under 100 words.',
-      bn: 'সহজ ও ভদ্র ভাষায়, ১০০ শব্দের মধ্যে লেখো।',
-    },
-  },
-  {
-    id: 'always',
-    icon: 'check',
-    name: { en: 'Always', bn: 'সব সময়' },
-    start: { en: 'Ask me if a date or name is missing.', bn: 'তারিখ বা নাম না থাকলে আমাকে জিজ্ঞেস করো।' },
-  },
-  {
-    id: 'never',
-    icon: 'lock',
-    name: { en: 'Never', bn: 'কখনো নয়' },
-    start: { en: 'Never invent facts, names or rules.', bn: 'কখনো তথ্য, নাম বা নিয়ম বানিয়ে লিখো না।' },
-  },
-];
-
 export function AssistantMaker() {
   const { bi, pick } = useT();
-  const [name, setName] = useState<string | null>(null);
-  const [typed, setTyped] = useState<Record<string, string>>({});
-  const shown = name ?? bi('Letter Helper', 'চিঠি সহকারী');
-  const rules = FIELDS.map((f) => (typed[f.id] ?? pick(f.start)).trim()).filter(Boolean);
+  const { field, part } = useDraftText();
+  const write = useDraft((s) => s.write);
   return (
     <>
       <Card className="as-own">
         <div className="as-badge">
-          <Robot mood={rules.length === FIELDS.length ? 'happy' : 'flat'} />
+          <Robot mood={RULES.fields.every((f) => field(f).trim()) ? 'happy' : 'flat'} />
           <input
-            value={shown}
+            value={field(NAME)}
             maxLength={20}
-            aria-label={bi('Name of your assistant', 'সহকারীর নাম')}
-            onChange={(e) => setName(e.target.value)}
+            aria-label={pick(NAME.name)}
+            onChange={(e) => write(NAME.id, e.target.value)}
           />
         </div>
-        <div className="office-fields">
-          {FIELDS.map((f) => (
-            <label key={f.id}>
-              <b>
-                <Icon id={f.icon} /> {pick(f.name)}
-              </b>
-              <textarea
-                rows={1}
-                value={typed[f.id] ?? pick(f.start)}
-                onChange={(e) => setTyped({ ...typed, [f.id]: e.target.value })}
-              />
-            </label>
-          ))}
-        </div>
+        <DraftFields part={RULES} />
       </Card>
-      <CopyPrompt title={bi('Its instructions', 'এর নির্দেশনা')} text={rules.join('\n')} />
+      <CopyPrompt title={bi('Its instructions', 'এর নির্দেশনা')} text={part(RULES)} />
     </>
   );
 }

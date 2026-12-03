@@ -10,7 +10,7 @@ export const PART_INFO: Record<PromptPart, { icon: IconId; name: Bi; asks: Bi }>
   role: {
     icon: 'person',
     name: { en: 'Role', bn: 'ভূমিকা' },
-    asks: { en: 'Who should the AI be?', bn: 'এআই কে হিসেবে লিখবে?' },
+    asks: { en: 'Add a role if a particular perspective helps.', bn: 'বিশেষ দৃষ্টিভঙ্গি দরকার হলে ভূমিকা দিন।' },
   },
   context: {
     icon: 'notice',
@@ -118,8 +118,8 @@ export function answerFor(on: Chosen): Piece[][] {
     ? { from: 'role', text: { en: 'Kind regards, Office Administration', bn: 'শুভেচ্ছান্তে, অফিস প্রশাসন' } }
     : {
         text: {
-          en: 'Best regards, [your name], [your job title]',
-          bn: 'শুভেচ্ছান্তে, [আপনার নাম], [আপনার পদবি]',
+          en: 'Best regards',
+          bn: 'শুভেচ্ছান্তে',
         },
       };
 
@@ -201,13 +201,13 @@ export const STARTERS: Starter[] = [
     parts: {
       role: { en: 'You are an office administrator.', bn: 'তুমি একজন অফিস প্রশাসক।' },
       context: {
-        en: 'Our online service will be closed on Sunday from 10 am to 2 pm for maintenance.',
-        bn: 'রক্ষণাবেক্ষণের জন্য রবিবার সকাল ১০টা থেকে দুপুর ২টা পর্যন্ত আমাদের অনলাইন সেবা বন্ধ থাকবে।',
+        en: 'Use the current circular for facts: The online service will close on Sunday from 10 am to 2 pm for maintenance.',
+        bn: 'বর্তমান পরিপত্র থেকে তথ্য নাও: রক্ষণাবেক্ষণের জন্য রবিবার সকাল ১০টা থেকে দুপুর ২টা পর্যন্ত অনলাইন সেবা বন্ধ থাকবে।',
       },
       task: { en: 'Write a notice to our customers.', bn: 'আমাদের গ্রাহকদের জন্য একটি নোটিশ লেখো।' },
       format: {
-        en: 'Make it formal, under 80 words, with a heading.',
-        bn: 'আনুষ্ঠানিক ভাষায়, ৮০ শব্দের মধ্যে, শিরোনামসহ লেখো।',
+        en: 'Use only the previous notice’s layout: heading, service hours, reason. Leave out its Friday date. Use formal language and fewer than 80 words.',
+        bn: 'আগের নোটিশ থেকে শুধু কাঠামো নাও: শিরোনাম, সেবার সময় ও কারণ। আগের শুক্রবারের তারিখ বাদ দাও। আনুষ্ঠানিক ভাষায় ৮০ শব্দের কমে লেখো।',
       },
     },
   },

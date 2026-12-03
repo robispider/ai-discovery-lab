@@ -12,8 +12,11 @@ export const betterAnswers: OfficeContent = {
     { term: { en: 'Tone', bn: 'ভাষা' }, text: { en: '“Make it friendlier.”', bn: '“আরও আন্তরিক করো।”' } },
     { term: { en: 'Shape', bn: 'আকার' }, text: { en: '“Use bullet points.”', bn: '“পয়েন্ট আকারে দাও।”' } },
     {
-      term: { en: 'Choice', bn: 'বিকল্প' },
-      text: { en: '“Give me three versions.”', bn: '“তিনটি সংস্করণ দাও।”' },
+      term: { en: 'Facts', bn: 'তথ্য' },
+      text: {
+        en: 'Name the facts the revision must keep.',
+        bn: 'সংশোধনের পর যে তথ্যগুলো রাখতে হবে, সেগুলো বলুন।',
+      },
     },
   ],
   slides: {
@@ -33,8 +36,8 @@ export const betterAnswers: OfficeContent = {
     },
     try: {
       brief: {
-        en: 'Each reader is unhappy with the draft. Choose what to ask the AI.',
-        bn: 'খসড়া পড়ে পাঠক খুশি নন। এআইকে কী বলবেন তা বাছুন।',
+        en: 'Choose a follow-up for each reader. In the memo, keep the number, date and deadline.',
+        bn: 'প্রতিটি পাঠকের জন্য পরের নির্দেশটি বাছুন। স্মারকের নম্বর, তারিখ ও সময়সীমা ঠিক রাখুন।',
       },
       View: FixDraft,
     },

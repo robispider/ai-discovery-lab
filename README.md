@@ -55,7 +55,8 @@ node serve.js             # serve dist/ to phones on the same Wi-Fi (after npm r
 
 **Office AI** (second course, in the left bar): short lessons for any office job, in five slides each. Slides
 scale to fit the screen, so nothing scrolls on a laptop or projector. To add a lesson,
-list it in `src/office/registry.ts` with its slides (`content`).
+list it in `src/office/registry.ts` with its slides (`content`). In the last group, "Build your assistant",
+learners fill in one assistant over four lessons (`src/office/draft.ts`). It is saved in the browser.
 
 - New shell: Vite + React + TypeScript, React Router (hash URLs such as `#/lesson/3`), Zustand for
   language, theme and progress. Fonts (Archivo, Noto Sans Bengali, JetBrains Mono) are bundled, so

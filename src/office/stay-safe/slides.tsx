@@ -3,7 +3,7 @@ import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import type { Lang } from '../../store/useLab';
 import { Face, Icon, Robot, type IconId } from '../art';
-import { CopyPrompt, Quiz, Recall, type Question } from '../kit';
+import { CopyOfficeText, Quiz, Recall, type Question } from '../kit';
 import { cleanText } from './clean';
 import './stay-safe.css';
 
@@ -276,21 +276,13 @@ export function WhatNow() {
 
 /* ---------- 4. Clean a message ---------- */
 const SAMPLE: Bi = {
-  en: 'Write a reply to a customer. The phone number is 555 014 2378 and the email is customer@example.com. The order is three days late.',
-  bn: 'একজন গ্রাহককে উত্তর লেখো। ফোন নম্বর ৫৫৫ ০১৪ ২৩৭৮ আর ইমেইল customer@example.com। অর্ডার তিন দিন দেরি হয়েছে।',
+  en: 'Write a reply to Sumi Ahmed. The phone number is 555 014 2378 and the email is customer@example.com. The order is three days late.',
+  bn: 'সুমি আহমেদকে একটি উত্তর লেখো। ফোন নম্বর ৫৫৫ ০১৪ ২৩৭৮ আর ইমেইল customer@example.com। অর্ডার তিন দিন দেরি হয়েছে।',
 };
 
-/** What the cleaner cannot recognise. */
-const YOURSELF: { id: string; icon: IconId; name: Bi }[] = [
-  { id: 'names', icon: 'person', name: { en: 'Names', bn: 'নাম' } },
-  { id: 'addresses', icon: 'home', name: { en: 'Addresses', bn: 'ঠিকানা' } },
-  { id: 'passwords', icon: 'key', name: { en: 'Passwords', bn: 'পাসওয়ার্ড' } },
-];
-
 export function Cleaner() {
-  const { bi, pick, num } = useT();
+  const { bi, pick, num, lang } = useT();
   const [typed, setTyped] = useState<string | null>(null);
-  const [checked, setChecked] = useState<string[]>([]);
   const value = typed ?? pick(SAMPLE);
   const { text, removed } = cleanText(value.trim(), bi('[email]', '[ইমেইল]'), bi('[number]', '[নম্বর]'));
   return (
@@ -299,48 +291,59 @@ export function Cleaner() {
         <div className="office-fields">
           <label>
             <b>{bi('Your message (it stays on this device)', 'আপনার বার্তা (এই ডিভাইসেই থাকে)')}</b>
-            <textarea
-              rows={5}
-              value={value}
-              onChange={(e) => {
-                setTyped(e.target.value);
-                setChecked([]);
-              }}
-            />
+            <textarea rows={5} value={value} onChange={(e) => setTyped(e.target.value)} />
           </label>
         </div>
         <p role="status">
-          <b>
-            {bi(`Numbers and emails removed: ${removed}. `, `${num(removed)}টি নম্বর ও ইমেইল সরানো হয়েছে। `)}
-          </b>
-          {checked.length === YOURSELF.length
-            ? bi('Ready to copy!', 'কপি করার জন্য তৈরি!')
-            : bi('Remove these yourself, then tick them:', 'এগুলো নিজে সরিয়ে টিক দিন:')}
+          {bi(`Numbers and emails masked: ${removed}.`, `${num(removed)}টি নম্বর ও ইমেইল ঢেকে দেওয়া হয়েছে।`)}
         </p>
-        <div
-          className="office-choices tiles"
-          role="group"
-          aria-label={bi('Removed by you', 'আপনি যা সরিয়েছেন')}
-        >
-          {YOURSELF.map(({ id, icon, name }) => {
-            const on = checked.includes(id);
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setChecked(on ? checked.filter((c) => c !== id) : [...checked, id])}
-              >
-                <Icon id={icon} />
-                {pick(name)}
-                {on && ' ✓'}
-              </button>
-            );
-          })}
-        </div>
       </Card>
-      <CopyPrompt text={text} />
+      <ReviewRedaction key={JSON.stringify([lang, value])} text={text} />
     </>
+  );
+}
+
+function ReviewRedaction({ text }: { text: string }) {
+  const { bi } = useT();
+  const [output, setOutput] = useState(text);
+  const [reviewed, setReviewed] = useState(false);
+  return (
+    <Card title={bi('Partially redacted', 'কিছু তথ্য ঢেকে দেওয়া হয়েছে')}>
+      <p>
+        {bi(
+          'Remove names, addresses, passwords and any remaining private details from this copy.',
+          'এই কপি থেকে নাম, ঠিকানা, পাসওয়ার্ড এবং বাকি ব্যক্তিগত তথ্য সরান।',
+        )}
+      </p>
+      <label className="office-fields">
+        <b>{bi('Text to review', 'যাচাইয়ের জন্য লেখা')}</b>
+        <textarea
+          rows={5}
+          value={output}
+          onChange={(e) => {
+            setOutput(e.target.value);
+            setReviewed(false);
+          }}
+        />
+      </label>
+      <label className="office-confirm">
+        <input
+          type="checkbox"
+          checked={reviewed}
+          disabled={!output.trim()}
+          onChange={(e) => setReviewed(e.target.checked)}
+        />
+        {bi(
+          'I checked this copy and removed the remaining private details.',
+          'এই কপিটি দেখে বাকি ব্যক্তিগত তথ্য সরিয়েছি।',
+        )}
+      </label>
+      <CopyOfficeText
+        text={output}
+        disabled={!reviewed}
+        label={bi('Copy reviewed text', 'যাচাই করা লেখা কপি করুন')}
+      />
+    </Card>
   );
 }
 

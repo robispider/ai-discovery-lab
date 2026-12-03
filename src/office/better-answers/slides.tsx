@@ -262,6 +262,18 @@ const FIXES: Option[] = [
   { id: 'longer', icon: 'long', name: { en: 'Make it longer', bn: 'আরও লম্বা করো' } },
 ];
 
+const MEMO_FIXES: Option[] = [
+  { id: 'short', icon: 'short', name: { en: 'Make it shorter', bn: 'আরও ছোট করো' } },
+  {
+    id: 'keep',
+    icon: 'check',
+    name: {
+      en: 'Shorten it and keep the memo number, date and deadline',
+      bn: 'স্মারক নম্বর, তারিখ ও সময়সীমা রেখে ছোট করো',
+    },
+  },
+];
+
 const PRICES: Bi[][] = [
   [
     { en: '', bn: '' },
@@ -281,7 +293,7 @@ const PRICES: Bi[][] = [
 ];
 
 /** `fixed` is the draft after the right request; without it, the prices become a table. */
-const READERS: (Question & { look: Look; color: string; draft: Bi; fixed?: Bi })[] = [
+const READERS: (Question & { look: Look; color: string; draft: Bi; fixed?: Bi; tooShort?: Bi })[] = [
   {
     id: 'boss',
     look: 'glasses',
@@ -323,6 +335,30 @@ const READERS: (Question & { look: Look; color: string; draft: Bi; fixed?: Bi })
     answer: 'table',
     why: { en: 'Now the prices are easy to compare.', bn: 'এখন দাম তুলনা করা সহজ।' },
   },
+  {
+    id: 'memo',
+    look: 'glasses',
+    color: 'var(--c2)',
+    name: { en: 'A memo for staff', bn: 'কর্মীদের জন্য স্মারক' },
+    draft: {
+      en: 'Memo 24, issued 4 February. All units are requested to send their monthly service totals to the Planning Desk by 12 February. Please submit one consolidated return per unit to help the desk combine the figures.',
+      bn: '৪ ফেব্রুয়ারির ২৪ নম্বর স্মারক। সব শাখাকে ১২ ফেব্রুয়ারির মধ্যে পরিকল্পনা ডেস্কে মাসিক সেবার মোট সংখ্যা পাঠানোর অনুরোধ করা হলো। তথ্য একত্র করার সুবিধার জন্য প্রতি শাখা একটি সমন্বিত প্রতিবেদন পাঠাবে।',
+    },
+    tooShort: {
+      en: 'Please send your service totals to the Planning Desk.',
+      bn: 'সেবার মোট সংখ্যা পরিকল্পনা ডেস্কে পাঠান।',
+    },
+    fixed: {
+      en: 'Memo 24, 4 February. Please send one consolidated return of monthly service totals per unit to the Planning Desk by 12 February.',
+      bn: 'স্মারক ২৪, ৪ ফেব্রুয়ারি। প্রতিটি শাখা ১২ ফেব্রুয়ারির মধ্যে পরিকল্পনা ডেস্কে মাসিক সেবার মোট সংখ্যার একটি সমন্বিত প্রতিবেদন পাঠাবে।',
+    },
+    options: MEMO_FIXES,
+    answer: 'keep',
+    why: {
+      en: 'The shorter memo keeps number 24, the 4 February issue date and the 12 February deadline.',
+      bn: 'ছোট স্মারকেও ২৪ নম্বর, ৪ ফেব্রুয়ারির জারির তারিখ ও ১২ ফেব্রুয়ারির সময়সীমা আছে।',
+    },
+  },
 ];
 
 export function FixDraft() {
@@ -332,9 +368,13 @@ export function FixDraft() {
       questions={READERS}
       options={FIXES}
       ask={{ en: 'What do you ask the AI?', bn: 'এআইকে কী বলবেন?' }}
-      retry={{ en: 'The reader is still unhappy. Try again.', bn: 'পাঠক এখনো খুশি নন। আবার চেষ্টা করুন।' }}
-      scene={({ look, color, draft, fixed, answer }, choice) => {
+      retry={{
+        en: 'Look at the draft and try a more specific request.',
+        bn: 'খসড়াটি দেখে আরও নির্দিষ্ট নির্দেশ দিন।',
+      }}
+      scene={({ look, color, draft, fixed, tooShort, answer }, choice) => {
         const right = choice === answer;
+        const revision = right ? fixed : choice === 'short' ? tooShort : undefined;
         return (
           <div className="ba-draft">
             <div className="office-paper" key={String(right)}>
@@ -353,7 +393,7 @@ export function FixDraft() {
                   </table>
                 </div>
               ) : (
-                <p className={right ? 'office-pop' : undefined}>{pick(right && fixed ? fixed : draft)}</p>
+                <p className={revision ? 'office-pop' : undefined}>{pick(revision ?? draft)}</p>
               )}
             </div>
             <Face look={look} color={color} mood={right ? 'happy' : choice ? 'angry' : 'flat'} />

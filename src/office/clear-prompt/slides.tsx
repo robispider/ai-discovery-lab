@@ -169,10 +169,13 @@ export function MissingPart() {
 export function OwnPrompt() {
   const { bi, pick } = useT();
   const [starter, setStarter] = useState(STARTERS[0]);
+  const [includeRole, setIncludeRole] = useState(false);
   // Only what the learner typed; untouched fields follow the example and the language.
   const [typed, setTyped] = useState<Partial<Record<PromptPart, string>>>({});
   const value = (p: PromptPart) => typed[p] ?? pick(starter.parts[p]);
-  const prompt = PARTS.map((p) => value(p).trim())
+  const parts = PARTS.filter((p) => p !== 'role' || includeRole);
+  const prompt = parts
+    .map((p) => value(p).trim())
     .filter(Boolean)
     .join(' ');
 
@@ -189,8 +192,12 @@ export function OwnPrompt() {
             setTyped({});
           }}
         />
+        <label className="office-confirm">
+          <input type="checkbox" checked={includeRole} onChange={(e) => setIncludeRole(e.target.checked)} />
+          {bi('Include an optional role', 'প্রয়োজনে ভূমিকা যোগ করুন')}
+        </label>
         <div className="office-fields two">
-          {PARTS.map((p) => (
+          {parts.map((p) => (
             <label key={p} className={`cp-${p}`}>
               <b>{pick(PART_INFO[p].name)}</b>
               <textarea

@@ -2,12 +2,16 @@ import type { Bi } from '../i18n';
 import { aiBasics } from './ai-basics';
 import { assistant } from './assistant';
 import { betterAnswers } from './better-answers';
+import { circularNotice } from './circular-notice';
 import { clearPrompt } from './clear-prompt';
 import { excel } from './excel';
+import { files } from './files';
 import { letters } from './letters';
 import { minutes } from './minutes';
 import { posters } from './posters';
+import { share } from './share';
 import { staySafe } from './stay-safe';
+import { tasks } from './tasks';
 import type { OfficeGroupId, OfficeLesson } from './types';
 import { whichTool } from './which-tool';
 
@@ -15,7 +19,7 @@ export const OFFICE_GROUPS: { id: OfficeGroupId; title: Bi }[] = [
   { id: 'start', title: { en: 'Start here', bn: 'এখান থেকে শুরু' } },
   { id: 'prompting', title: { en: 'Prompting', bn: 'প্রম্পট লেখা' } },
   { id: 'daily', title: { en: 'Daily work', bn: 'প্রতিদিনের কাজ' } },
-  { id: 'create', title: { en: 'Create more', bn: 'আরও তৈরি করুন' } },
+  { id: 'assistant', title: { en: 'Build your assistant', bn: 'সহকারী তৈরি' } },
 ];
 
 export const OFFICE_LESSONS: OfficeLesson[] = [
@@ -124,9 +128,22 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
     content: excel,
   },
   {
-    id: 'posters-video-voice',
+    id: 'circular-to-notice',
     n: 9,
-    group: 'create',
+    group: 'daily',
+    minutes: 10,
+    title: { en: 'From circular to verified notice', bn: 'পরিপত্র থেকে যাচাই করা নোটিশ' },
+    short: { en: 'Verified notice', bn: 'নোটিশ যাচাই' },
+    summary: {
+      en: 'Check a circular, a sample notice and a tracker before preparing a draft for approval.',
+      bn: 'পরিপত্র, নমুনা নোটিশ ও ট্র্যাকার মিলিয়ে অনুমোদনের জন্য খসড়া বানান।',
+    },
+    content: circularNotice,
+  },
+  {
+    id: 'posters-video-voice',
+    n: 10,
+    group: 'daily',
     minutes: 8,
     title: { en: 'Posters, video and voice', bn: 'পোস্টার, ভিডিও ও কণ্ঠ' },
     short: { en: 'Posters', bn: 'পোস্টার' },
@@ -138,8 +155,8 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
   },
   {
     id: 'your-own-assistant',
-    n: 10,
-    group: 'create',
+    n: 11,
+    group: 'assistant',
     minutes: 10,
     title: { en: 'Make your own assistant', bn: 'নিজের সহকারী বানান' },
     short: { en: 'Assistant', bn: 'সহকারী' },
@@ -148,5 +165,44 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
       bn: 'নির্দেশনা একবার সংরক্ষণ করুন, যাতে এআই আপনার মতো করে চিঠি লেখে।',
     },
     content: assistant,
+  },
+  {
+    id: 'office-files',
+    n: 12,
+    group: 'assistant',
+    minutes: 8,
+    title: { en: 'Give it your office files', bn: 'অফিসের ফাইল দিন' },
+    short: { en: 'Files', bn: 'ফাইল' },
+    summary: {
+      en: 'Replace guesses with facts, and choose which files are safe to add.',
+      bn: 'অনুমানের বদলে সঠিক তথ্য দিন এবং কোন ফাইল নিরাপদ তা বাছুন।',
+    },
+    content: files,
+  },
+  {
+    id: 'office-tasks',
+    n: 13,
+    group: 'assistant',
+    minutes: 8,
+    title: { en: 'Let it do tasks', bn: 'কাজ করতে দিন' },
+    short: { en: 'Tasks', bn: 'কাজ' },
+    summary: {
+      en: 'Let it read and draft, and approve the work before it is sent.',
+      bn: 'তাকে পড়তে ও খসড়া লিখতে দিন, পাঠানোর আগে আপনি অনুমোদন দিন।',
+    },
+    content: tasks,
+  },
+  {
+    id: 'test-and-share',
+    n: 14,
+    group: 'assistant',
+    minutes: 10,
+    title: { en: 'Test and share it', bn: 'পরীক্ষা করে শেয়ার করুন' },
+    short: { en: 'Share', bn: 'শেয়ার' },
+    summary: {
+      en: 'Test every change, fix the setup and hand it to your colleagues.',
+      bn: 'প্রতিটি বদল পরীক্ষা করুন, সেটআপ ঠিক করুন এবং সহকর্মীদের দিন।',
+    },
+    content: share,
   },
 ];

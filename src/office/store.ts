@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface OfficeState {
-  /** Ids of the office lessons the learner has finished. */
+  /** IDs of lessons the learner has advanced from at the last step. */
   finished: string[];
   finish: (id: string) => void;
   reset: () => void;

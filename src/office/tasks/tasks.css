@@ -1,0 +1,114 @@
+/* One request, forty inboxes */
+.office-slide .ta-ask {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.ta-ask .office-robot {
+  align-self: end;
+  justify-self: center;
+  width: 11em;
+  height: 0;
+  min-height: max(100%, 7em);
+}
+
+.office-slide .ta-sent {
+  align-content: start;
+}
+
+.ta-inboxes {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.4em;
+}
+
+.ta-inboxes path {
+  fill: var(--paper-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: fill 0.2s;
+  transition-delay: inherit;
+}
+
+.ta-inboxes .got-1 path {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+}
+
+.ta-inboxes .got-2 path {
+  fill: var(--warn);
+  stroke: var(--ink);
+}
+
+/* The steps, with or without a person */
+.office-slide .ta-flow {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.ta-flow ol {
+  display: grid;
+  align-content: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ta-flow li {
+  padding: 0.5em 0.9em;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 1.1em;
+  font-weight: 650;
+}
+
+.ta-flow .done {
+  border-color: var(--ok);
+  background: var(--accent-soft);
+}
+
+.ta-flow .skipped {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+
+.office-slide .ta-email {
+  align-content: start;
+}
+
+.ta-email .office-paper button {
+  padding: 0.05em 0.35em;
+  border: 1.5px solid var(--warn);
+  border-radius: 0.35em;
+  background: var(--warn-soft);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ta-email .office-paper [aria-pressed='true'] {
+  border-color: var(--ok);
+  background: var(--accent-soft);
+}
+
+/* The assistant asks */
+.ta-request {
+  display: grid;
+  grid-auto-rows: auto;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8em;
+}
+
+.ta-request .office-robot {
+  width: 8em;
+}
+
+/* Room for the email as well */
+.ta-request:has(.office-paper) .office-robot {
+  width: 5em;
+}
+
+.ta-request .office-paper {
+  padding: 0.6em 1em;
+}

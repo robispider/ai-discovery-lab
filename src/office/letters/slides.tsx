@@ -24,12 +24,15 @@ const REPLIES: { id: string; name: Bi; mood: Mood; says: Bi; why: Bi }[] = [
   {
     id: 'sorry',
     name: {
-      en: '“We are sorry. Your order will arrive on Thursday.”',
-      bn: '“আমরা দুঃখিত। আপনার অর্ডার বৃহস্পতিবার পৌঁছাবে।”',
+      en: '“We are sorry about the delay. Could you share your order number so we can check its status?”',
+      bn: '“দেরির জন্য আমরা দুঃখিত। অর্ডারের অবস্থা দেখে জানাতে আপনার অর্ডার নম্বরটি দেবেন কি?”',
     },
     mood: 'happy',
     says: { en: 'Thank you for telling me.', bn: 'জানানোর জন্য ধন্যবাদ।' },
-    why: { en: 'An apology and a clear date.', bn: 'দুঃখপ্রকাশ আর স্পষ্ট তারিখ।' },
+    why: {
+      en: 'An apology and a next step the office can take.',
+      bn: 'দুঃখপ্রকাশ এবং অফিসের পক্ষে নেওয়া সম্ভব এমন একটি পদক্ষেপ।',
+    },
   },
 ];
 

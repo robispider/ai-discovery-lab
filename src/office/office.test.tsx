@@ -20,7 +20,9 @@ function renderAt(path: string) {
 describe('office course', () => {
   it('lists every lesson once, in order, in both languages', () => {
     const listed = OFFICE_GROUPS.flatMap((g) => OFFICE_LESSONS.filter((l) => l.group === g.id));
-    expect(listed.map((l) => l.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(new Set(listed.map((l) => l.id)).size).toBe(OFFICE_LESSONS.length);
+    expect(listed).toEqual(OFFICE_LESSONS);
+    expect(listed.map((l) => l.n)).toEqual(listed.map((_, index) => index + 1));
     for (const l of listed) expect(l.title.bn && l.short.bn && l.summary.bn, l.id).toBeTruthy();
   });
 
@@ -37,7 +39,7 @@ describe('office course', () => {
     await user.click(screen.getByRole('button', { name: /Next lesson/ }));
     expect(screen.getByRole('heading', { level: 1, name: 'Improve the answer' })).toBeInTheDocument();
     await user.click(within(rail).getByRole('link', { name: 'Office AI' }));
-    expect(screen.getByRole('link', { name: /Write a clear prompt.*Finished/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Write a clear prompt.*Reached last step/ })).toBeInTheDocument();
     expect(useLab.getState().visited).toEqual([3]);
 
     await user.click(within(rail).getByRole('link', { name: 'AI Lab' }));
@@ -172,6 +174,26 @@ describe('safety lesson', () => {
       screen.getByText('Write a polite reply to a customer. The refund has not reached the bank account.'),
     ).toBeInTheDocument();
   });
+
+  it('copies only the reviewed, editable text and resets review when either text changes', async () => {
+    const user = await open('use-ai-safely', /Use it at work/);
+    const output = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Text to review' });
+    const review = screen.getByRole('checkbox', { name: /I checked this copy/ });
+    const copy = screen.getByRole('button', { name: 'Copy reviewed text' });
+    expect(output.value).toContain('Sumi Ahmed');
+    expect(output.value).toContain('[email]');
+    expect(copy).toBeDisabled();
+    await user.clear(output);
+    await user.type(output, 'Write a reply for a late order.');
+    await user.click(review);
+    await user.click(copy);
+    expect(await navigator.clipboard.readText()).toBe('Write a reply for a late order.');
+    await user.type(output, ' Thank you.');
+    expect(copy).toBeDisabled();
+    await user.click(review);
+    await user.type(screen.getByRole('textbox', { name: /Your message/ }), ' More details.');
+    expect(screen.getByRole('button', { name: 'Copy reviewed text' })).toBeDisabled();
+  });
 });
 
 describe('clear prompt lesson', () => {
@@ -192,8 +214,9 @@ describe('clear prompt lesson', () => {
     for (const on of mixes) {
       for (const p of PARTS) expect(blanks({ ...on, [p]: true })).toBeLessThanOrEqual(blanks(on));
     }
-    // The finished prompt asks for under 80 words, and nothing is left to fill in.
+    // The prompt under 80 words is usable even without a role.
     expect(blanks(mixes[15])).toBe(0);
+    expect(blanks({ ...mixes[15], role: false })).toBe(0);
     expect(answer(mixes[15]).split(/\s+/).length).toBeLessThan(80);
   });
 
@@ -216,20 +239,69 @@ describe('clear prompt lesson', () => {
     const user = userEvent.setup();
     renderAt('/office/clear-prompt');
     await user.click(screen.getByRole('button', { name: /Use it at work/ }));
+    expect(screen.queryByRole('textbox', { name: 'Role' })).not.toBeInTheDocument();
+    expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Context' }).value).toContain(
+      'current circular for facts',
+    );
     await user.click(screen.getByRole('button', { name: 'Complaint reply' }));
     const context = screen.getByRole('textbox', { name: /Context/ });
     await user.clear(context);
     await user.type(context, 'A parcel is lost.');
     await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
-    expect(await navigator.clipboard.readText()).toContain('service. A parcel is lost. Write a reply');
+    expect(await navigator.clipboard.readText()).toMatch(/^A parcel is lost\. Write a reply/);
     expect(screen.getByText(/^Copied/)).toBeInTheDocument();
 
-    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('not allowed'));
-    document.execCommand = vi.fn(() => true);
-    await user.type(context, ' Sorry!');
-    expect(screen.queryByText(/^Copied/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
-    expect(document.execCommand).toHaveBeenCalledWith('copy');
-    expect(await screen.findByText(/^Copied/)).toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: /Include an optional role/ }));
+    expect(screen.getByRole('textbox', { name: 'Role' })).toHaveValue('You work in customer service.');
+
+    const blocked = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('not allowed'));
+    const originalExecCommand = document.execCommand;
+    const execCommand = vi.fn(() => true);
+    document.execCommand = execCommand;
+    try {
+      await user.type(context, ' Sorry!');
+      expect(screen.queryByText(/^Copied/)).not.toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
+      expect(execCommand).toHaveBeenCalledWith('copy');
+      expect(await screen.findByText(/^Copied/)).toBeInTheDocument();
+    } finally {
+      blocked.mockRestore();
+      document.execCommand = originalExecCommand;
+    }
+  });
+});
+
+describe('document verification', () => {
+  it('shows how a vague shortening request loses the memo facts', async () => {
+    const user = await open('improve-the-answer', /Try it/);
+    await user.click(screen.getByRole('button', { name: 'A memo for staff' }));
+    await user.click(screen.getByRole('button', { name: 'Make it shorter' }));
+    expect(screen.getByText('Please send your service totals to the Planning Desk.')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: /keep the memo number/ }));
+    expect(screen.getByText(/^Memo 24, 4 February/)).toHaveTextContent('Planning Desk by 12 February');
+  });
+
+  it('keeps the draft locked until the learner chooses supported facts and copies the review notes with it', async () => {
+    const user = await open('circular-to-notice', /Use it at work/);
+    const copy = screen.getByRole('button', { name: 'Copy draft and review notes' });
+    const deadline = screen.getByRole('combobox', { name: /Draft registration deadline/ });
+    const owner = screen.getByRole('combobox', { name: 'Responsible officer' });
+    expect(copy).toBeDisabled();
+    await user.selectOptions(deadline, 'tracker');
+    await user.selectOptions(owner, 'pending');
+    expect(copy).toBeDisabled();
+    await user.selectOptions(deadline, 'signed');
+    await user.selectOptions(owner, 'secretary');
+    expect(copy).toBeDisabled();
+    await user.selectOptions(owner, 'pending');
+    await user.click(copy);
+    const draft = await navigator.clipboard.readText();
+    expect(draft).toContain('Registration deadline: 12 February 2027');
+    expect(draft).toContain('tracker row 4 says 15 February');
+    expect(draft).toContain('Confirm the responsible officer');
+
+    await user.click(screen.getByRole('button', { name: /Remember/ }));
+    await user.click(screen.getByRole('button', { name: /Next lesson/ }));
+    expect(screen.getByRole('heading', { name: 'Posters, video and voice' })).toBeInTheDocument();
   });
 });

@@ -68,6 +68,12 @@
   font-size: 0.85em;
 }
 
+.office-confirm {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
 .office-list {
   display: grid;
   gap: 0.6em;
@@ -337,7 +343,7 @@
   color: var(--part, var(--ink));
 }
 
-.office-fields textarea {
+.office-fields :is(textarea, select) {
   width: 100%;
   padding: 0.5em 0.7em;
   border: 1.5px solid var(--line-strong);

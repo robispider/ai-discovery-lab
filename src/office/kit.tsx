@@ -147,25 +147,44 @@ export function AiAnswer({ aside, children }: { aside?: ReactNode; children: Rea
 
 /** A finished prompt, ready to copy into an AI tool. */
 export function CopyPrompt({ text, title }: { text: string; title?: string }) {
-  const { t, bi } = useT();
+  const { bi } = useT();
+  return (
+    <Card title={title ?? bi('Your prompt', 'আপনার প্রম্পট')}>
+      {text && <p className="office-prompt">{text}</p>}
+      <CopyOfficeText text={text} />
+    </Card>
+  );
+}
+
+export function CopyOfficeText({
+  text,
+  label,
+  disabled = false,
+  hint,
+}: {
+  text: string;
+  label?: string;
+  disabled?: boolean;
+  hint?: string;
+}) {
+  const { t } = useT();
   // Remember what was copied, so the message goes away once the prompt changes.
   const [last, setLast] = useState<{ text: string; ok: boolean } | null>(null);
   const result = last?.text === text ? last : null;
   return (
-    <Card title={title ?? bi('Your prompt', 'আপনার প্রম্পট')}>
-      {text && <p className="office-prompt">{text}</p>}
+    <>
       <button
         type="button"
         className="btn"
-        disabled={!text}
+        disabled={disabled || !text.trim()}
         onClick={async () => setLast({ text, ok: await copyText(text) })}
       >
-        {t('office.copy')}
+        {label ?? t('office.copy')}
       </button>
       <p role="status" className="muted">
-        {t(!result ? 'office.private' : result.ok ? 'office.copied' : 'office.copyFailed')}
+        {result ? t(result.ok ? 'office.copied' : 'office.copyFailed') : (hint ?? t('office.private'))}
       </p>
-    </Card>
+    </>
   );
 }
 

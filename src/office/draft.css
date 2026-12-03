@@ -1,0 +1,21 @@
+/* The learner's own assistant, filled in over several lessons. */
+.draft-fields b {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.office-slide .draft-fields textarea {
+  min-height: 2.5em;
+}
+
+.draft-fields textarea::placeholder {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+@media (max-width: 860px) {
+  .office-slide .draft-fields textarea {
+    min-height: 4em;
+  }
+}

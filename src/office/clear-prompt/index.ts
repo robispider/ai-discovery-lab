@@ -29,8 +29,8 @@ export const clearPrompt: OfficeContent = {
     },
     use: {
       brief: {
-        en: 'Choose an example, change it to fit your work, then copy it.',
-        bn: 'একটি উদাহরণ বাছুন, নিজের কাজের মতো বদলান, তারপর কপি করুন।',
+        en: 'Try the notice example. Take the facts from the current circular and the layout from the old notice.',
+        bn: 'নোটিশের উদাহরণটি দেখুন। বর্তমান পরিপত্র থেকে তথ্য এবং পুরোনো নোটিশ থেকে কাঠামো নিন।',
       },
       View: OwnPrompt,
     },

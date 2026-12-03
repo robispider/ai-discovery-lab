@@ -4,7 +4,7 @@ import { AssistantMaker, Remember, SameAgain, TeachAssistant, TestAssistant } fr
 const same = (name: string) => ({ en: name, bn: name });
 
 /**
- * Lesson 10: instructions saved once. The places to save them were checked on the makers' help
+ * Lesson 11: instructions saved once. The places to save them were checked on the makers' help
  * pages in December 2026, when Gemini's Gems were becoming skills.
  */
 export const assistant: OfficeContent = {

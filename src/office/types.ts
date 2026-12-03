@@ -1,16 +1,25 @@
 import type { ComponentType } from 'react';
 import type { Bi } from '../i18n';
 
-export type OfficeGroupId = 'start' | 'prompting' | 'daily' | 'create';
+export type OfficeGroupId = 'start' | 'prompting' | 'daily' | 'assistant';
 
 /** The five slides of every office lesson, always in this order. */
 export const SLIDES = ['problem', 'see', 'try', 'use', 'remember'] as const;
 export type SlideId = (typeof SLIDES)[number];
 
+export interface GuideItem {
+  /** Optional stable id so slides can highlight and open this term in the side panel. */
+  id?: string;
+  term: Bi;
+  text: Bi;
+  /** Optional interactive visual demo shown in the side panel when this term is selected. */
+  Demo?: ComponentType;
+}
+
 export interface OfficeContent {
   guideTitle?: Bi;
   /** A few terms to keep in view beside every slide. */
-  guide: { term: Bi; text: Bi }[];
+  guide: GuideItem[];
   /** `brief` is the one line above the slide that says what to do. */
   slides: Record<SlideId, { brief: Bi; View: ComponentType }>;
 }

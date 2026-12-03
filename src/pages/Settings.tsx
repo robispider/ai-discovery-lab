@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useT, type MessageKey } from '../i18n';
 import { LESSONS } from '../lessons/registry';
+import { useDraft } from '../office/draft';
 import { OFFICE_LESSONS } from '../office/registry';
 import { useOffice } from '../office/store';
 import { useLab, type Theme } from '../store/useLab';
@@ -23,6 +24,7 @@ export function Settings() {
   const resetProgress = useLab((s) => s.resetProgress);
   const finished = useOffice((s) => s.finished);
   const resetOffice = useOffice((s) => s.reset);
+  const resetDraft = useDraft((s) => s.reset);
   const [cleared, setCleared] = useState(false);
 
   return (
@@ -68,6 +70,7 @@ export function Settings() {
           onClick={() => {
             resetProgress();
             resetOffice();
+            resetDraft();
             setCleared(true);
           }}
         >
