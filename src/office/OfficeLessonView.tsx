@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useT } from '../i18n';
 import { GuideContext, useGuide } from './guideContext';
+import { PromptCheatSheet } from './PromptCheatSheet';
 import { PromptExamples } from './PromptExamples';
 import { OFFICE_GROUPS, OFFICE_LESSONS } from './registry';
 import { useOffice } from './store';
@@ -294,7 +295,12 @@ function Panel({ lesson, content }: { lesson: OfficeLesson; content: OfficeConte
         )}
       </div>
       <div className="try">
-        {!!content.promptExamples?.length && <PromptExamples examples={content.promptExamples} />}
+        {!!content.promptExamples?.length && (
+          <>
+            <PromptExamples examples={content.promptExamples} />
+            <PromptCheatSheet lessons={[lesson]} />
+          </>
+        )}
         <h2 className="eyebrow">{t('office.openTool')}</h2>
         <div className="office-tools">
           {TOOLS.map((tool) => (

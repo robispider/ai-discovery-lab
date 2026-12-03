@@ -21,6 +21,7 @@ export interface OfficePromptExample {
   title: Bi;
   prompt: Bi;
   check: Bi;
+  cheatSheet: { template: Bi; review: Bi };
 }
 
 export interface OfficeContent {

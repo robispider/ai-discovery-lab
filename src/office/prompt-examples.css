@@ -1,6 +1,10 @@
-.try .office-example-trigger {
+.try :is(.office-example-trigger, .office-cheat-trigger) {
   justify-self: stretch;
   justify-content: center;
+}
+
+.office-home .office-cheat-trigger {
+  margin-top: 0.65rem;
 }
 
 .office-example-dialog {
@@ -66,4 +70,40 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: inherit;
+}
+
+.office-cheat-content {
+  gap: 1rem;
+}
+
+.office-cheat-content :is(h3, h4, p) {
+  margin: 0;
+}
+
+.office-cheat-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-cheat-list > li {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.office-cheat-template {
+  overflow-wrap: anywhere;
+}
+
+.office-cheat-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }

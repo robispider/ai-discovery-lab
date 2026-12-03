@@ -79,9 +79,9 @@ describe('every lesson', () => {
   });
 });
 
-describe('ready-to-test example prompts', () => {
-  function dialogIn(container: HTMLElement) {
-    const dialog = container.querySelector('dialog')!;
+describe('example prompts and cheat sheets', () => {
+  function dialogIn(container: HTMLElement, selector = 'dialog') {
+    const dialog = container.querySelector<HTMLDialogElement>(selector)!;
     // JSDOM does not implement the native dialog methods.
     Object.assign(dialog, {
       showModal: () => dialog.setAttribute('open', ''),
@@ -128,6 +128,38 @@ describe('ready-to-test example prompts', () => {
     const text = await navigator.clipboard.readText();
     expect(text).toContain('শুক্রবারের আগে ফরম পাঠান।');
     expect(text).toContain('পরিচয়পত্রের ফটোকপি আনুন।');
+  });
+
+  it('lists nine templates from lessons 5 through 10 on the course home', async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt('/office');
+    const dialog = dialogIn(container, '.office-cheat-dialog');
+    await user.click(screen.getByRole('button', { name: 'Prompt cheat sheet' }));
+    const sheet = within(dialog);
+    expect(sheet.getAllByRole('heading', { level: 3 })).toHaveLength(6);
+    expect(sheet.getAllByRole('listitem')).toHaveLength(9);
+    expect(sheet.getAllByText('Check', { exact: true })).toHaveLength(9);
+    await user.click(sheet.getByRole('link', { name: '10. Posters, video and voice' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Posters, video and voice' })).toBeVisible();
+  });
+
+  it('copies a reusable Bangla template and returns to the same exercise', async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt('/office/excel-and-translation');
+    const dialog = dialogIn(container, '.office-cheat-dialog');
+    const tryStep = screen.getByRole('button', { name: /Try it/ });
+    await user.click(tryStep);
+    await user.click(screen.getByRole('button', { name: 'বাংলা' }));
+    await user.click(screen.getByRole('button', { name: 'প্রম্পটের সংক্ষিপ্ত গাইড' }));
+    const sheet = within(dialog);
+    expect(sheet.getAllByRole('listitem')).toHaveLength(2);
+    const template = sheet.getByText(/^\[লেখা\] \[লক্ষ্য ভাষা\]/);
+    const item = within(template.closest('li')!);
+    await user.click(item.getByRole('button', { name: 'টেমপ্লেট কপি করুন' }));
+    expect(await navigator.clipboard.readText()).toBe(template.textContent);
+    await user.click(sheet.getByRole('button', { name: 'বন্ধ করুন' }));
+    expect(dialog).not.toHaveAttribute('open');
+    expect(tryStep).toHaveAttribute('aria-pressed', 'true');
   });
 });
 

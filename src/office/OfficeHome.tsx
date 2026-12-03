@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useT } from '../i18n';
+import { PromptCheatSheet } from './PromptCheatSheet';
 import { OFFICE_GROUPS, OFFICE_LESSONS } from './registry';
 import { useOffice } from './store';
 import type { OfficeLesson } from './types';
@@ -21,6 +22,7 @@ export function OfficeHome() {
             )}
           </Link>
         </p>
+        <PromptCheatSheet lessons={OFFICE_LESSONS} />
       </header>
       <div className="office-groups">
         {OFFICE_GROUPS.map((group) => (

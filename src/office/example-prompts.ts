@@ -12,6 +12,16 @@ export const MEMO_DRAFT = {
 export const BETTER_ANSWER_EXAMPLES = [
   {
     id: 'shorten-memo',
+    cheatSheet: {
+      template: {
+        en: 'Revise [draft] for [audience]. Make it [shorter, more formal, or a table]. Preserve [facts and conditions]. Return only the revision.',
+        bn: '[পাঠক]-এর জন্য [খসড়া] সংশোধন করুন। [আরও সংক্ষিপ্ত করুন, ভাষা আরও আনুষ্ঠানিক করুন, অথবা ছকে সাজান]। [তথ্য ও শর্ত] ঠিক রাখুন। শুধু সংশোধিত লেখাটি দিন।',
+      },
+      review: {
+        en: 'Compare names, dates, amounts and conditions with the original.',
+        bn: 'মূল লেখার সঙ্গে নাম, তারিখ, পরিমাণ ও শর্ত মিলিয়ে দেখুন।',
+      },
+    },
     title: { en: 'Shorten the memo without losing facts', bn: 'তথ্য ঠিক রেখে স্মারক ছোট করুন' },
     prompt: {
       en: `Shorten this staff memo to 30 words or fewer. Keep the memo number, issue date, deadline, recipient desk and one consolidated return per unit. Keep a polite tone. Return only the revised memo.\n\n${MEMO_DRAFT.en}`,
@@ -32,6 +42,16 @@ export const ORDER_COMPLAINT = {
 export const LETTER_EXAMPLES = [
   {
     id: 'complaint-reply',
+    cheatSheet: {
+      template: {
+        en: 'Draft a [tone] email to [recipient] about [issue]. Use [confirmed facts]. Give a subject and the next step [action]. Leave unconfirmed dates and promises out.',
+        bn: '[প্রাপক]-কে [বিষয়] নিয়ে [ভাষার ধরন] বজায় রেখে একটি ইমেইল লিখুন। [নিশ্চিত তথ্য] ব্যবহার করুন। বিষয় ও পরবর্তী করণীয় [কাজ] দিন। অনিশ্চিত তারিখ ও প্রতিশ্রুতি বাদ দিন।',
+      },
+      review: {
+        en: 'Check that the recipient knows what to do next and every commitment is confirmed.',
+        bn: 'প্রাপক পরবর্তী করণীয় বুঝতে পারবেন কি না এবং প্রতিটি প্রতিশ্রুতি নিশ্চিত কি না, দেখুন।',
+      },
+    },
     title: { en: 'Reply to the delayed-order complaint', bn: 'অর্ডার দেরির অভিযোগের উত্তর দিন' },
     prompt: {
       en: `Draft a polite email to this customer. Include a subject, greeting, brief apology, clear next step and sign-off. Ask for the order number so the service team can check the status. The delivery date and reason for the delay are unknown. Use fewer than 80 words.\n\nCustomer message: “${ORDER_COMPLAINT.en}”`,
@@ -54,6 +74,16 @@ export const MINUTES_NOTES = [
 export const MINUTES_EXAMPLES = [
   {
     id: 'checked-minutes',
+    cheatSheet: {
+      template: {
+        en: 'Turn [notes] into minutes with decisions and a table for Action, Owner and Deadline. Use only the notes. Mark anything missing as “Not recorded”.',
+        bn: '[নোট] থেকে সিদ্ধান্ত ও করণীয়, দায়িত্বপ্রাপ্ত ব্যক্তি এবং সময়সীমার ছকসহ কার্যবিবরণী তৈরি করুন। শুধু নোটের তথ্য ব্যবহার করুন। তথ্য না থাকলে লিখুন “উল্লেখ নেই”।',
+      },
+      review: {
+        en: 'Match each decision, owner and deadline to the notes.',
+        bn: 'প্রতিটি সিদ্ধান্ত, দায়িত্বপ্রাপ্ত ব্যক্তি ও সময়সীমা নোটের সঙ্গে মিলিয়ে দেখুন।',
+      },
+    },
     title: { en: 'Write minutes from the same notes', bn: 'একই নোট থেকে কার্যবিবরণী লিখুন' },
     prompt: {
       en: `Turn these rough notes into short meeting minutes. State the meeting date, attendance and budget. Make an action table with columns Action, Owner and Deadline. Use only the notes and write “Not recorded” for a missing deadline.\n\n${MINUTES_NOTES.map(({ en }) => `- ${en}`).join('\n')}`,
@@ -80,6 +110,16 @@ export const TRANSLATION_DOCUMENT = { en: 'Bring a copy of your ID.', bn: 'প�
 export const EXCEL_EXAMPLES = [
   {
     id: 'paper-total',
+    cheatSheet: {
+      template: {
+        en: 'For the data in [cell range] with headers [column names], give an Excel formula for [calculation] when [condition]. Use [sample rows] to show the expected result.',
+        bn: '[সেল রেঞ্জ]-এর তথ্য ও [কলামের নাম] ব্যবহার করে [শর্ত] পূরণ হলে [হিসাব] করার এক্সেল সূত্র দিন। [নমুনা সারি] দিয়ে প্রত্যাশিত ফল দেখান।',
+      },
+      review: {
+        en: 'Check the formula’s ranges and calculate the sample result by hand.',
+        bn: 'সূত্রের সেল রেঞ্জ মিলিয়ে দেখুন এবং নমুনার ফল হাতে হিসাব করুন।',
+      },
+    },
     title: { en: 'Calculate the paper total in Excel', bn: 'এক্সেলে কাগজের মোট খরচ হিসাব করুন' },
     prompt: {
       en: `This CSV is in Excel cells A1:C7, with headers in row 1. Give one Excel formula that totals Cost only for rows where Item is Paper, across all teams. Show the matching costs and the expected total so I can check your formula.\n\n${sheetText('en')}`,
@@ -92,6 +132,16 @@ export const EXCEL_EXAMPLES = [
   },
   {
     id: 'verify-translation',
+    cheatSheet: {
+      template: {
+        en: 'Translate [text] into [target language], then independently translate it back into [source language]. Put the original, translation and back-translation side by side.',
+        bn: '[লেখা] [লক্ষ্য ভাষা]-তে অনুবাদ করুন। এরপর সেই অনুবাদ থেকে স্বাধীনভাবে আবার [মূল ভাষা]-তে অনুবাদ করুন। মূল লেখা, অনুবাদ ও উল্টো অনুবাদ পাশাপাশি দিন।',
+      },
+      review: {
+        en: 'Compare names, numbers, deadlines, document types and obligations against the original.',
+        bn: 'মূল লেখার সঙ্গে নাম, সংখ্যা, সময়সীমা, নথির ধরন ও বাধ্যবাধকতা মিলিয়ে দেখুন।',
+      },
+    },
     title: { en: 'Translate and check the meaning', bn: 'অনুবাদ করে অর্থ মিলিয়ে দেখুন' },
     prompt: {
       en: `Translate these instructions into Bangla. Then translate your Bangla version back into English without copying the originals. Show Original, Translation and Back-translation side by side. Check that the deadline direction and type of ID document still mean the same thing.\n\n1. ${TRANSLATION_DEADLINE.en}\n2. ${TRANSLATION_DOCUMENT.en}`,
@@ -116,6 +166,16 @@ function circularSources(lang: Lang) {
 export const CIRCULAR_EXAMPLES = [
   {
     id: 'prepare-notice',
+    cheatSheet: {
+      template: {
+        en: 'Draft a notice for approval from [current signed circular]. Use [old approved notice] for layout only. List conflicting or missing facts with page or row references for review.',
+        bn: '[বর্তমান স্বাক্ষরিত পরিপত্র] থেকে অনুমোদনের জন্য বিজ্ঞপ্তির খসড়া লিখুন। [পুরোনো অনুমোদিত বিজ্ঞপ্তি] শুধু বিন্যাসের জন্য ব্যবহার করুন। যেসব তথ্য পরস্পরবিরোধী বা অনুপস্থিত, সেগুলো পৃষ্ঠা বা সারির উল্লেখসহ পর্যালোচনার জন্য তালিকাভুক্ত করুন।',
+      },
+      review: {
+        en: 'Confirm dates and duties against the signed circular and resolve open questions before issuing.',
+        bn: 'তারিখ ও দায়িত্ব স্বাক্ষরিত পরিপত্রের সঙ্গে মিলিয়ে দেখুন এবং বিজ্ঞপ্তি জারির আগে অমীমাংসিত বিষয় যাচাই করুন।',
+      },
+    },
     title: { en: 'Draft a notice with review notes', bn: 'পর্যালোচনার নোটসহ নোটিশের খসড়া করুন' },
     prompt: {
       en: `Use these fictional office documents to prepare two sections: Draft notice for approval and Internal review notes. Take the current camp facts from the signed circular and use the previous notice only for layout. In the review notes, cite the page or row for both deadlines and flag the missing officer. Mark the draft for review before publication.\n\n${circularSources('en')}`,
@@ -141,6 +201,16 @@ const eventDetails = {
 export const POSTER_EXAMPLES = [
   {
     id: 'poster-artwork',
+    cheatSheet: {
+      template: {
+        en: 'Create a [size and orientation] poster background for [event and audience]. Use [visual style] and leave [area] clear for the text. Generate the artwork without lettering.',
+        bn: '[অনুষ্ঠান ও দর্শক]-এর জন্য [মাপ ও দিক] অনুযায়ী পোস্টারের পটভূমি তৈরি করুন। [দৃশ্যশৈলী] ব্যবহার করুন ও লেখার জন্য [জায়গা] খালি রাখুন। ছবিতে কোনো লেখা দেবেন না।',
+      },
+      review: {
+        en: 'Make sure the title and verified event details fit clearly in the editable space.',
+        bn: 'সম্পাদনাযোগ্য জায়গায় শিরোনাম ও যাচাই করা অনুষ্ঠানের তথ্য স্পষ্টভাবে বসে কি না, দেখুন।',
+      },
+    },
     title: { en: 'Create poster artwork', bn: 'পোস্টারের ছবি তৈরি করুন' },
     prompt: {
       en: `Create a tall illustrated poster background for this event: ${eventDetails.en}. Use bright colours and one large, simple drawing of a sports activity in a park. Leave the upper third clear for an editable heading, date and venue. Include no words, logos or phone numbers in the artwork.`,
@@ -153,6 +223,16 @@ export const POSTER_EXAMPLES = [
   },
   {
     id: 'video-storyboard',
+    cheatSheet: {
+      template: {
+        en: 'Plan a [duration] video for [audience] using [verified facts]. Give a table with time, shot and narration for each scene. Use scenes we can film at [location].',
+        bn: '[দর্শক]-এর জন্য [যাচাই করা তথ্য] দিয়ে [দৈর্ঘ্য]-এর ভিডিও পরিকল্পনা করুন। প্রতিটি দৃশ্যের সময়, কী ধারণ করতে হবে ও কী বলতে হবে, ছকে দিন। [স্থান]-এ ধারণ করা যাবে এমন দৃশ্য বেছে নিন।',
+      },
+      review: {
+        en: 'Add up the scene times and compare the narration with the event facts.',
+        bn: 'দৃশ্যগুলোর সময় যোগ করুন এবং বক্তব্যের সঙ্গে অনুষ্ঠানের তথ্য মিলিয়ে দেখুন।',
+      },
+    },
     title: { en: 'Plan a short video', bn: 'ছোট ভিডিওর পরিকল্পনা করুন' },
     prompt: {
       en: `Plan a 30-second announcement video for ${eventDetails.en}. Give four scenes in a table with seconds, what to film and what to say. Keep the event details exact and use simple scenes we can film in a park.`,
@@ -165,6 +245,16 @@ export const POSTER_EXAMPLES = [
   },
   {
     id: 'voice-announcement',
+    cheatSheet: {
+      template: {
+        en: 'Write a [duration] spoken announcement for [audience] in [language]. Use only [verified facts]. Keep sentences short and repeat [essential detail].',
+        bn: '[শ্রোতা]-এর জন্য [ভাষা]-তে [দৈর্ঘ্য]-এর ঘোষণার স্ক্রিপ্ট লিখুন। শুধু [যাচাই করা তথ্য] ব্যবহার করুন। বাক্য ছোট রাখুন এবং [জরুরি তথ্য] আবার বলুন।',
+      },
+      review: {
+        en: 'Read it aloud to check timing, pronunciation and essential details.',
+        bn: 'জোরে পড়ে সময়, উচ্চারণ ও জরুরি তথ্য ঠিক আছে কি না, যাচাই করুন।',
+      },
+    },
     title: { en: 'Write a voice announcement', bn: 'কণ্ঠে পড়ার ঘোষণা লিখুন' },
     prompt: {
       en: `Write a 20-second voice announcement for ${eventDetails.en}. Use short sentences that sound natural when read aloud. Say the date twice. Use only the provided event facts.`,
