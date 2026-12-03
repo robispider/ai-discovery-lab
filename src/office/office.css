@@ -1,0 +1,712 @@
+/*
+ * The office course. It uses the AI Lab's frame (stage, panel, lesson strip), but each step is a
+ * slide: its type size follows the space it has, so a slide fits the screen without scrolling.
+ */
+
+/* ---------- Course page ---------- */
+.office-home {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(12px, 3vh, 28px);
+  padding: clamp(14px, 3vh, 32px) clamp(16px, 2.5vw, 40px);
+}
+
+.office-home h1 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-stretch: 84%;
+  font-weight: 800;
+}
+
+:root[lang='bn'] .office-home h1 {
+  line-height: 1.3;
+}
+
+.office-groups {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.office-groups section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+
+.office-groups h2 {
+  font-size: 1.1rem;
+}
+
+.office-groups ol {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-card {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 5px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: clamp(0.8rem, 1.75vh, 1.1rem);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.office-card strong {
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+
+.office-card em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+a.office-card {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+a.office-card:hover {
+  background: var(--accent-soft);
+}
+
+a.office-card strong {
+  color: var(--ink);
+}
+
+a.office-card em {
+  color: var(--accent);
+}
+
+/* ---------- Lesson frame ---------- */
+.office-lesson {
+  --fam: var(--accent);
+}
+
+.office-lesson .cycle {
+  padding-block: 6px 10px;
+}
+
+.office-lesson .cycle .cycle-terms {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.office-lesson .cycle .cycle-terms[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-strong);
+}
+
+/* 50 × 26 is the room a slide is designed for, in ems. */
+.office-stage {
+  container-type: size;
+  place-items: stretch;
+  padding: 12px 18px 6px;
+}
+
+.office-slide {
+  font-size: clamp(12px, min(100cqw / 50, 100cqh / 26), 26px);
+  line-height: 1.45;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+
+.office-slide[hidden] {
+  display: none;
+}
+
+.office-slide .lab-card {
+  gap: 0.7em;
+  padding: 0.9em 1.1em;
+}
+
+.office-slide .lab-card h3 {
+  font-size: 1.1em;
+}
+
+.office-slide .lab-card p + p {
+  margin-top: 0;
+}
+
+.office-slide .btn {
+  justify-self: start;
+  font-size: 1em;
+}
+
+.office-slide .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Side panel */
+.office-panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.office-guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.office-flow-cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.office-flow-cta:hover,
+.office-flow-cta[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-strong);
+}
+
+.office-flow-cta-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-strong);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.office-flow-cta:hover .office-flow-cta-icon,
+.office-flow-cta[aria-pressed='true'] .office-flow-cta-icon {
+  background: var(--on-strong);
+  color: var(--accent);
+}
+
+.office-flow-cta b {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.office-flow-cta small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+
+.office-flow-cta:hover small,
+.office-flow-cta[aria-pressed='true'] small {
+  color: var(--on-strong);
+  opacity: 0.9;
+}
+
+.office-guide-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.office-guide {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.office-guide div {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+}
+
+.office-guide dt {
+  font-weight: 750;
+}
+
+.office-guide dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* Interactive terminology rows inside the side panel */
+.office-guide.interactive {
+  gap: 6px;
+}
+
+.office-guide-btn {
+  display: grid;
+  grid-template-columns: 4.8em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.office-guide-btn:hover {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+.office-guide-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.office-guide-term {
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.office-guide-def {
+  color: var(--ink-2);
+}
+
+.office-guide-btn[aria-pressed='true'] .office-guide-def {
+  color: var(--ink);
+}
+
+.office-guide-arrow {
+  font-size: 0.9em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Full-stage Interactive Terminology Lab (main lesson area) ---------- */
+.office-slide.office-slide-flow {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.office-slide.office-slide-terms {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.85em;
+}
+
+.term-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.term-tabs button {
+  display: grid;
+  align-content: start;
+  gap: 0.12em;
+  padding: 0.5em 0.65em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.term-tabs button:hover {
+  border-color: var(--accent);
+}
+
+.term-tabs button b {
+  font-size: 0.98em;
+  line-height: 1.2;
+}
+
+.term-tabs button span {
+  font-size: 0.74em;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+
+.term-tabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-strong);
+}
+
+.term-tabs button[aria-pressed='true'] span {
+  color: var(--on-strong);
+  opacity: 0.9;
+}
+
+.term-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  min-height: 0;
+}
+
+.office-slide .term-card {
+  align-content: start;
+  gap: 0.75em;
+}
+
+.term-note {
+  font-size: 0.88em;
+  color: var(--ink-2);
+}
+
+/* Model layered diagram */
+.term-layer-outer {
+  display: grid;
+  gap: 0.55em;
+  padding: 0.8em;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.term-badge {
+  justify-self: start;
+  padding: 0.15em 0.55em;
+  border-radius: 0.35em;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 0.74em;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.term-badge.accent {
+  background: var(--accent);
+  color: var(--on-strong);
+}
+
+.term-app-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.term-app-chips span {
+  padding: 0.2em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.84em;
+  font-weight: 650;
+}
+
+.term-layer-inner {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.7em 0.85em;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.term-layer-inner .office-robot {
+  width: 4.2em;
+  height: auto;
+}
+
+.term-layer-inner > div {
+  display: grid;
+  gap: 0.25em;
+}
+
+.term-layer-inner b {
+  font-size: 0.96em;
+  color: var(--ink);
+}
+
+.term-meters {
+  display: grid;
+  gap: 0.45em;
+}
+
+.term-meters > div {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.88em;
+  font-weight: 650;
+}
+
+.term-bar {
+  height: 0.6em;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.term-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+
+.term-bar.deep i {
+  background: var(--f-nn);
+}
+
+.term-list {
+  display: grid;
+  gap: 0.3em;
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.92em;
+}
+
+.term-example-pill {
+  padding: 0.55em 0.8em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--paper);
+  font-size: 0.88em;
+}
+
+/* Prompt & Context chat bubbles */
+.term-bubble {
+  display: grid;
+  gap: 0.3em;
+  padding: 0.75em 0.95em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.term-bubble small {
+  font-size: 0.78em;
+  font-weight: 750;
+  color: var(--ink-2);
+}
+
+.term-bubble.you {
+  background: var(--paper-2);
+}
+
+.term-bubble.ok {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.term-bubble.warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.term-big-reply {
+  font-size: 1.15em;
+  line-height: 1.45;
+}
+
+/* Token splitter */
+.term-input-label {
+  display: grid;
+  gap: 0.3em;
+}
+
+.term-input {
+  width: 100%;
+  padding: 0.5em 0.75em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1em;
+}
+
+.term-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.4em;
+  min-height: 4.5em;
+  padding: 0.7em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.term-tok {
+  padding: 0.25em 0.55em;
+  border-radius: 0.35em;
+  border: 1.5px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.term-tok.t0 {
+  background: var(--accent-soft);
+}
+.term-tok.t1 {
+  background: var(--congested);
+}
+.term-tok.t2 {
+  background: var(--no-soft);
+}
+.term-tok.t3 {
+  background: var(--warn-soft);
+}
+
+.term-stat-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65em;
+}
+
+.term-stat-boxes > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.5em 0.75em;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.term-stat-boxes b {
+  font-size: 1.5em;
+  color: var(--accent);
+}
+
+/* Output paper */
+.term-output-paper {
+  gap: 0.85em;
+  padding: 1.15em 1.3em;
+  font-size: 1.05em;
+}
+
+.term-check-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ok);
+  font-size: 0.78em;
+  font-weight: 750;
+}
+
+.term-check-tag .office-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.office-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.office-tools .btn {
+  justify-self: stretch;
+  justify-content: center;
+}
+
+/* Keep lesson names readable as the course grows. */
+.office-film {
+  display: block;
+  padding: 8px 14px;
+}
+
+.office-film ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.2rem, 1fr);
+  overflow-x: auto;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-film .film-card {
+  width: auto;
+  height: 100%;
+  min-height: 42px;
+  padding: 3px 6px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+}
+
+.office-film .film-t {
+  font-size: 0.72rem;
+}
+
+/* Very short windows: the panel keeps its guide and drops the summary. */
+@media (max-height: 700px) {
+  .office-panel .panel-body > p {
+    display: none;
+  }
+}
+
+/* ---------- Phones: the slide stacks, as in the AI Lab ---------- */
+@media (max-width: 860px) {
+  .office-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .office-groups ol {
+    grid-auto-rows: auto;
+  }
+
+  .office-stage {
+    container-type: normal;
+    padding-inline: 12px;
+  }
+
+  .office-slide {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 1rem;
+  }
+
+  .term-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .term-stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .office-film ol {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

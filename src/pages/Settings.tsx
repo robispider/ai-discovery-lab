@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useT, type MessageKey } from '../i18n';
 import { LESSONS } from '../lessons/registry';
+import { useDraft } from '../office/draft';
+import { OFFICE_LESSONS } from '../office/registry';
+import { useOffice } from '../office/store';
 import { useLab, type Theme } from '../store/useLab';
 import './pages.css';
 
@@ -19,6 +22,9 @@ export function Settings() {
   const setLang = useLab((s) => s.setLang);
   const visited = useLab((s) => s.visited);
   const resetProgress = useLab((s) => s.resetProgress);
+  const finished = useOffice((s) => s.finished);
+  const resetOffice = useOffice((s) => s.reset);
+  const resetDraft = useDraft((s) => s.reset);
   const [cleared, setCleared] = useState(false);
 
   return (
@@ -51,13 +57,20 @@ export function Settings() {
 
       <fieldset className="setting">
         <legend>{t('settings.progress')}</legend>
-        <p>{t('top.progress', { done: visited.length, total: LESSONS.length })}</p>
+        <p>
+          {t('nav.lessons')}: {t('top.progress', { done: visited.length, total: LESSONS.length })}
+        </p>
+        <p>
+          {t('nav.office')}: {t('office.progress', { done: finished.length, total: OFFICE_LESSONS.length })}
+        </p>
         <p className="muted">{t('settings.progressHint')}</p>
         <button
           type="button"
           className="btn ghost"
           onClick={() => {
             resetProgress();
+            resetOffice();
+            resetDraft();
             setCleared(true);
           }}
         >

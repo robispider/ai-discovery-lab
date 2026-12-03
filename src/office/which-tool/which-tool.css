@@ -1,0 +1,170 @@
+/* Four assistants, one question */
+.wt-modes {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.wt-answer-scene {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 0.6em;
+  align-items: end;
+}
+
+.wt-answer-scene .office-robot {
+  width: 3em;
+}
+
+.office-slide .wt-capability > svg {
+  min-height: max(100%, 6em);
+}
+
+.office-slide .wt-capability-quiz .office-quiz {
+  font-size: 1em;
+}
+
+@media (min-width: 861px) {
+  .wt-capability-quiz .office-options.one {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.office-slide .wt-ask {
+  grid-column: 1 / -1;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.6em;
+}
+
+.wt-ask > .office-prompt,
+.wt-ask > [role='status'] {
+  justify-self: center;
+}
+
+.wt-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1em;
+}
+
+.wt-four button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.6em;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.wt-four button:hover {
+  border-color: var(--ink);
+}
+
+.wt-reply {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: end;
+  min-height: 5.6em;
+}
+
+.wt-reply .office-say {
+  display: block;
+  padding: 0.35em 0.6em;
+}
+
+.wt-four .office-robot {
+  height: 0;
+  min-height: max(100%, 2.6em);
+}
+
+.wt-four b {
+  font-size: 1.05em;
+}
+
+/* Jobs and their results */
+.office-slide .wt-jobs {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.wt-jobs .office-choices button {
+  padding-inline: 1em;
+  font-size: 1.15em;
+}
+
+.office-slide .wt-result {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+
+.wt-result > svg {
+  width: 100%;
+  height: 0;
+  min-height: max(100%, 9em);
+  padding: 0.6em;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
+.wt-result text {
+  fill: var(--ink);
+  stroke: none;
+  font-weight: 650;
+}
+
+.wt-result a {
+  margin-left: 0.8em;
+  font-size: 0.8em;
+}
+
+/* Stars for two tools */
+.wt-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.5em 0.8em;
+}
+
+.wt-score > div {
+  display: grid;
+  justify-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.wt-score .wt-winner {
+  background: var(--congested);
+}
+
+.wt-score .office-robot {
+  width: 4em;
+}
+
+.wt-score button {
+  height: 2.3em;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--warn);
+  font: inherit;
+  cursor: pointer;
+}
+
+.wt-score button[aria-pressed='true'] {
+  border-style: solid;
+  background: var(--congested);
+}
+
+.wt-score button span {
+  display: block;
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+@media (max-width: 860px) {
+  .wt-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

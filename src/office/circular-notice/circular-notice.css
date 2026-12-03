@@ -1,0 +1,15 @@
+.office-slide .cn-approval-fields:has(> .office-fields),
+.office-slide .cn-approval-draft {
+  grid-template-rows: auto;
+  align-content: start;
+}
+
+.office-slide .lab-card.cn-approval-draft {
+  gap: 0.5em;
+}
+
+@media (min-width: 861px) {
+  .office-slide.office-slide-use:has(> .cn-approval-draft) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

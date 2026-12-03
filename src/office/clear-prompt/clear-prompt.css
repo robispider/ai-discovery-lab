@@ -1,0 +1,196 @@
+/* Each part of the prompt keeps one colour, in the prompt and in the answer. */
+.cp-modes {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.cp-prompt-scene {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+}
+
+.cp-prompt-scene .office-robot {
+  width: 4em;
+}
+
+.cp-charter-pieces button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.office-slide .lab-card.cp-own-fields:has(> .office-fields) {
+  align-content: start;
+  grid-template-rows: auto;
+  gap: 0.5em;
+}
+
+.cp-own-output {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.3em;
+}
+
+@media (min-width: 861px) {
+  .office-slide.office-slide-use:has(> .cp-own-output) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cp-role {
+  --part: var(--c3);
+}
+.cp-context {
+  --part: var(--c1);
+}
+.cp-task {
+  --part: var(--c5);
+}
+.cp-format {
+  --part: var(--c4);
+}
+
+.cp-mark {
+  background: color-mix(in srgb, var(--part) 13%, transparent);
+  box-shadow: inset 0 -2px var(--part);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The email with gaps */
+.office-slide .cp-ask {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.cp-robot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1em;
+}
+
+.cp-robot .office-robot {
+  width: 7.5em;
+}
+
+.cp-robot .office-say {
+  align-self: center;
+  justify-self: start;
+}
+
+.office-slide .cp-gappy {
+  gap: 1em;
+  padding: 1.5em;
+  font-size: 1.4em;
+}
+
+.cp-gappy button {
+  padding: 0 0.4em;
+  border: 2px dashed var(--warn);
+  border-radius: 0.3em;
+  background: var(--warn-soft);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cp-gappy button:hover {
+  border-style: solid;
+}
+
+.cp-gappy button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Four pieces to put in */
+.cp-pieces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+}
+
+.cp-pieces button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+  padding: 1em;
+  border: 2px dashed var(--part);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cp-pieces .office-icon {
+  width: 2.2em;
+  height: 2.2em;
+  color: var(--part);
+}
+
+.cp-pieces b {
+  color: var(--part);
+  font-size: 1.3em;
+}
+
+.cp-pieces span {
+  grid-column: 1 / -1;
+  align-self: start;
+  color: var(--ink-2);
+}
+
+.cp-pieces button:hover {
+  background: var(--card);
+}
+
+.cp-pieces [aria-pressed='true'] {
+  border-style: solid;
+  background: color-mix(in srgb, var(--part) 13%, var(--card));
+}
+
+.cp-pieces [aria-pressed='true'] span {
+  color: var(--ink);
+  font-size: 1.1em;
+}
+
+/* A prompt in strips; a strip gets its colour once its name is known. */
+.cp-strips {
+  display: grid;
+  align-content: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-strips li {
+  padding: 0.35em 0.8em;
+  border-left: 0.4em solid var(--part, var(--line-strong));
+  border-radius: 0.3em;
+  background: var(--card);
+}
+
+.cp-strips .on {
+  background: color-mix(in srgb, var(--part) 13%, var(--card));
+}
+
+.cp-strips b {
+  display: block;
+  width: fit-content;
+  color: var(--part);
+  font-size: 0.85em;
+}
+
+.cp-option .office-icon {
+  color: var(--part);
+}
+
+.cp-option[aria-pressed='true'] .office-icon {
+  color: inherit;
+}

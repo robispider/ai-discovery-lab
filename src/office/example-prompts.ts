@@ -1,0 +1,178 @@
+import { pickBi } from '../i18n';
+import type { Lang } from '../store/useLab';
+import { DOCUMENTS } from './circular-notice/content';
+import { HEADS, ROWS } from './excel/content';
+import type { OfficePromptExample } from './types';
+
+export const MEMO_DRAFT = {
+  en: 'Memo 24, issued 4 February. All units are requested to send their monthly service totals to the Planning Desk by 12 February. Please submit one consolidated return per unit to help the desk combine the figures.',
+  bn: '৪ ফেব্রুয়ারির ২৪ নম্বর স্মারক। সব শাখাকে ১২ ফেব্রুয়ারির মধ্যে পরিকল্পনা ডেস্কে মাসিক সেবার মোট সংখ্যা পাঠানোর অনুরোধ করা হলো। তথ্য একত্র করার সুবিধার জন্য প্রতি শাখা একটি সমন্বিত প্রতিবেদন পাঠাবে।',
+};
+
+export const BETTER_ANSWER_EXAMPLES = [
+  {
+    id: 'shorten-memo',
+    title: { en: 'Shorten the memo without losing facts', bn: 'তথ্য ঠিক রেখে স্মারক ছোট করুন' },
+    prompt: {
+      en: `Shorten this staff memo to 30 words or fewer. Keep the memo number, issue date, deadline, recipient desk and one consolidated return per unit. Keep a polite tone. Return only the revised memo.\n\n${MEMO_DRAFT.en}`,
+      bn: `কর্মীদের এই স্মারকটি ৩০ শব্দের মধ্যে ছোট করো। স্মারক নম্বর, জারির তারিখ, জমা দেওয়ার শেষ দিন, প্রাপক ডেস্ক এবং প্রতি শাখায় একটি সমন্বিত প্রতিবেদন দেওয়ার কথা রাখো। ভাষা ভদ্র রাখো। শুধু সংশোধিত স্মারক দাও।\n\n${MEMO_DRAFT.bn}`,
+    },
+    check: {
+      en: 'The shorter version still has memo 24, 4 February, 12 February, the Planning Desk and one return per unit.',
+      bn: 'ছোট সংস্করণেও ২৪ নম্বর স্মারক, ৪ ফেব্রুয়ারি, ১২ ফেব্রুয়ারি, পরিকল্পনা ডেস্ক এবং প্রতি শাখায় একটি প্রতিবেদনের কথা থাকবে।',
+    },
+  },
+] satisfies OfficePromptExample[];
+
+export const ORDER_COMPLAINT = {
+  en: 'Ten days! Where is my order?!',
+  bn: 'দশ দিন হয়ে গেল! আমার অর্ডার কোথায়?!',
+};
+
+export const LETTER_EXAMPLES = [
+  {
+    id: 'complaint-reply',
+    title: { en: 'Reply to the delayed-order complaint', bn: 'অর্ডার দেরির অভিযোগের উত্তর দিন' },
+    prompt: {
+      en: `Draft a polite email to this customer. Include a subject, greeting, brief apology, clear next step and sign-off. Ask for the order number so the service team can check the status. The delivery date and reason for the delay are unknown. Use fewer than 80 words.\n\nCustomer message: “${ORDER_COMPLAINT.en}”`,
+      bn: `এই গ্রাহককে একটি ভদ্র ইমেইল লেখো। বিষয়, সম্বোধন, সংক্ষিপ্ত দুঃখপ্রকাশ, পরের পদক্ষেপ ও সমাপ্তি রাখো। সেবা দল যাতে অর্ডারের অবস্থা দেখতে পারে, সে জন্য অর্ডার নম্বর চাও। পণ্য পৌঁছানোর তারিখ ও দেরির কারণ জানা নেই। ৮০ শব্দের কমে লেখো।\n\nগ্রাহকের বার্তা: “${ORDER_COMPLAINT.bn}”`,
+    },
+    check: {
+      en: 'The reply acknowledges the delay and asks for the order number. It leaves the reason and delivery date open.',
+      bn: 'উত্তরে দেরির কথা স্বীকার করে অর্ডার নম্বর চাওয়া হবে। কারণ ও পণ্য পৌঁছানোর তারিখ অনির্ধারিত থাকবে।',
+    },
+  },
+] satisfies OfficePromptExample[];
+
+export const MINUTES_NOTES = [
+  { en: 'Meeting: 5 June', bn: 'সভা: ৫ জুন' },
+  { en: '8 people came', bn: '৮ জন এসেছেন' },
+  { en: 'Budget: 20,000', bn: 'বাজেট: ২০,০০০' },
+  { en: 'Karim buys chairs', bn: 'করিম চেয়ার কিনবেন' },
+];
+
+export const MINUTES_EXAMPLES = [
+  {
+    id: 'checked-minutes',
+    title: { en: 'Write minutes from the same notes', bn: 'একই নোট থেকে কার্যবিবরণী লিখুন' },
+    prompt: {
+      en: `Turn these rough notes into short meeting minutes. State the meeting date, attendance and budget. Make an action table with columns Action, Owner and Deadline. Use only the notes and write “Not recorded” for a missing deadline.\n\n${MINUTES_NOTES.map(({ en }) => `- ${en}`).join('\n')}`,
+      bn: `এই খসড়া নোট থেকে ছোট একটি সভার কার্যবিবরণী লেখো। সভার তারিখ, উপস্থিতির সংখ্যা ও বাজেট উল্লেখ করো। কাজ, দায়িত্বপ্রাপ্ত ব্যক্তি ও সময়সীমা দিয়ে একটি ছক বানাও। শুধু নোটের তথ্য ব্যবহার করো। সময়সীমা না থাকলে “উল্লেখ করা হয়নি” লেখো।\n\n${MINUTES_NOTES.map(({ bn }) => `- ${bn}`).join('\n')}`,
+    },
+    check: {
+      en: 'The minutes say 5 June, 8 attendees and a budget of 20,000. Karim is assigned to buy chairs. The deadline and any consensus are absent from the notes.',
+      bn: 'কার্যবিবরণীতে ৫ জুন, ৮ জন উপস্থিত ও ২০,০০০ বাজেট থাকবে। চেয়ার কেনার দায়িত্ব করিমের। সময়সীমা বা সবার সম্মতির কথা নোটে নেই।',
+    },
+  },
+] satisfies OfficePromptExample[];
+
+function sheetText(lang: Lang) {
+  const header = HEADS.map((label) => pickBi(label, lang).text).join(',');
+  const rows = ROWS.map(({ item, team, cost }) =>
+    [pickBi(item, lang).text, pickBi(team, lang).text, cost].join(','),
+  );
+  return [header, ...rows].join('\n');
+}
+
+export const TRANSLATION_DEADLINE = { en: 'Send the form before Friday.', bn: 'শুক্রবারের আগে ফরম পাঠান।' };
+export const TRANSLATION_DOCUMENT = { en: 'Bring a copy of your ID.', bn: 'পরিচয়পত্রের ফটোকপি আনুন।' };
+
+export const EXCEL_EXAMPLES = [
+  {
+    id: 'paper-total',
+    title: { en: 'Calculate the paper total in Excel', bn: 'এক্সেলে কাগজের মোট খরচ হিসাব করুন' },
+    prompt: {
+      en: `This CSV is in Excel cells A1:C7, with headers in row 1. Give one Excel formula that totals Cost only for rows where Item is Paper, across all teams. Show the matching costs and the expected total so I can check your formula.\n\n${sheetText('en')}`,
+      bn: `এই CSV-টি এক্সেলের A1:C7 ঘরে আছে, শিরোনাম প্রথম সারিতে। সব দলের মধ্যে শুধু পণ্য “কাগজ” হলে খরচ যোগ করার একটি এক্সেল সূত্র দাও। সূত্রটি মেলাতে যে খরচগুলো যোগ হবে ও প্রত্যাশিত মোট দেখাও।\n\n${sheetText('bn')}`,
+    },
+    check: {
+      en: 'The formula uses the Item and Cost columns, for example SUMIF. It adds 500, 300 and 200 for a total of 1,000.',
+      bn: 'সূত্রটি পণ্য ও খরচের কলাম ব্যবহার করবে, যেমন SUMIF। ৫০০, ৩০০ ও ২০০ যোগ হয়ে মোট ১,০০০ হবে।',
+    },
+  },
+  {
+    id: 'verify-translation',
+    title: { en: 'Translate and check the meaning', bn: 'অনুবাদ করে অর্থ মিলিয়ে দেখুন' },
+    prompt: {
+      en: `Translate these instructions into Bangla. Then translate your Bangla version back into English without copying the originals. Show Original, Translation and Back-translation side by side. Check that the deadline direction and type of ID document still mean the same thing.\n\n1. ${TRANSLATION_DEADLINE.en}\n2. ${TRANSLATION_DOCUMENT.en}`,
+      bn: `এই নির্দেশনাগুলো ইংরেজিতে অনুবাদ করো। এরপর মূল লেখা কপি না করে ইংরেজি অনুবাদ থেকে আবার বাংলায় ফেরাও। মূল লেখা, অনুবাদ ও ফেরত অনুবাদ পাশাপাশি দেখাও। সময়সীমার অর্থ এবং কী ধরনের পরিচয়পত্র আনতে হবে, তা একই আছে কি না মিলিয়ে দেখো।\n\n১. ${TRANSLATION_DEADLINE.bn}\n২. ${TRANSLATION_DOCUMENT.bn}`,
+    },
+    check: {
+      en: 'The back-translation still says before Friday and a copy of the ID.',
+      bn: 'ফেরত অনুবাদে শুক্রবারের আগে এবং পরিচয়পত্রের ফটোকপি আনতে বলা থাকবে।',
+    },
+  },
+] satisfies OfficePromptExample[];
+
+function circularSources(lang: Lang) {
+  return DOCUMENTS.map(({ reference, facts }) =>
+    [
+      pickBi(reference, lang).text,
+      ...facts.map(([field, value]) => `- ${pickBi(field, lang).text} — ${pickBi(value, lang).text}`),
+    ].join('\n'),
+  ).join('\n\n');
+}
+
+export const CIRCULAR_EXAMPLES = [
+  {
+    id: 'prepare-notice',
+    title: { en: 'Draft a notice with review notes', bn: 'পর্যালোচনার নোটসহ নোটিশের খসড়া করুন' },
+    prompt: {
+      en: `Use these fictional office documents to prepare two sections: Draft notice for approval and Internal review notes. Take the current camp facts from the signed circular and use the previous notice only for layout. In the review notes, cite the page or row for both deadlines and flag the missing officer. Mark the draft for review before publication.\n\n${circularSources('en')}`,
+      bn: `এই কাল্পনিক দাপ্তরিক নথিগুলো থেকে দুইটি অংশ বানাও: অনুমোদনের জন্য নোটিশের খসড়া এবং অভ্যন্তরীণ পর্যালোচনার নোট। বর্তমান ক্যাম্পের তথ্য স্বাক্ষরিত পরিপত্র থেকে নাও এবং পুরোনো নোটিশ শুধু কাঠামোর নমুনা হিসেবে ব্যবহার করো। পর্যালোচনার নোটে দুইটি সময়সীমার পৃষ্ঠা বা সারি উল্লেখ করো এবং দায়িত্বপ্রাপ্ত কর্মকর্তার তথ্য নেই তা জানাও। প্রকাশের আগে খসড়া পর্যালোচনার জন্য চিহ্নিত করো।\n\n${circularSources('bn')}`,
+    },
+    check: {
+      en: 'The draft uses 12 February 2027. The review notes flag both dates and their sources, and ask who is responsible before issuing the notice.',
+      bn: 'খসড়ায় ১২ ফেব্রুয়ারি ২০২৭ থাকবে। পর্যালোচনার নোটে দুই তারিখ ও তাদের উৎস থাকবে এবং নোটিশ জারির আগে দায়িত্বপ্রাপ্ত কর্মকর্তাকে নিশ্চিত করতে বলা হবে।',
+    },
+  },
+] satisfies OfficePromptExample[];
+
+export const SPORTS_DAY = { en: 'Staff sports day', bn: 'কর্মীদের ক্রীড়া দিবস' };
+export const SPORTS_DAY_WHEN = {
+  en: 'Friday 12 June, 9 am, City Park',
+  bn: 'শুক্রবার ১২ জুন, সকাল ৯টা, সিটি পার্ক',
+};
+const eventDetails = {
+  en: `${SPORTS_DAY.en} — ${SPORTS_DAY_WHEN.en}`,
+  bn: `${SPORTS_DAY.bn} — ${SPORTS_DAY_WHEN.bn}`,
+};
+
+export const POSTER_EXAMPLES = [
+  {
+    id: 'poster-artwork',
+    title: { en: 'Create poster artwork', bn: 'পোস্টারের ছবি তৈরি করুন' },
+    prompt: {
+      en: `Create a tall illustrated poster background for this event: ${eventDetails.en}. Use bright colours and one large, simple drawing of a sports activity in a park. Leave the upper third clear for an editable heading, date and venue. Include no words, logos or phone numbers in the artwork.`,
+      bn: `এই অনুষ্ঠানের জন্য লম্বা পোস্টারের আঁকা পটভূমি বানাও: ${eventDetails.bn}। উজ্জ্বল রং ও পার্কে খেলাধুলার একটি বড়, সহজ ছবি রাখো। পরে শিরোনাম, তারিখ ও জায়গা বসানোর জন্য ওপরের এক-তৃতীয়াংশ ফাঁকা রাখো। ছবিতে কোনো লেখা, লোগো বা ফোন নম্বর রেখো না।`,
+    },
+    check: {
+      en: 'The artwork leaves space for you to add the verified event details yourself.',
+      bn: 'যাচাই করা অনুষ্ঠানের তথ্য নিজে বসানোর জন্য ছবিতে ফাঁকা জায়গা থাকবে।',
+    },
+  },
+  {
+    id: 'video-storyboard',
+    title: { en: 'Plan a short video', bn: 'ছোট ভিডিওর পরিকল্পনা করুন' },
+    prompt: {
+      en: `Plan a 30-second announcement video for ${eventDetails.en}. Give four scenes in a table with seconds, what to film and what to say. Keep the event details exact and use simple scenes we can film in a park.`,
+      bn: `${eventDetails.bn} অনুষ্ঠানের জন্য ৩০ সেকেন্ডের একটি ঘোষণা ভিডিওর পরিকল্পনা করো। চারটি দৃশ্যের জন্য কত সেকেন্ড, কী ধারণ করব ও কী বলব তা ছকে দাও। অনুষ্ঠানের তথ্য ঠিক রাখো এবং পার্কে ধারণ করা যাবে এমন সহজ দৃশ্য বাছো।`,
+    },
+    check: {
+      en: 'There are four filmable scenes that total 30 seconds. The spoken details match the event.',
+      bn: 'ধারণ করা যাবে এমন চারটি দৃশ্য থাকবে, মোট সময় ৩০ সেকেন্ড। কথায় অনুষ্ঠানের তথ্য ঠিক থাকবে।',
+    },
+  },
+  {
+    id: 'voice-announcement',
+    title: { en: 'Write a voice announcement', bn: 'কণ্ঠে পড়ার ঘোষণা লিখুন' },
+    prompt: {
+      en: `Write a 20-second voice announcement for ${eventDetails.en}. Use short sentences that sound natural when read aloud. Say the date twice. Use only the provided event facts.`,
+      bn: `${eventDetails.bn} অনুষ্ঠানের জন্য কণ্ঠে পড়ার মতো ২০ সেকেন্ডের ঘোষণা লেখো। জোরে পড়তে স্বাভাবিক শোনায় এমন ছোট বাক্য ব্যবহার করো। তারিখ দুবার বলো। শুধু দেওয়া তথ্য ব্যবহার করো।`,
+    },
+    check: {
+      en: 'Read it aloud. Listen for the date twice, the 9 am time and City Park, and check that it takes about 20 seconds.',
+      bn: 'জোরে পড়ুন। তারিখ দুবার, সকাল ৯টা এবং সিটি পার্ক শোনা যায় কি না ও প্রায় ২০ সেকেন্ড লাগে কি না মিলিয়ে নিন।',
+    },
+  },
+] satisfies OfficePromptExample[];

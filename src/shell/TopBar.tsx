@@ -1,6 +1,8 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useT } from '../i18n';
 import { LESSONS } from '../lessons/registry';
+import { OFFICE_LESSONS } from '../office/registry';
+import { useOffice } from '../office/store';
 import { useLab } from '../store/useLab';
 import { LabMark } from '../ui/Icon';
 
@@ -9,8 +11,12 @@ export function TopBar() {
   const lang = useLab((s) => s.lang);
   const setLang = useLab((s) => s.setLang);
   const visited = useLab((s) => s.visited);
-  const total = LESSONS.length;
-  const done = visited.length;
+  const finished = useOffice((s) => s.finished);
+  // Each course shows its own progress.
+  const inOffice = useLocation().pathname.startsWith('/office');
+  const total = inOffice ? OFFICE_LESSONS.length : LESSONS.length;
+  const done = inOffice ? finished.length : visited.length;
+  const progress = t(inOffice ? 'office.progress' : 'top.progress', { done, total });
 
   return (
     <header className="topbar">
@@ -22,12 +28,12 @@ export function TopBar() {
         </span>
       </Link>
 
-      <div className="progress" title={t('top.progress', { done, total })}>
-        <span className="eyebrow">{t('top.explored')}</span>
+      <div className="progress" title={progress}>
+        <span className="eyebrow">{t(inOffice ? 'office.finished' : 'top.explored')}</span>
         <span
           className="progress-bar"
           role="progressbar"
-          aria-label={t('top.progress', { done, total })}
+          aria-label={progress}
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={done}
@@ -48,7 +54,7 @@ export function TopBar() {
         </button>
       </div>
 
-      <span className="synthetic">{t('top.synthetic')}</span>
+      {!inOffice && <span className="synthetic">{t('top.synthetic')}</span>}
     </header>
   );
 }

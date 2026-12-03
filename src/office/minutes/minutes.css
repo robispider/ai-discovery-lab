@@ -1,0 +1,241 @@
+/* The meeting fills the whole slide. */
+.office-slide .mi-meeting {
+  grid-column: 1 / -1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  font-size: 1em;
+}
+
+.mi-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+  width: 100%;
+}
+
+.mi-people > div {
+  display: grid;
+  grid-template-rows: minmax(3.6em, 1fr) auto auto;
+  align-items: end;
+  justify-items: center;
+  gap: 0.4em;
+}
+
+.mi-people .office-say {
+  font-size: 1.25em;
+}
+
+.mi-people .office-say:empty {
+  visibility: hidden;
+}
+
+.mi-people .speaking .office-say {
+  animation: office-pop 0.3s ease-out;
+}
+
+.mi-people .office-face {
+  width: 6.5em;
+}
+
+.office-slide .lab-card .mi-next {
+  justify-self: center;
+  font-size: 1.15em;
+}
+
+/* Nobody speaks during the question. */
+.mi-meeting:has(.mi-recall) .mi-people > div {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.mi-meeting:has(.mi-recall) .office-say {
+  display: none;
+}
+
+.mi-recall {
+  display: grid;
+  gap: 0.5em;
+  width: 100%;
+}
+
+.mi-recall .office-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mi-recall [role='status'] {
+  min-height: 1.5em;
+}
+
+/* From talk to minutes */
+.mi-talk {
+  display: grid;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mi-talk li {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+  transition: opacity 0.3s;
+}
+
+.mi-talk .office-say {
+  justify-self: start;
+}
+
+.mi-talk .dim {
+  opacity: 0.35;
+}
+
+.mi-talk .source .office-say {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mi-minutes {
+  display: grid;
+  gap: 0.5em;
+}
+
+.mi-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 0.6em;
+  padding: 0.7em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.mi-row.head {
+  padding-block: 0;
+  border-color: transparent;
+}
+
+button.mi-row {
+  cursor: pointer;
+}
+
+button.mi-row:hover,
+.mi-row[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.mi-row[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+
+/* Spot the mistakes */
+.mi-find {
+  font-size: 1.15em;
+}
+
+.mi-notes {
+  display: grid;
+  align-content: start;
+  gap: 0.6em;
+  padding: 1.1em 1.3em;
+  border-radius: 0.2em;
+  background: var(--paper-2);
+}
+
+.mi-notes p {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.mi-find .office-paper button {
+  padding: 0.05em 0.4em;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 0.3em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mi-find .office-paper button.wrong {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  text-decoration: line-through;
+}
+
+.mi-find .office-paper button.right {
+  border-color: var(--ok);
+}
+
+.mi-find .office-paper b {
+  display: inline-block;
+}
+
+.mi-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 650;
+}
+
+.mi-score i {
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--warn);
+  border-radius: 50%;
+}
+
+.mi-score i.on {
+  background: var(--warn);
+}
+
+/* Results drawn as small pages */
+.mi-shapes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.mi-shapes button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4em;
+  padding: 0.6em 0.3em;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95em;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.mi-shapes button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mi-shapes svg {
+  width: 4.5em;
+}
+
+@media (max-width: 860px) {
+  .mi-shapes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mi-people .office-say {
+    font-size: 1em;
+  }
+
+  .mi-recall .office-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

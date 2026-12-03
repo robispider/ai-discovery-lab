@@ -1,0 +1,62 @@
+/* An email that can be very long or very short */
+.office-slide .ba-email {
+  padding: 1.1em;
+  font-size: 1.05em;
+}
+
+.ba-email > * {
+  animation: office-pop 0.3s ease-out;
+}
+
+.office-slide .ba-reader {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.ba-reader .office-choices button {
+  font-size: 1.15em;
+}
+
+/* Settings for the same email */
+.office-slide .ba-desk {
+  align-content: space-between;
+}
+
+.ba-set {
+  display: grid;
+  gap: 0.3em;
+}
+
+.ba-set .office-choices button {
+  font-size: 1.1em;
+}
+
+.ba-typed {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.4em;
+  min-height: 7em;
+}
+
+.ba-typed b {
+  flex-basis: 100%;
+}
+
+/* A draft and the person who reads it */
+.ba-draft {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.8em;
+}
+
+.ba-draft .office-paper {
+  font-size: 1.1em;
+}
+
+.ba-draft .office-face {
+  align-self: end;
+  justify-self: center;
+  width: 9em;
+  height: 0;
+  min-height: max(100%, 4.5em);
+}

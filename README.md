@@ -53,6 +53,12 @@ node serve.js             # serve dist/ to phones on the same Wi-Fi (after npm r
 | 13 | Smart drain sensors: noisy streams & early flood warning | IoT & sensing | built in |
 | 14 | Stormwater pump health: vibration sensing, live mic & Edge AI | IoT & sensing | built in |
 
+**Office AI** (second course, in the left bar): short lessons for any office job, in five slides each. Slides
+scale to fit the screen, so nothing scrolls on a laptop or projector. To add a lesson,
+list it in `src/office/registry.ts` with its slides (`content`). In lesson 12,
+learners write the rules, format and facts of their office (`src/office/draft.ts`, saved in the browser).
+Lessons 13 to 15 put them into ChatGPT, Claude or Antigravity (`src/office/tools/tools.ts` has the steps).
+
 - New shell: Vite + React + TypeScript, React Router (hash URLs such as `#/lesson/3`), Zustand for
   language, theme and progress. Fonts (Archivo, Noto Sans Bengali, JetBrains Mono) are bundled, so
   Bangla renders the same on every machine, offline.
@@ -75,6 +81,7 @@ src/app/        App, routes, language and theme sync
 src/shell/      TopBar, IconRail, Stage + learning cycle, LessonPanel, Filmstrip
 src/lessons/    registry.ts: the lessons; kit/: shared cards, charts, sliders; one folder per lesson
 src/engines/    search, rules, tree, regression, cluster, rl, ngram, text (Naive Bayes), metrics
+src/office/     the Office AI course: registry.ts, kit.tsx, one folder per lesson
 src/data/       seeded synthetic datasets (complaints, wards, rainy days, neighbourhoods, corpus)
 src/i18n/       en.json, bn.json, useT()
 src/store/      useLab: language, theme, progress, cycle step

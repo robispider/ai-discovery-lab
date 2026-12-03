@@ -1,0 +1,164 @@
+/* The customer */
+.office-slide .le-customer {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.le-customer .office-face {
+  width: 14em;
+  /* Takes the room that is left, and never asks for more. */
+  height: 0;
+  min-height: max(100%, 8em);
+  align-self: end;
+  justify-self: center;
+}
+
+.office-slide .le-replies {
+  font-size: 1.2em;
+}
+
+/* Readers */
+.le-faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.le-faces button {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 0.5em 0.3em;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.le-faces button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.le-faces .office-face {
+  width: 6.5em;
+  max-width: 100%;
+}
+
+.le-size {
+  display: grid;
+  gap: 0.3em;
+}
+
+.le-size input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.office-slide .le-letter {
+  gap: 1.1em;
+  padding: 1.6em;
+  font-size: 1.4em;
+  animation: office-pop 0.3s ease-out;
+}
+
+/* A letter in pieces */
+.le-build {
+  font-size: 1.1em;
+}
+
+.le-pieces {
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+}
+
+.le-pieces button {
+  min-height: 2.5em;
+  padding: 0.4em 0.8em;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.le-pieces button:hover:enabled {
+  border-color: var(--accent);
+}
+
+.le-pieces button:disabled {
+  border-style: dashed;
+  color: transparent;
+  cursor: default;
+}
+
+.le-pieces button.wrong {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  animation: le-shake 0.3s;
+}
+
+@keyframes le-shake {
+  25% {
+    transform: translateX(-0.4em);
+  }
+
+  75% {
+    transform: translateX(0.4em);
+  }
+}
+
+.office-slide .le-slots {
+  margin: 0;
+  list-style: none;
+}
+
+.le-slots li {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.6em;
+}
+
+.le-slots small {
+  color: var(--ink-2);
+  font-size: 0.85em;
+}
+
+.le-slots i {
+  height: 1.8em;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 0.3em;
+}
+
+/* Your own letter: small faces beside the kinds */
+.le-pick {
+  display: grid;
+  gap: 0.6em;
+}
+
+.le-pick .office-choices {
+  gap: 0.35em;
+}
+
+.le-pick .office-choices button {
+  padding-inline: 0.5em;
+}
+
+.le-pick .le-faces button {
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.2em;
+}
+
+.le-pick .le-faces .office-face {
+  width: 2.2em;
+}

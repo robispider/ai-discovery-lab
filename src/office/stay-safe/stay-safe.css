@@ -1,0 +1,206 @@
+/* From your office to another company */
+.ss-modes {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.ss-review-visual {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+
+.ss-review-visual .office-robot {
+  width: 4.5em;
+}
+
+.ss-application dd {
+  overflow-wrap: anywhere;
+}
+
+.ss-application {
+  gap: 0.35em;
+}
+
+.office-slide .ss-application.ss-message {
+  line-height: 1.55;
+}
+
+.office-slide .lab-card.ss-review:has(> .office-fields) {
+  align-content: start;
+  grid-template-rows: auto;
+  gap: 0.5em;
+  padding-block: 0.5em;
+}
+
+.office-slide .ss-trip {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.ss-place {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 0.8em;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.ss-away {
+  background: var(--warn-soft);
+}
+
+.ss-place > :is(.office-face, .office-robot) {
+  grid-row: 3;
+  width: 5em;
+}
+
+.ss-details {
+  display: grid;
+  align-content: center;
+  gap: 0.5em;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-details li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 0.8em;
+  border: 1.5px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  font-weight: 650;
+  animation-fill-mode: backwards;
+}
+
+.ss-wire {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1em;
+  text-align: center;
+}
+
+.ss-wire svg {
+  width: 9em;
+  color: var(--warn);
+}
+
+.office-slide .ss-wire .btn {
+  justify-self: center;
+  font-size: 1.1em;
+}
+
+.ss-wire p {
+  min-height: 4.4em;
+}
+
+/* Private details are buttons inside the sentence: tap to black out, tap again to show. */
+.office-slide .ss-message {
+  line-height: 1.9;
+}
+
+.ss-message button {
+  padding: 0.05em 0.35em;
+  border: 1.5px solid var(--warn);
+  border-radius: 0.35em;
+  background: var(--warn-soft);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ss-message button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.ss-locks {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: 0.4em;
+}
+
+.ss-locks span {
+  padding: 0.4em;
+  border-radius: 50%;
+  background: var(--warn-soft);
+  color: var(--warn);
+  line-height: 0;
+  transition: background 0.3s;
+}
+
+.ss-locks .on {
+  background: var(--ok);
+  color: var(--card);
+}
+
+/* The phone, the video and the letter */
+.ss-device {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 1em;
+  border: 0.5em solid var(--ink);
+  border-radius: 0.6em;
+  background: var(--card);
+  text-align: center;
+}
+
+.ss-call {
+  justify-self: center;
+  width: 15em;
+  border-radius: 1.6em;
+}
+
+.ss-device > svg {
+  align-self: end;
+  height: 0;
+  min-height: max(100%, 6em);
+}
+
+.ss-letter {
+  position: relative;
+  align-self: center;
+  padding-bottom: 3em;
+  font-size: 1.25em;
+}
+
+.ss-stamp {
+  position: absolute;
+  inset: auto 1em 0.6em auto;
+  padding: 0.1em 0.5em;
+  border: 0.16em solid var(--warn);
+  border-radius: 0.25em;
+  color: var(--warn);
+  font-size: 1.3em;
+  rotate: -6deg;
+  animation: office-pop 0.3s ease-out;
+}
+
+/* The cleaner */
+.office-slide .lab-card.ss-clean:has(> .office-fields) {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+
+@media (max-width: 860px) {
+  .office-slide .ss-trip {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .ss-wire svg {
+    rotate: 90deg;
+  }
+}

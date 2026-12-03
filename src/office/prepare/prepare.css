@@ -1,0 +1,20 @@
+.pp-lines {
+  align-content: center;
+  font-size: 1.3em;
+}
+
+.pp-lines li::marker {
+  color: var(--part);
+}
+
+/* Only the chosen part's words keep their colour. */
+.pp-only-rules .from:not(.part-rules),
+.pp-only-format .from:not(.part-format),
+.pp-only-info .from:not(.part-info) {
+  background: none;
+  box-shadow: none;
+}
+
+.pp-thing {
+  align-self: center;
+}
