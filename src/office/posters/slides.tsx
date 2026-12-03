@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useT, type Bi } from '../../i18n';
 import { Card } from '../../lessons/kit';
 import { Face, Robot, type IconId } from '../art';
+import { useGuide } from '../guideContext';
 import { Choices, CopyPrompt, Recall } from '../kit';
 import { SPORTS_DAY, SPORTS_DAY_WHEN } from '../example-prompts';
 import './posters.css';
@@ -141,12 +142,20 @@ const SHAPES: Option[] = [
 
 export function PosterStudio() {
   const { bi, pick } = useT();
+  const { openFlow } = useGuide();
   const [picture, setPicture] = useState(PICTURE[0]);
   const [colour, setColour] = useState(COLOURS[0]);
   const [shape, setShape] = useState(SHAPES[0]);
   return (
     <>
-      <Card title={bi('Describe it', 'বর্ণনা দিন')}>
+      <Card
+        title={bi('Describe it', 'বর্ণনা দিন')}
+        aside={
+          <button type="button" className="po-style-link" onClick={openFlow}>
+            ✦ {bi('Explore art styles →', 'আর্ট স্টাইল দেখুন →')}
+          </button>
+        }
+      >
         <div className="po-groups">
           <b>{bi('Picture', 'ছবি')}</b>
           <Choices label={bi('Picture', 'ছবি')} items={PICTURE} value={picture} onPick={setPicture} />
@@ -306,6 +315,7 @@ const KINDS: { id: string; icon: IconId; name: Bi; tip: Bi }[] = [
 
 export function EventMaker() {
   const { bi, pick, num } = useT();
+  const { openFlow } = useGuide();
   const [kind, setKind] = useState(KINDS[0]);
   const [typedEvent, setEvent] = useState<string | null>(null);
   const [typedWhen, setWhen] = useState<string | null>(null);
@@ -346,6 +356,11 @@ export function EventMaker() {
             <p>
               <b>{bi('Next:', 'এরপর:')}</b> {pick(kind.tip)}
             </p>
+            {kind.id === 'poster' && (
+              <button type="button" className="po-style-link" onClick={openFlow}>
+                ✦ {bi('Pick an art style & combo →', 'আর্ট স্টাইল ও সমন্বয় বাছুন →')}
+              </button>
+            )}
           </div>
           <div className="po-preview office-pop" key={kind.id}>
             {kind.id === 'poster' && (

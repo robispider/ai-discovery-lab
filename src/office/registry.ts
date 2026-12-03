@@ -149,8 +149,8 @@ export const OFFICE_LESSONS: OfficeLesson[] = [
     title: { en: 'Posters, video and voice', bn: 'পোস্টার, ভিডিও ও কণ্ঠ' },
     short: { en: 'Posters', bn: 'পোস্টার' },
     summary: {
-      en: 'Describe a poster, and learn when to say something is AI-made.',
-      bn: 'পোস্টারের বর্ণনা দিন এবং জানুন কখন বলতে হবে যে এটি এআই দিয়ে তৈরি।',
+      en: 'Describe a poster, mix visual styles, and learn when to say something is AI-made.',
+      bn: 'পোস্টারের বর্ণনা দিন, ভিজ্যুয়াল স্টাইল মেশান এবং জানুন কখন বলতে হবে যে এটি এআই দিয়ে তৈরি।',
     },
     content: posters,
   },
